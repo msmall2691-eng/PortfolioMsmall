@@ -82,9 +82,11 @@ export function ResumeSection() {
                 </span>
                 {/*
                   No `truncate` here. At 768 the grid resolved to 3x240px and
-                  the LinkedIn value clipped to "in/megan-small-75b806..." --
-                  a contact detail cut off mid-string. The 170px minimum lets
-                  it wrap to its own row instead of being cut.
+                  the LinkedIn value was cut off mid-string -- a contact
+                  detail a reader cannot use. The 170px minimum lets a long
+                  value wrap to its own row instead. The handle is short now
+                  (in/engmeg26), so nothing clips today; keep this anyway,
+                  because the next long value would clip again.
                 */}
                 <span className="text-[17px] font-medium break-words">{item.value}</span>
               </a>

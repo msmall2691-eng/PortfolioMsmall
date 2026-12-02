@@ -31,8 +31,8 @@ export const profile = {
 } as const;
 
 export const links = {
-  linkedin: 'https://www.linkedin.com/in/megan-small-75b806410/',
-  linkedinLabel: 'in/megan-small-75b806410',
+  linkedin: 'https://www.linkedin.com/in/engmeg26/',
+  linkedinLabel: 'in/engmeg26',
   github: 'https://github.com/msmall2691-eng',
   githubLabel: 'msmall2691-eng',
   studio: 'https://mlinx.studio',
