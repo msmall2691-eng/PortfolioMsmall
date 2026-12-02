@@ -65,19 +65,10 @@ export const jobs = [
   },
 ] as const;
 
-export const resumeProjects = [
-  { title: 'BrightBase', sub: 'Python, FastAPI, React, PostgreSQL', detail: 'The operations system the company runs on. 4,100+ automated tests.' },
-  { title: 'linx', sub: 'Python, FastAPI, React, PostgreSQL', detail: 'A marketplace app where rental owners post cleanings and vetted cleaners bid.' },
-  { title: 'Agent Command Center', sub: 'React, FastAPI, Claude Agent SDK', detail: 'AI agents that draft the work and wait for my approval.' },
-  { title: 'maineclean.co', sub: 'React, TypeScript', detail: 'Live booking site with instant prices that feed into BrightBase.' },
-  { title: 'Power BI portfolio', sub: 'Power BI, DAX, Power Query', detail: 'Four reports built from real data: company operations, 26 code repositories, coursework and the software stack. Star-schema models with time-intelligence and retention measures, saved as Power BI projects in Git.' },
-  { title: 'Twenty CRM build', sub: 'Twenty (open source)', detail: 'An earlier version with custom objects for properties, quotes and jobs.' },
-] as const;
-
 export const education = [
   {
     title: 'B.S. Business Analytics and AI',
-    detail: 'University of Southern Maine · Minor in Computer Science · In progress',
+    detail: 'University of Southern Maine · Minor in Computer Science · Expected Dec 2028',
   },
   {
     title: 'IBM Full Stack Software Developer',

@@ -50,7 +50,8 @@ const GROUPS: readonly Omit<SkillGroup, 'n' | 'color'>[] = [
     name: 'Back end & data',
     sub: 'Models, APIs and numbers',
     tools: [
-      'Python', 'FastAPI', 'SQLAlchemy', 'Alembic migrations', 'SQL', 'PostgreSQL', 'SQLite',
+      'Python', 'FastAPI', 'SQLAlchemy', 'Alembic migrations', 'Express', 'Drizzle ORM',
+      'SQL', 'PostgreSQL', 'SQLite',
       'Data modeling', 'Row-level security', 'pandas', 'KPI & revenue reporting',
       'Power BI', 'DAX', 'Star schemas',
     ],
@@ -59,7 +60,7 @@ const GROUPS: readonly Omit<SkillGroup, 'n' | 'color'>[] = [
     name: 'Front end',
     sub: 'Interfaces that ship',
     tools: [
-      'React', 'TypeScript', 'JavaScript', 'Next.js', 'Vite', 'Tailwind CSS', 'HTML & CSS',
+      'React', 'TypeScript', 'JavaScript', 'Next.js', 'Vite', 'Tailwind CSS', 'Framer Motion', 'HTML & CSS',
       'Responsive layout', 'Offline support',
     ],
   },
@@ -94,7 +95,7 @@ const GROUPS: readonly Omit<SkillGroup, 'n' | 'color'>[] = [
     sub: 'Safe, repeatable releases',
     tools: [
       'pytest', 'Vitest', 'Automated testing & CI', 'GitHub Actions', 'Git & GitHub', 'Docker',
-      'Railway', 'Vercel', 'Supabase', 'Google Cloud', 'Role-based access',
+      'Railway', 'Vercel', 'Supabase', 'Google Cloud', 'Linux / VPS', 'Role-based access',
     ],
   },
   {
@@ -112,7 +113,8 @@ const GROUPS: readonly Omit<SkillGroup, 'n' | 'color'>[] = [
       'Jobber', 'Housecall Pro', 'Connecteam', 'Maidily', 'Turno', 'Breezeway', 'BookingKoala',
       'HubSpot', 'HighLevel', 'Attio', 'Twenty CRM', 'Airtable', 'Zapier', 'Make', 'AppSheet', 'Google Apps Script',
       'Bubble', 'Noloco', 'Softr', 'Adalo', 'Glide', 'Base44', 'Replit', 'monday.com', 'Jira', 'QuickBooks', 'Square',
-      'Square Payroll', 'OpenPhone', 'Lodgify', 'Wix', 'Notion', 'Excel', 'Google Workspace', 'Microsoft 365',
+      'Square Payroll', 'ADP', 'Gusto', 'Paychex', 'Odoo', 'OpenPhone', 'Lodgify', 'Wix', 'Notion',
+      'Excel', 'Google Workspace', 'Microsoft 365',
     ],
   },
   {
