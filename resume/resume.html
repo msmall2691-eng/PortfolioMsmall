@@ -1,125 +1,119 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Megan M. Small — Résumé</title>
-<meta name="author" content="Megan M. Small"><meta name="description" content="Business Systems Analyst · Implementation · Operations">
+<meta name="author" content="Megan M. Small">
+<meta name="description" content="Business Systems Analyst · Software Implementation · Operations &amp; Solutions Engineering">
 <!--
   The source of public/Megan-Small-Resume.pdf.  Rebuild it with:
-      node resume/build-pdf.mjs
+      node resume/build-pdf.mjs            (writes public/)
+      node resume/build-pdf.mjs /tmp/x.pdf (writes a draft somewhere else)
 
-  Client names never appear here.  The freelance bullet describes the two
-  clients by sector instead of naming them, matching content/resume.ts and
-  content/home.ts; see the privacy rules in README.md.
+  Rebuilt Dec 2026 from the résumé Meg sent on 29 Nov, matched against it
+  measurement by measurement. Three deliberate differences, all her call:
+
+    1. "EDUCATION & CREDENTIALS" was printed TWICE, back to back, on page
+       two of that PDF. Only one is here.
+    2. "backed by 109 automated unit tests" is gone from the BrightBase
+       bullet. The site's case study says 4,100+ and she chose to drop the
+       claim rather than have the two numbers disagree.
+    3. MLinx Studio reads 2026, not 2024, which is what the rest of the
+       site says.
+
+  Client names never appear here. See the privacy rules in README.md;
+  build-pdf.mjs refuses to write the PDF if one slips in.
 -->
 <style>
-@font-face{font-family:Inter;src:url(../app/fonts/inter-latin-var.woff2);font-weight:400 700}
-@page{size:letter;margin:32.25pt 39.375pt}
+/*
+  Roboto, not Inter. Meg's PDF embeds Roboto 400/700 and Noto Mono -- the
+  tool she built it in ran on Linux, where Chromium's default sans is
+  Roboto. Inter is about 5% wider, which re-wrapped every paragraph and
+  pushed the page break. Vendored so the build does not depend on a system
+  font being installed. Both are Apache 2.0.
+*/
+@font-face{font-family:Roboto;src:url(../app/fonts/roboto-latin-var.woff2);font-weight:100 900}
+@font-face{font-family:'Roboto Mono';src:url(../app/fonts/roboto-mono-latin.woff2);font-weight:400}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter;color:#1F2933;font-size:9.4pt;line-height:1.325}
-h1{font-size:22pt;letter-spacing:.007em;margin:0;line-height:1.045;font-weight:700;color:#111}
-.disc{color:#1F4E79;font-size:11.5pt;letter-spacing:.0195em;line-height:1.74;font-weight:600}
-.c{color:#4A5561;line-height:1.43;margin-top:3.7pt}
-.c .sep{color:#9AA5B1;margin:0 5.25pt}
-.c .lb{color:#1F2933;font-weight:500}
-.rule{border-top:1.5pt solid #1F4E79;margin-top:7.1pt;padding-bottom:2.34pt}
-h2{font-size:10pt;letter-spacing:.1125em;color:#1F4E79;font-weight:600;text-transform:uppercase;
-   margin:5.56pt 0 0;padding-bottom:3pt;border-bottom:.75pt solid #D5DDE5;break-after:avoid}
+body{margin:0;font-family:Roboto;color:#1E293B;font-size:9.8pt;line-height:1.38;
+     -webkit-font-smoothing:antialiased}
+code{font-family:'Roboto Mono';font-size:.94em;color:#1E293B}
+h1{font-size:20pt;letter-spacing:.012em;margin:0;line-height:1.1;font-weight:700;color:#0F172A}
+.disc{color:#1D4ED8;font-size:9.5pt;font-weight:700;letter-spacing:.055em;line-height:1.5;margin-top:3.2pt}
+.c{color:#475569;font-size:9pt;line-height:1.45;margin-top:4.4pt}
+.c a{color:#1D4ED8;text-decoration:none}
+.c .sep{color:#475569}
+.rule{border-top:1.5pt solid #0F172A;margin-top:7.4pt}
+h2{font-size:11pt;letter-spacing:.045em;color:#0F172A;font-weight:700;text-transform:uppercase;
+   margin:12.6pt 0 0;padding-bottom:3.4pt;border-bottom:.75pt solid #CBD5E1;break-after:avoid}
 p{margin:0}
-.sum{font-size:10.6pt;line-height:1.46;margin-top:2.9pt}
-.job{margin-top:3.75pt;break-inside:avoid}
-.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12pt;line-height:1.22}
-.hd b{font-weight:650;font-size:11pt;color:#111}
-.hd .d{color:#4A5561;white-space:nowrap;font-weight:500}
-.org{color:#4A5561;font-size:10.2pt;line-height:1.39}
-.grp{font-size:8.9pt;letter-spacing:.09em;color:#6B7785;font-weight:600;text-transform:uppercase;margin-top:2.7pt;break-after:avoid}
-ul{margin:1.2pt 0 0;padding:0;list-style:none}
-li{position:relative;padding-left:12pt;margin-top:1.75pt;break-inside:avoid}
-li::before{content:"";position:absolute;left:-.75pt;top:5.1pt;width:3pt;height:3pt;border-radius:50%;background:#1F4E79}
-strong{font-weight:700;color:#111}
-.pr{margin-top:4.2pt;break-inside:avoid}
-.pr b{font-weight:650;color:#111}
-.pr .m{color:#6B7785}
-.sk{width:100%;table-layout:fixed;border-collapse:collapse;font-size:10pt;line-height:1.35;margin-top:3.3pt}
-.sk th{width:112.5pt;text-align:left;vertical-align:top;font-weight:650;color:#1F4E79;
-       padding:2pt 12pt 2pt 0;border-bottom:.75pt solid #EEF1F4}
-.sk td{vertical-align:top;padding:2pt 0;border-bottom:.75pt solid #EEF1F4}
-.ed{margin-top:2.4pt;break-inside:avoid}
-.ed b{font-weight:650;font-size:9.4pt;color:#111}
-.ed p{color:#4A5561;font-size:9.8pt;line-height:1.69}
+.sum{font-size:10pt;line-height:1.48;margin-top:5.4pt}
+.sum + .sum{margin-top:5.2pt}
+.job{margin-top:9.4pt;break-inside:avoid}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:14pt;font-size:10.5pt;line-height:1.26}
+.hd b{font-weight:700;color:#0F172A}
+.hd .org{color:#334155;font-weight:600}
+.hd .d{color:#475569;font-size:9.5pt;white-space:nowrap;font-weight:500}
+ul{margin:3pt 0 0;padding:0;list-style:none}
+li{position:relative;padding-left:13.5pt;margin-top:3.2pt;break-inside:avoid}
+li::before{content:"";position:absolute;left:3pt;top:5.6pt;width:3pt;height:3pt;border-radius:50%;background:#1E293B}
+b,strong{font-weight:700;color:#0F172A}
+i{font-style:italic;color:#1E293B}
+li b{font-weight:700}
+.ed{margin-top:6.6pt;break-inside:avoid}
+.ed .org{color:#334155;font-weight:600;padding-left:13.5pt}
+.comp{margin-top:5.4pt}
+.comp p{margin-top:4.4pt}
+.comp p:first-child{margin-top:0}
 </style></head><body>
 
-<h1>Megan M. Small</h1>
-<div class="disc">Business Systems Analyst &nbsp;·&nbsp; Implementation &nbsp;·&nbsp; Operations</div>
-<div class="c">North Waterboro, ME<span class="sep">·</span>207-432-9492<span class="sep">·</span>megan.small@maine.edu<span class="sep">·</span>linkedin.com/in/megan-small-75b806410<br>
-<span class="lb">Portfolio</span> megan.mlinx.studio (case studies and process diagrams)<span class="sep">·</span><span class="lb">GitHub</span> github.com/msmall2691-eng</div>
+<h1>MEGAN M. SMALL</h1>
+<div class="disc">BUSINESS SYSTEMS ANALYST&nbsp; |&nbsp; SOFTWARE IMPLEMENTATION&nbsp; |&nbsp; OPERATIONS &amp; SOLUTIONS ENGINEERING</div>
+<div class="c">North Waterboro, ME&nbsp; |&nbsp; 207-432-9492&nbsp; |&nbsp; megan.small@maine.edu&nbsp; |&nbsp; <a href="https://megan.mlinx.studio">megan.mlinx.studio</a>&nbsp; |&nbsp; <a href="https://github.com/msmall2691-eng">github.com/msmall2691-eng</a></div>
 <div class="rule"></div>
 
 <h2>Summary</h2>
-<p class="sum">Eight years scaling a service business and building custom operational platforms from the ground up, bridging technical execution and business strategy. Currently pursuing a B.S. in Business Analytics and AI, focused on finding operational bottlenecks and designing solutions that fix them: custom CRM integrations, automated workflows and data-driven dashboards. Ready to bring this mix of entrepreneurship and hands-on technical skill to a business systems, implementation or operations role.</p>
+<p class="sum">With over a decade of hands-on experience in business operations and building custom operational platforms from the ground up, I bridge the gap between high-level business strategy and the technical execution required to achieve it. My work centers on practical efficiency: identifying operational bottlenecks and building reliable technical systems that improve how teams work day to day.</p>
+<p class="sum">Currently pursuing a B.S.B.A. in Business Analytics &amp; AI (Minor in Computer Science), I combine formal analytical training with real-world software delivery. I specialize in custom CRM integrations, automated workflows, and data-driven dashboards that unify disconnected tools into a single source of truth, directly improving efficiency, user adoption, and bottom-line revenue.</p>
 
-<h2>Experience</h2>
+<h2>Technical &amp; Business Systems Experience</h2>
+
 <div class="job">
-<div class="hd"><b>Operations and Systems Manager (Owner)</b><span class="d">2018 &ndash; present</span></div>
-<div class="org">The Maine Cleaning Company · North Waterboro, ME</div>
-<div class="grp">Operations</div>
+<div class="hd"><span><b>Founder &amp; Principal Systems Architect</b> | <span class="org">MLinx Studio</span></span><span class="d">2026 &ndash; Present</span></div>
 <ul>
-<li>Grew the business to <strong>$1M+ collected since 2023</strong> (peak 2024: <strong>$410K+</strong>) across <strong>4,900+</strong> residential, commercial and rental visits in <strong>40+ towns</strong>; <strong>4.9-star</strong> Google rating.</li>
-<li>Ran intake, quoting, scheduling, dispatch, payroll and billing; converted about <strong>70%</strong> of <strong>500+</strong> online booking requests.</li>
-<li>Hired, trained and managed <strong>50+</strong> staff and subcontractors; wrote the SOPs and training courses used at onboarding.</li>
-<li>Raised the cleaner-assigned visit rate from <strong>74% to 96%</strong>, recurring retention from <strong>90% to 97%</strong> and booked value per hour by <strong>20%</strong> (2023&ndash;2025); <strong>63%</strong> of clients rebooked; bad debt under <strong>0.1%</strong>.</li>
-</ul>
-<div class="grp">Systems and implementation</div>
-<ul>
-<li>Administered the full platform stack (Jobber and Connecteam for 7 years each, Airtable, Zapier, Make, Twenty CRM); audited <strong>28</strong> subscriptions and consolidated <strong>12</strong> redundant tools into one system.</li>
-<li>Built a custom Jobber-to-Airtable integration through the Jobber Developer Center, plus Make and Zapier workflows that synced data and cut manual entry between platforms.</li>
-<li>Configured a full custom data model in Twenty CRM (Properties, Quote Requests, Jobs, Job Visits, iCal Feed) with iCal sync that auto-generated jobs from Airbnb and VRBO booking calendars.</li>
-<li>Evaluated 10+ off-the-shelf tools (Maidily, monday.com, Turno, Breezeway, Attio and others). Finding no fit, led the design and rollout of <strong>BrightBase</strong>, a custom operations platform: gathered requirements from office staff and field crews, documented the data model, migrated and validated the data and went live in phases.</li>
-<li>BrightBase now runs scheduling, dispatch, invoicing, Stripe payments and subcontractor payouts, with rental turnovers auto-scheduled from booking calendars and multi-tenant security (<strong>86</strong> row-level security policies in Supabase).</li>
-<li>Wrote acceptance criteria for every release; ran UAT with office and field staff; validated payroll, invoices and Stripe payments in a parallel run for a full pay period before cutover.</li>
-<li>Wrote the business rules for subcontractor payouts; diagnosed and fixed sync errors that were creating duplicate jobs.</li>
+<li><b>Full-Stack Platform Delivery:</b> Architected and deployed <i>BrightBase</i> (FastAPI, React, PostgreSQL), designing custom relational schemas (<code>ServiceLocation</code>, <code>ServicePlan</code>, <code>Job</code>, <code>Crew</code>), idempotent nightly cron schedulers, and signature-verified Twilio/Meta webhooks.</li>
+<li><b>CRM Architecture &amp; Integration:</b> Forked and extended open-source <b>Twenty CRM</b> with custom objects, REST API integrations, and automated lifecycle triggers to unify lead pipelines, scheduling, and client communications.</li>
+<li><b>Enterprise BI &amp; Semantic Modeling:</b> Engineered version-controlled <b>Power BI</b> semantic models (PBIP/TMDL star schemas, Power Query ETL, and 68 DAX measures across 3,113+ invoices) to track gross margin, crew utilization, and revenue trends.</li>
+<li><b>AI Workflow Governance:</b> Built an internal <b>AI Command Center</b> using Claude Code and the Claude Agent SDK with human-in-the-loop review gates, audit trails, and automated SOP/technical documentation.</li>
 </ul>
 </div>
 
 <div class="job">
-<div class="hd"><b>Freelance Web Developer</b><span class="d">2026 &ndash; present</span></div>
-<div class="org">M Studio · mlinx.studio</div>
+<div class="hd"><span><b>Founder &amp; Director of Operations</b> | <span class="org">The Maine Cleaning Company</span></span><span class="d">2018 &ndash; Present</span></div>
 <ul>
-<li>Build and launch websites and small business tools for local clients, end to end: scoping, design, development and handoff.</li>
-<li>Migrated a general contractor's site off Wix with 301 redirects and Search Console verification; built and launched the site for an admin-services firm.</li>
-<li>Set up HubSpot workflows and configured Twenty, an open-source CRM, for small-business pipelines and client intake.</li>
-<li>Built <strong>M Linx Guide</strong>, digital guest guides for rental hosts with an intake questionnaire and private delivery of door codes and Wi-Fi details.</li>
+<li><b>Revenue &amp; Retention Growth:</b> Scaled multi-crew residential and commercial operations from launch to <b>$1M+ in cumulative revenue</b> across 4,900+ service visits while sustaining a 97% recurring client retention rate.</li>
+<li><b>ERP/SaaS Selection &amp; Zero-Downtime Migration:</b> Evaluated, configured, and migrated records across 10+ platforms (Odoo, QuickBooks, Jobber, Connecteam, HubSpot) before executing a zero-downtime cutover to BrightBase via source-to-target mapping, parallel payroll runs, and structured UAT validation.</li>
+<li><b>Process Automation &amp; Data Hygiene:</b> Automated short-term rental turnover scheduling via iCal feeds and standardized operational SOPs, lifting cleaner assignment rates from 74% to 96% and eliminating duplicate CRM records.</li>
+<li><b>Commercial Scoping &amp; Financial Controls:</b> Led on-site client discovery, commercial contract scoping, vendor and subcontractor procurement, and P&amp;L forecasting.</li>
 </ul>
 </div>
 
 <div class="job">
-<div class="hd"><b>Lead Dental Assistant and Admin Support</b><span class="d">2014 &ndash; 2018</span></div>
-<div class="org">Southern Maine practices</div>
+<div class="hd"><span><b>Healthcare &amp; Clinical Operations Coordinator</b> | <span class="org">Dental &amp; Medical Practice Administration</span></span><span class="d">2014 &ndash; 2018</span></div>
 <ul>
-<li>Charted care and maintained patient records in practice health software; supported scheduling, documentation and patient flow. 5+ years of administrative support across SMCC and dental practices.</li>
+<li><b>Clinical Systems &amp; Data Integrity:</b> Administered Electronic Health Record (EHR) and practice management databases, enforcing accurate clinical documentation, insurance verification, and HIPAA-compliant record lifecycles.</li>
+<li><b>Cross-Functional Workflow Coordination:</b> Partnered with clinical providers, billing specialists, and external vendors to streamline patient intake, scheduling, and regulatory audit readiness.</li>
 </ul>
 </div>
 
-<div class="job">
-<div class="hd"><b>Administrative Assistant</b><span class="d">2013 &ndash; 2014</span></div>
-<div class="org">SMCC Office of the President</div>
+<h2>Education &amp; Credentials</h2>
+<div class="ed">
+<div class="hd"><span><b>B.S.B.A. in Business Analytics &amp; Artificial Intelligence</b> (Minor in Computer Science)</span><span class="d">Expected Dec 2028</span></div>
+<div class="org">University of Southern Maine</div>
+<ul>
+<li><b>Certifications &amp; Simulations:</b> IBM Full Stack Software Developer Professional Certificate (Coursera, In Progress, Expected Dec 2026); BCG GenAI &amp; Vista Equity Partners AI in Action Job Simulations (Forage, Feb 2026).</li>
+</ul>
 </div>
 
-<h2>Selected projects</h2>
-<div class="pr"><b>Power BI portfolio</b> <span class="m">· Power BI, DAX, Power Query</span><br>Four reports from real data: company operations (revenue, retention, crew assignment), 26 code repositories, coursework and the software stack. Star-schema models with time-intelligence and retention measures, saved as PBIP projects in Git.</div>
-<div class="pr"><b>linx</b> <span class="m">· Python (FastAPI), React, PostgreSQL, Stripe Connect</span><br>Marketplace where rental hosts post turnovers and vetted cleaners bid, with automatic payouts. Pre-launch.</div>
-<div class="pr"><b>AI command center</b> <span class="m">· React, FastAPI, Claude Agent SDK</span><br>Agents that draft operations and code work and queue it for approval before acting; includes five custom agent skills (systems architect, backend engineer, ops assistant, data cleanup analyst, documentation writer).</div>
-<div class="pr"><b>mlinx.studio tools</b> <span class="m">· Web</span><br>Live Maine weather and tide data, an instant quote tool and a website checker.</div>
-
-<h2>Skills</h2>
-<table class="sk"><tbody>
-<tr><th>Business analysis</th><td>Requirements gathering, stakeholder interviews, process mapping, fit-gap analysis, functional specifications, user stories, acceptance criteria, UAT, data migration and validation, configuration, cutover and go-live, change management, Agile, training, documentation</td></tr>
-<tr><th>Business platforms</th><td>Jobber, Connecteam, HubSpot (workflows), Twenty CRM, Housecall Pro, Turno, Attio, Airtable, Zapier, Make, Notion, QuickBooks, Square, Jira, Excel, Google Workspace, Microsoft 365</td></tr>
-<tr><th>Data and reporting</th><td>SQL, PostgreSQL, Power BI (DAX, star schemas), pandas, KPI and revenue reporting</td></tr>
-<tr><th>Development</th><td>React, TypeScript, Next.js, Tailwind CSS, Python (FastAPI), REST APIs, webhooks, OAuth, WordPress, automated testing</td></tr>
-<tr><th>Integrations and cloud</th><td>Stripe Connect, Twilio, Google Calendar and Gmail APIs, Jobber API, iCal sync, Supabase (row-level security), Railway, Vercel, Google Cloud, Docker, GitHub Actions</td></tr>
-<tr><th>AI</th><td>Claude API and Agent SDK, Gemini API, AI-assisted development</td></tr>
-</tbody></table>
-
-<h2>Education and training</h2>
-<div class="ed"><div class="hd"><b>B.S. Business Analytics and Artificial Intelligence, Minor in Computer Science</b><span class="d">In progress</span></div><p>University of Southern Maine</p></div>
-<div class="ed"><div class="hd"><b>IBM Full Stack Software Developer Professional Certificate</b><span class="d">Expected Dec 2026</span></div><p>Coursera</p></div>
-<div class="ed"><div class="hd"><b>BCG GenAI Job Simulation</b><span class="d">Feb 2026</span></div><p>Forage · Built a rule-based financial chatbot in Python and pandas from 10-K and 10-Q data.</p></div>
-<div class="ed"><div class="hd"><b>Vista Equity Partners AI in Action Job Simulation</b><span class="d">Feb 2026</span></div><p>Forage · Turned NPS survey feedback into insights and tested repeatable GenAI workflows.</p></div>
+<h2>Core Competencies &amp; Technical Stack</h2>
+<div class="comp">
+<p><b>Business Analysis &amp; Delivery:</b> Requirements Engineering, Process Mapping, Source-to-Target Data Migration, UAT &amp; Parallel Validation, SOP Documentation, Agile SDLC, Stakeholder Discovery, Vendor &amp; P&amp;L Management</p>
+<p><b>Platforms, Data &amp; Engineering:</b> SQL, PostgreSQL, Power BI (DAX, Power Query, PBIP/TMDL), ETL &amp; Reconciliation, Python, FastAPI, React, REST APIs &amp; Webhooks, Docker, Linux/VPS, Git/GitHub CI/CD, Twenty CRM, Odoo, HubSpot, QuickBooks, Stripe, Twilio, Claude Code</p>
+</div>
 </body></html>

@@ -13,7 +13,6 @@
  * the page updates — hero lede, About copy, About facts, Toolkit, résumé
  * summary. See README.md → "Before launch".
  */
-export const YEARS_IN_BUSINESS = 8;
 export const YEARS_IN_BUSINESS_WORD = 'Eight';
 
 /** The public address of this site. Used for share previews and the canonical URL. */
@@ -147,24 +146,6 @@ export const offers = [
     ],
   },
 ] as const;
-
-/** The path, oldest first. Shown in About. */
-export const timeline = [
-  { year: '2013', title: 'Administrative assistant', where: 'SMCC Office of the President' },
-  { year: '2014', title: 'Lead dental assistant', where: 'Southern Maine practices' },
-  { year: '2018', title: 'Founded a cleaning company', where: 'The Maine Cleaning Co.' },
-  { year: '2026', title: 'Built BrightBase, started M Studio', where: 'Systems and web work' },
-  { year: 'Now', title: 'B.S. Business Analytics & AI', where: 'University of Southern Maine' },
-] as const;
-
-export const about = {
-  eyebrow: 'ABOUT',
-  heading: "Hi, I'm Meg.",
-  paragraphs: [
-    'My software work started with problems in my own cleaning business: booking, quoting, scheduling and keeping customer information in one place. Connecting those pieces became the work I love most.',
-    "Now I want to do it full-time, as part of a team, while I finish a B.S. in Business Analytics and AI at the University of Southern Maine. Off the clock, I'm with my kids and our dog near the water.",
-  ],
-} as const;
 
 export const footer = {
   left: `${profile.name} · ${profile.location}`,

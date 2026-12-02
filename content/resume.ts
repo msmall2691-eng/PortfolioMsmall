@@ -15,14 +15,14 @@ export const resumeHeader = {
 export const resumeCard = {
   name: profile.fullName,
   // Must match the PDF's subtitle exactly; they sit on the same page.
-  title: 'Business Systems Analyst · Implementation · Operations',
+  title: 'Business Systems Analyst · Software Implementation · Operations & Solutions Engineering',
   contact: `${profile.locationShort} · ${profile.email} · ${links.studioLabel} · github.com/${links.githubLabel}`,
   summary: `${YEARS_IN_BUSINESS_WORD} years running a multi-crew cleaning company and every system behind it, from booking to payroll. When the apps we paid for didn’t fit how we worked, I designed and built BrightBase, the system the company runs on today. Now looking for a team where I can do this full-time: figure out how the work really flows, find where it breaks, and build the fix.`,
 } as const;
 
 export const jobs = [
   {
-    role: 'Operations and Systems Manager (Owner)',
+    role: 'Founder & Director of Operations',
     org: 'The Maine Cleaning Company',
     when: '2018 – present',
     points: [
@@ -39,7 +39,7 @@ export const jobs = [
     ],
   },
   {
-    role: 'Freelance Web Developer',
+    role: 'Founder & Principal Systems Architect',
     org: 'M Studio (mlinx.studio)',
     when: '2026 – present',
     points: [
@@ -52,8 +52,8 @@ export const jobs = [
     ],
   },
   {
-    role: 'Lead Dental Assistant and Administrative Support',
-    org: 'Southern Maine practices',
+    role: 'Healthcare & Clinical Operations Coordinator',
+    org: 'Dental and medical practice administration',
     when: '2014 – 2018',
     points: ['Scheduling, documentation, patient flow and staff training.'],
   },
@@ -65,19 +65,10 @@ export const jobs = [
   },
 ] as const;
 
-export const resumeProjects = [
-  { title: 'BrightBase', sub: 'Python, FastAPI, React, PostgreSQL', detail: 'The operations system the company runs on. 4,100+ automated tests.' },
-  { title: 'linx', sub: 'Python, FastAPI, React, PostgreSQL', detail: 'A marketplace app where rental owners post cleanings and vetted cleaners bid.' },
-  { title: 'Agent Command Center', sub: 'React, FastAPI, Claude Agent SDK', detail: 'AI agents that draft the work and wait for my approval.' },
-  { title: 'maineclean.co', sub: 'React, TypeScript', detail: 'Live booking site with instant prices that feed into BrightBase.' },
-  { title: 'Power BI portfolio', sub: 'Power BI, DAX, Power Query', detail: 'Four reports built from real data: company operations, 26 code repositories, coursework and the software stack. Star-schema models with time-intelligence and retention measures, saved as Power BI projects in Git.' },
-  { title: 'Twenty CRM build', sub: 'Twenty (open source)', detail: 'An earlier version with custom objects for properties, quotes and jobs.' },
-] as const;
-
 export const education = [
   {
     title: 'B.S. Business Analytics and AI',
-    detail: 'University of Southern Maine · Minor in Computer Science · In progress',
+    detail: 'University of Southern Maine · Minor in Computer Science · Expected Dec 2028',
   },
   {
     title: 'IBM Full Stack Software Developer',

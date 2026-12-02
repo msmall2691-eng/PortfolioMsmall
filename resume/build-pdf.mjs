@@ -48,12 +48,25 @@ if (hits.length) {
   process.exit(1);
 }
 
+// A4 with a running footer, matching the resume Meg built. Page numbers
+// come from Chromium's own footer template, which is the only way to get
+// "Page 1 of 2" right -- CSS page counters do not work in this renderer.
 await page.pdf({
   path: out,
-  format: 'Letter',
-  preferCSSPageSize: true,
+  format: 'A4',
   printBackground: true,
   tagged: true,
+  // Playwright margins take in/cm/mm/px, not pt. 51pt = 0.7083in is the
+  // left and right margin measured off Meg's own PDF.
+  margin: { top: '0.5833in', bottom: '0.75in', left: '0.7083in', right: '0.7083in' },
+  displayHeaderFooter: true,
+  headerTemplate: '<span></span>',
+  footerTemplate:
+    '<div style="width:100%;margin:0 51pt;font:8.5pt Helvetica,Arial,sans-serif;' +
+    'color:#64748B;display:flex;justify-content:space-between;">' +
+    '<span>Megan M. Small | Resume</span>' +
+    '<span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span>' +
+    '</div>',
 });
 await browser.close();
 console.log('Wrote ' + out);

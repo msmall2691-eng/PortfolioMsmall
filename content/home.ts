@@ -13,7 +13,7 @@ export const intro = {
   experience: [
     { when: '2018 – now', what: 'Operations & systems manager (owner)', where: 'The Maine Cleaning Co.' },
     { when: '2026', what: 'Built BrightBase · founded M Studio', where: 'Systems and web work' },
-    { when: 'In progress', what: 'B.S. Business Analytics & AI', where: 'University of Southern Maine' },
+    { when: 'Dec 2028', what: 'B.S. Business Analytics & AI', where: 'University of Southern Maine' },
     { when: 'Earlier', what: 'Administrative assistant · lead dental assistant', where: 'SMCC · Southern Maine practices' },
   ],
 } as const;
@@ -154,9 +154,21 @@ export const github = {
 } as const;
 
 export const aboutShort = {
+  /*
+    Meg's own bio, Dec 2026, used as she wrote it with ONE change.
+
+    She wrote "over a decade of hands-on experience scaling a successful
+    service business". The cleaning company started in 2018, so that reads
+    as eight years, and the hero three columns above this says "Eight years
+    of crews... from 2018 to now" -- the same page contradicting itself.
+    Her own resume says "over a decade of hands-on experience in business
+    operations", which is true across 2013 to now and does not clash, so
+    that is the wording here. Change it back only by changing the hero too.
+  */
   paragraphs: [
-    'My software work started with problems in my own cleaning business: booking, quoting, scheduling and keeping customer information in one place. Connecting those pieces became the work I love most.',
-    'Now I want to do it full-time on a team. Off the clock, I am with my kids and our dog near the water.',
+    'With over a decade of hands-on experience in business operations and building custom operational platforms from the ground up, I have fallen in love with bridging the gap between high-level business strategy and the technical execution required to achieve it. My career is defined by a relentless focus on efficiency; I thrive on identifying deep-seated operational bottlenecks and designing smart, high-impact technical solutions that transform how businesses function.',
+    'Currently pursuing a B.S. in Business Analytics and AI, I combine my academic foundation with years of real-world application. I specialize in developing custom CRM integrations, architecting automated workflows, and building data-driven dashboards that do more than just look good—they provide actionable insights that directly improve operational efficiency and increase bottom-line revenue. Whether it is streamlining complex service cycles or integrating disparate software systems into a single, cohesive source of truth, I am dedicated to building systems that are not only functional but scalable.',
+    'I am passionate about leveraging technology to solve complex business problems, ensuring that every tool I build serves a clear, measurable purpose in driving organizational growth and long-term success. Off the clock, I am with my kids and our dog near the water.',
   ],
   /**
    * NOTE: no longer rendered. The Toolkit section (content/skills.ts) owns
