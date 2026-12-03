@@ -244,7 +244,7 @@ export default async function CaseStudyPage({ params }: Props) {
         ) : null}
 
         {study.diagram ? (
-          <section className="border-t border-rule-section">
+          <section className="section-rule">
             <Container className="flex flex-col gap-5 py-14">
               <Eyebrow>HOW IT WORKS</Eyebrow>
               <h2 className={`-mt-1 ${sectionHeading} text-balance`}>
@@ -272,7 +272,7 @@ export default async function CaseStudyPage({ params }: Props) {
         ) : null}
 
         {study.sections.map((section) => (
-          <section key={section.heading} className="border-t border-rule-section">
+          <section key={section.heading} className="section-rule">
             <Container className="flex flex-col gap-5 py-14">
               <Eyebrow>{section.eyebrow}</Eyebrow>
               <h2 className={`-mt-1 ${sectionHeading} text-balance`}>
@@ -283,7 +283,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </section>
         ))}
 
-        <section className="border-t border-rule-section">
+        <section className="section-rule">
           <Container className="flex flex-wrap items-center justify-between gap-4 py-12">
             <div className="flex flex-col gap-1">
               <Eyebrow tone="faint">MORE WORK</Eyebrow>
