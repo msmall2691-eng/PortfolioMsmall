@@ -43,7 +43,7 @@ export function DataSection() {
     <section
       id="data"
       aria-labelledby="data-h"
-      className="section-anchor border-t border-rule-section"
+      className="section-anchor section-rule"
     >
       <Container className="flex flex-col gap-6 py-9 md:gap-9 md:py-12">
         <div className="flex max-w-[680px] flex-col gap-3">

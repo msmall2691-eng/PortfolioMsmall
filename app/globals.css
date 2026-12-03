@@ -114,17 +114,24 @@
 
 @layer base {
   :root {
-    /* Fallback until <HeaderOffset> measures the real header. */
-    --header-h: 150px;
+    /*
+      Fallback until <HeaderOffset> measures the real header. These were
+      150/118/68 and guessed; measured Dec 2026 at every breakpoint they
+      are 96/116/68, and the middle band really is the tallest -- at
+      640-899px the nav sits inline but still wraps to a second row.
+      A fallback that is 54px too tall pushes anchored sections down the
+      screen for anyone without JavaScript.
+    */
+    --header-h: 96px;
   }
 
   @media (min-width: 640px) {
     :root {
-      --header-h: 118px;
+      --header-h: 116px;
     }
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 900px) {
     :root {
       --header-h: 68px;
     }
@@ -260,6 +267,39 @@
       transform: none !important;
       transition: none !important;
     }
+  }
+
+  /* --- Header elevation (components/HeaderOffset.tsx) -----------------
+     At the top of the page the header is part of the sheet. Once the page
+     moves under it, it earns a shadow and a more opaque ground so text
+     scrolling beneath never shows through the blur. `data-stuck` is set
+     by HeaderOffset; with no JS the header simply stays in its flat
+     state, which is the correct look for an unscrolled page. */
+  header[data-stuck] {
+    background-color: rgba(246, 244, 238, 0.94);
+    box-shadow: 0 1px 0 rgba(29, 31, 38, 0.04), 0 8px 24px -12px rgba(29, 31, 38, 0.18);
+  }
+
+  /* --- Section boundaries ---------------------------------------------
+     A hairline straight across the page cuts it into stacked slabs. The
+     same line, faded out at both ends, separates the sections without
+     drawing a border around each one -- which is what "one page" is
+     supposed to feel like.
+
+     Painted as a background rather than a border so it cannot collide
+     with a section that sets its own border, and so no pseudo-element is
+     needed on elements that may already use ::before. */
+  .section-rule {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-rule-section) 14%,
+      var(--color-rule-section) 86%,
+      transparent
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 1px;
+    background-position: top center;
   }
 
   .font-mono-ui {

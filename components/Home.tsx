@@ -100,7 +100,7 @@ export function Projects() {
   const featured = projects.slice(0, FEATURED_COUNT);
   const rest = projects.slice(FEATURED_COUNT);
   return (
-    <section id="work" aria-labelledby="work-h" className="section-anchor border-t border-rule-section">
+    <section id="work" aria-labelledby="work-h" className="section-anchor section-rule">
       <Container className="flex flex-col gap-5 py-9 md:gap-6 md:py-12">
         {/*
           The caption sits UNDER the heading, not opposite it.
@@ -200,7 +200,7 @@ export function Projects() {
 
 export function MoreWork() {
   return (
-    <section id="more" aria-labelledby="more-h" className="section-anchor border-t border-rule-section">
+    <section id="more" aria-labelledby="more-h" className="section-anchor section-rule">
       <Container className="grid gap-7 py-9 md:gap-10 md:py-12 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-3">
           <h2 id="more-h" className={sectionHeading}>More work</h2>
@@ -306,7 +306,7 @@ export function MoreWork() {
  */
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-h" className="section-anchor border-t border-rule-section">
+    <section id="about" aria-labelledby="about-h" className="section-anchor section-rule">
       <Container className="grid gap-6 py-9 md:grid-cols-[180px_minmax(0,72ch)] md:gap-10 md:py-12">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -330,7 +330,7 @@ export function About() {
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-h" className="section-anchor border-t border-rule-section">
+    <section id="contact" aria-labelledby="contact-h" className="section-anchor section-rule">
       <Container className="pt-9 pb-10 md:pt-12 md:pb-14">
         {/*
           gap-4 is load-bearing: at 768 the three links sit on one row beside
