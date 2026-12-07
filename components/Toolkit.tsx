@@ -6,7 +6,7 @@ export function Toolkit() {
     <section
       id="skills"
       aria-labelledby="sk-h"
-      className="section-anchor border-t border-rule-section"
+      className="section-anchor section-rule"
     >
       <Container className="flex flex-col gap-7 py-20">
         <div className="flex flex-wrap items-end justify-between gap-3">

@@ -64,11 +64,20 @@ export const links = {
  *
  * Rule for anything added here: the target must be a <section>, not a div
  * inside one, and it must be somewhere no other item already goes.
- * "Data" and "More" are deliberately absent -- both are work, and both are
- * reachable by scrolling on from Work.
+ *
+ * Data and More work were left out originally -- both are work, and both
+ * are reachable by scrolling on from Work. Meg's call, Dec 2026: put them
+ * in. On a page that is 8 screenfuls on a laptop and 12 on a phone,
+ * "reachable by scrolling" means most readers never reach them.
+ *
+ * Six is the ceiling. The nav is a horizontal scroller on narrow screens
+ * and sits inline from 640px up; a seventh item starts to crowd the
+ * résumé button at the sizes between.
  */
 export const nav = [
   { href: '#work', label: 'Work' },
+  { href: '#data', label: 'Data' },
+  { href: '#more', label: 'More' },
   { href: '#skills', label: 'Skills' },
   { href: '#about', label: 'About' },
   { href: '#resume', label: 'Résumé' },

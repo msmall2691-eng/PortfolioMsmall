@@ -1,9 +1,13 @@
 import { Container } from './ui';
-import { nav, iconLinks, profile } from '@/content/site';
+import { SectionNav } from './SectionNav';
+import { iconLinks, profile } from '@/content/site';
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-20 border-b border-rule-section bg-[rgba(246,244,238,0.86)] backdrop-blur-[10px]">
+    <header
+      data-site-header
+      className="sticky top-0 z-20 border-b border-rule-section bg-[rgba(246,244,238,0.86)] backdrop-blur-[10px] transition-[box-shadow,background-color] duration-300"
+    >
       <Container className="flex flex-wrap items-center gap-x-6 gap-y-2.5 py-3 sm:gap-y-3 sm:py-3.5">
         <a
           href="#top"
@@ -20,16 +24,7 @@ export function SiteHeader() {
           {profile.name}
         </a>
 
-        <nav
-          aria-label="Sections"
-          className="order-last -mx-6 -my-2 flex w-[calc(100%+48px)] gap-[22px] overflow-x-auto px-6 text-[14px] whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:order-none sm:mx-0 sm:ml-auto sm:w-auto sm:overflow-visible sm:px-0"
-        >
-          {nav.map((item) => (
-            <a key={item.href} href={item.href} className="inline-flex min-h-10 items-center text-neutral-300 hover:text-accent-700 sm:min-h-0">
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        <SectionNav />
 
         <div className="hidden gap-1.5 sm:ml-0 sm:flex">
           {iconLinks.map((link) => (
