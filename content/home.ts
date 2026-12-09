@@ -125,6 +125,26 @@ export const moreWork: readonly MoreRow[] = [
       { src: '/img/client-admin.webp', alt: 'An admin-services site: a serif headline reading "Administrative office support for contractors and small service-based businesses"' },
     ],
   },
+  /*
+    A third client site, added Dec 2026, and the reason this row exists
+    rather than a Selected-work card: the card format wants a case study at
+    /work/<slug>/, and a case study wants the role, stack and outcome
+    written down. Those are not established for this build, so it is
+    described by what the live site demonstrably does and nothing more.
+    No name, no link, same rule as the row above.
+  */
+  {
+    title: 'Masonry contractor site with an in-browser 3D studio',
+    line:
+      'A New Hampshire stone and brick contractor. An 18-project gallery split by trade, ' +
+      'and a 3D studio where a visitor can orbit three full assemblies, swap between four ' +
+      'stone and brick finishes under three lighting moods, and slide the veneer off to see ' +
+      'the block core and footings underneath — each one priced straight into an estimate request.',
+    links: [],
+    thumbs: [
+      { src: '/img/client-masonry.webp', alt: 'A masonry contractor site: the headline "Stonework Built for Generations." over a lit fieldstone fireplace' },
+    ],
+  },
   {
     title: 'Childcare launch',
     line: 'Brand, website, a 16-page parent guide and a social calendar for a family childcare business opening its doors.',
