@@ -69,7 +69,7 @@ export const jobs = [
 export const education = [
   {
     title: 'B.S. Business Analytics and AI',
-    detail: 'University of Southern Maine · Minor in Computer Science · Expected Dec 2028',
+    detail: 'University of Southern Maine · Minor in Computer Science · In progress',
   },
   {
     title: 'IBM Full Stack Software Developer',
