@@ -16,8 +16,11 @@ export const FORBIDDEN = [
   { label: 'client name', re: /Nash\s+Construction/i },
   { label: 'client name', re: /The\s+Remote\s+Admin/i },
   { label: 'client name', re: /Arrowhead\s+Explorers/i },
+  { label: 'client name', re: /Complete\s+Masonry/i },
+  { label: 'client name', re: /Michael\s+Isabelle/i },
   { label: 'client domain', re: /nashconstructionnh\.com/i },
   { label: 'client domain', re: /the-remote-admin\.com/i },
+  { label: 'client domain', re: /complete-masonry\.ai\.studio/i },
   { label: 'business email', re: /office@mainecleaningco\.com/i },
   // Any North American phone number that is not a 555 placeholder.
   { label: 'phone number', re: /(?<!\d)(?!555)\d{3}[-.\s]\d{3}[-.\s]\d{4}(?!\d)/ },
@@ -70,6 +73,23 @@ export const TARGETS = [
       that the gate refused. Hence the 28px of margin; keep it.
     */
     crop: [0, 220, 1422, 1020],
+    replace: [],
+  },
+  {
+    name: 'client-masonry',
+    url: 'https://complete-masonry.ai.studio/',
+    out: 'public/img/client-masonry.webp',
+    thirdParty: true,
+    /*
+      The hero below the eyebrow. Their wordmark sits in the header at
+      y=33..63 and the eyebrow "COMPLETE MASONRY - NEW HAMPSHIRE" at
+      y=165..180 (CSS px at the 1280x720 viewport), so the crop starts at
+      capture y=380 -- 20 CSS px of clearance under the eyebrow. Width is
+      held to 1884 so the box stays 16:9 without running past the fold,
+      because every frame is normalised to 1280x720 on the way out and a
+      non-16:9 crop would be stretched.
+    */
+    crop: [0, 380, 1884, 1440],
     replace: [],
   },
   {
