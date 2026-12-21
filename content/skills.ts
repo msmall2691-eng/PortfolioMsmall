@@ -137,7 +137,7 @@ export const credentials = [
   {
     tag: 'DEGREE',
     title: 'B.S. Business Analytics & AI',
-    detail: 'University of Southern Maine · CS minor · Expected Dec 2028',
+    detail: 'University of Southern Maine · Expected Dec 2028',
   },
   {
     tag: 'COURSEWORK',
@@ -145,9 +145,14 @@ export const credentials = [
     detail: 'Economics, writing, linguistics, marketing, business law',
   },
   {
-    tag: 'CERTIFICATE · IN PROGRESS',
-    title: 'IBM Full Stack Software Developer',
-    detail: 'Coursera · Expected Dec 2026',
+    tag: 'CERTIFICATE',
+    title: 'Google: Foundations of Business Intelligence',
+    detail: 'Coursera · Dec 2026',
+  },
+  {
+    tag: 'CERTIFICATE',
+    title: 'IBM: Generative AI for Data Analytics',
+    detail: 'Coursera · Dec 2026',
   },
   {
     tag: 'JOB SIMULATION',

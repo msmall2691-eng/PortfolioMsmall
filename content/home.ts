@@ -176,7 +176,6 @@ export const github = {
   stats: '2,084 commits across 9 repos in 2026, including work done with Claude Code.',
   repos: [
     { label: 'maine-cleaning-co', line: 'Website and quoting platform', href: 'https://github.com/msmall2691-eng/maine-cleaning-co' },
-    { label: 'powerbi-portfolio', line: 'Four Power BI projects', href: links.powerbi },
     { label: 'PortfolioMsmall', line: 'The code for this site', href: 'https://github.com/msmall2691-eng/PortfolioMsmall' },
   ],
   privateNote: 'BrightBase and linx are private because they handle real customer and payment data. Happy to walk through them.',

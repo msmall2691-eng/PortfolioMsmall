@@ -39,7 +39,7 @@ export const jobs = [
     ],
   },
   {
-    role: 'Founder & Principal Systems Architect',
+    role: 'Founder & Systems Developer',
     org: 'M Studio (mlinx.studio)',
     when: '2026 – present',
     points: [
@@ -55,7 +55,7 @@ export const jobs = [
     ],
   },
   {
-    role: 'Healthcare & Clinical Operations Coordinator',
+    role: 'Lead Dental Assistant and Administrative Support',
     org: 'Dental and medical practice administration',
     when: '2014 – 2018',
     points: ['Scheduling, documentation, patient flow and staff training.'],
@@ -71,11 +71,11 @@ export const jobs = [
 export const education = [
   {
     title: 'B.S. Business Analytics and AI',
-    detail: 'University of Southern Maine · Minor in Computer Science · In progress',
+    detail: 'University of Southern Maine · In progress',
   },
   {
-    title: 'IBM Full Stack Software Developer',
-    detail: 'Coursera Professional Certificate · Expected Dec 2026',
+    title: 'Coursera certificates (completed)',
+    detail: 'Foundations of Business Intelligence (Google) · Generative AI: Enhance Your Data Analytics Career (IBM) · Dec 2026',
   },
   {
     title: 'Forage job simulations (completed)',

@@ -80,7 +80,9 @@ li b{font-weight:700}
 @font-face{font-family:Inter;src:url(inter-latin.woff2);font-weight:100 900}
 @font-face{font-family:Inter;src:url(inter-latin-ext.woff2);font-weight:100 900;unicode-range:U+0100-024F,U+2190-21FF}
 body{font-family:Inter,Roboto;font-size:9.4pt}
-.disc{color:#0F766E}
+.disc{color:#0F766E;letter-spacing:.02em}
+.job{break-inside:auto}
+.hd{break-after:avoid}
 .c a{color:#0F766E;font-weight:600}
 .rule{border-top:2pt solid #0F766E}
 h2{background:#E6F4F1;border-bottom:0;border-left:3pt solid #0F766E;padding:5pt 8pt;color:#134E4A;margin-top:11pt}
@@ -92,69 +94,80 @@ li a{color:#0F766E}
 </style></head><body>
 
 <h1>MEGAN M. SMALL</h1>
-<div class="disc">BUSINESS SYSTEMS ANALYST&nbsp; |&nbsp; IMPLEMENTATION &amp; INTEGRATIONS&nbsp; |&nbsp; FRONT-END DEVELOPMENT</div>
+<div class="disc">BUSINESS SYSTEMS ANALYST&nbsp; |&nbsp; IMPLEMENTATION &amp; INTEGRATIONS</div>
 <div class="c">North Waterboro, ME&nbsp; |&nbsp; 207-432-9492&nbsp; |&nbsp; megan.small@maine.edu&nbsp; |&nbsp; <a href="https://megan.mlinx.studio">megan.mlinx.studio</a>&nbsp; |&nbsp; <a href="https://www.linkedin.com/in/engmeg26/">linkedin.com/in/engmeg26</a>&nbsp; |&nbsp; <a href="https://github.com/msmall2691-eng">github.com/msmall2691-eng</a></div>
 <div class="rule"></div>
 
+<h2>Education</h2>
+<div class="ed">
+<div class="hd"><span><b>B.S. in Business Administration, Business Analytics &amp; Artificial Intelligence</b></span></div>
+<div class="org">University of Southern Maine | In Progress, Expected Dec 2028 | GPA 3.58</div>
+<ul>
+<li>Foundations of Business Intelligence (Google) and Generative AI: Enhance Your Data Analytics Career (IBM), Coursera, Dec 2026</li>
+<li>BCG GenAI and Vista Equity Partners AI in Action job simulations (Forage), Feb 2026</li>
+</ul>
+</div>
+
 <h2>Summary</h2>
-<p class="sum">I build the systems that run a business: integrations, sync tools, automation and the screens people use them through. After eight years running a multi-crew cleaning company, I replaced the apps that didn&rsquo;t fit with software I designed and built, and I&rsquo;ve since launched two web apps for rental hosts and cleaners. Finishing a B.S. in Business Analytics &amp; AI at the University of Southern Maine.</p>
+<p class="sum">I ran a cleaning company for eight years and built the software it needed. Now I want to do that as a business systems or implementation analyst, building the sync tools and automations that save people time.</p>
 
-<h2>Launched Products</h2>
+<h2>Projects</h2>
+<p>Turn Board and LINX are launched products. The other five were built for The Maine Cleaning Company.</p>
 <ul>
-<li><b>Turn Board</b> (<a href="https://turn-board.app">turn-board.app</a>): Cleaning-turnover scheduling for Airbnb and Vrbo hosts. Imports booking calendars, flags same-day turns and gives cleaners a live link with no app or password. Includes accounts, team roles, Stripe subscription billing and email alerts. Node.js, PostgreSQL, Railway.</li>
-<li><b>LINX</b> (<a href="https://cleanlinx.pro">cleanlinx.pro</a>): New England marketplace where hosts and homeowners hire ID-verified cleaners. Booking, messaging, Stripe Connect payments, Airbnb/iCal turnover sync and email and text notifications. React, TypeScript, Express, Firebase.</li>
+<li><b>Turn Board</b> (<a href="https://turn-board.app">turn-board.app</a>): Keeps Airbnb and Vrbo cleanings on schedule. Pulls in booking calendars, flags same-day turns and sends cleaners a link, no login needed. Has team roles and Stripe billing. Node.js, PostgreSQL, Railway.</li>
+<li><b>LINX</b> (<a href="https://cleanlinx.pro">cleanlinx.pro</a>): Helps New England hosts and homeowners hire ID-verified cleaners, with booking, messaging, Stripe Connect payments and calendar sync. React, TypeScript, Express, Firebase.</li>
+<li><b>Booking Site:</b> Built an online booking app with instant pricing and self-service scheduling (React, TypeScript, Express, PostgreSQL).</li>
+<li><b>Jobber &rarr; Airtable:</b> Registered a custom app in Jobber&rsquo;s Developer Center. Keeps clients, jobs and visits in sync (OAuth 2.0, GraphQL, webhooks), with a React dashboard and searchable logs.</li>
+<li><b>Payroll Reporting:</b> Python tool on the Connecteam API that saves about 5 hours a week and catches missed clock-ins and unapproved timesheets.</li>
+<li><b>Marketing Automation:</b> Set up automatic texts and emails for follow-ups, campaigns and Google review requests.</li>
+<li><b>Data Migration:</b> Turned messy job notes into clean property records, with failures logged so the run could pick up where it stopped.</li>
 </ul>
 
-<h2>Selected Integration &amp; Automation Projects</h2>
-<ul>
-<li><b>Jobber &rarr; Airtable:</b> OAuth 2.0 integration that syncs clients, jobs and visits from Jobber&rsquo;s GraphQL API through webhooks, with a React dashboard for sync status and searchable logs.</li>
-<li><b>Payroll Reporting (Connecteam API):</b> Python payroll prep for hours, pay and mileage, formatted for Square Payroll, saving about 5 hours a week. Flags unfilled shifts, missed clock-ins and unapproved timesheets.</li>
-<li><b>Marketing Automation:</b> SMS and email sequences triggered by lead status, targeted campaigns and post-visit Google review requests.</li>
-<li><b>Data Clean-Up &amp; Migration:</b> Turned free-text job notes into structured property fields and pushed them back through a rate-limited API with failure logging and resume.</li>
-</ul>
-
-<h2>Technical &amp; Business Systems Experience</h2>
+<h2>Experience</h2>
 
 <div class="job">
-<div class="hd"><span><b>Founder &amp; Principal Systems Architect</b> | <span class="org">M Studio</span></span><span class="d">2026 &ndash; Present</span></div>
+<div class="hd"><span><b>Founder &amp; Systems Developer</b> | <span class="org">M Studio</span></span><span class="d">2026 &ndash; Present</span></div>
 <ul>
-<li><b>Full-Stack Platform Delivery:</b> Architected and deployed <i>BrightBase</i> (FastAPI, React, PostgreSQL), designing custom relational schemas (<code>ServiceLocation</code>, <code>ServicePlan</code>, <code>Job</code>, <code>Crew</code>), idempotent nightly cron schedulers, and signature-verified Twilio/Meta webhooks.</li>
-<li><b>CRM Architecture &amp; Integration:</b> Forked and extended open-source <b>Twenty CRM</b> with custom objects, REST API integrations, and automated lifecycle triggers to unify lead pipelines, scheduling, and client communications.</li>
-<li><b>Enterprise BI &amp; Semantic Modeling:</b> Engineered version-controlled <b>Power BI</b> semantic models (PBIP/TMDL star schemas, Power Query ETL, and 68 DAX measures across 3,113+ invoices) to track gross margin, crew utilization, and revenue trends.</li>
-<li><b>AI Workflow Governance:</b> Built an internal <b>AI Command Center</b> using Claude Code and the Claude Agent SDK with human-in-the-loop review gates, audit trails, and automated SOP/technical documentation.</li>
+<li><b>Platform:</b> Built BrightBase (FastAPI, React, PostgreSQL), an operations system for clients, scheduling, crews, invoicing and payroll prep, backed by 4,000+ automated tests.</li>
+<li><b>CRM:</b> Customized the open-source Twenty CRM with 7 custom objects, nightly scheduled jobs and a text, social and email inbox, backed by 109 unit tests.</li>
+<li><b>Reporting:</b> Built four Power BI reports with 68 DAX measures covering revenue across 3,100+ invoices, client retention, code history and coursework.</li>
+<li><b>Delivery:</b> Shipped 1,200+ pull requests across 13 code repositories, March to November 2026.</li>
+<li><b>Web:</b> Built and launched small business websites, including a Wix migration with 301 redirects, and M Linx Guide, digital guest guides for rental hosts.</li>
+<li><b>AI Workflows:</b> Built an internal AI Command Center (Claude Code, Claude Agent SDK) with human review gates and audit trails.</li>
 </ul>
 </div>
 
 <div class="job">
 <div class="hd"><span><b>Founder &amp; Director of Operations</b> | <span class="org">The Maine Cleaning Company</span></span><span class="d">2018 &ndash; Present</span></div>
 <ul>
-<li><b>Growth &amp; Retention:</b> Collected <b>$1M+ since 2023</b> across 4,900+ residential, commercial and rental visits, with 63% of clients rebooking.</li>
-<li><b>Software Selection &amp; Migration:</b> Evaluated 10+ platforms (Jobber, Connecteam, HubSpot, QuickBooks, Odoo), then moved to BrightBase using source-to-target mapping, a parallel payroll run and user acceptance testing.</li>
-<li><b>Process Improvement:</b> Raised visits with a cleaner assigned from 74% to 96% (2023&ndash;2025), and automated rental turnover scheduling from iCal feeds.</li>
-<li><b>Commercial Scoping &amp; Financial Controls:</b> Led on-site client discovery, commercial contract scoping, vendor and subcontractor procurement, and P&amp;L forecasting.</li>
+<li>Collected <b>$1M+ since 2023</b> across 4,900+ residential, commercial and rental visits in 40+ towns, including 900+ rental turnovers; 63% of clients rebooked. 4.9-star Google rating.</li>
+<li>Hired, trained and managed 50+ employees and subcontractors, and wrote the standards and training they used.</li>
+<li>Built BrightBase and moved the office and crews onto it from Jobber and Connecteam, mapping the data, running payroll in parallel and testing with users.</li>
+<li>Raised visits with an assigned cleaner from 74% to 96% and recurring work from 90% to 97% (2023&ndash;2025).</li>
+<li>Automated rental turnover scheduling from Airbnb and Vrbo calendars, and connected tools with Zapier, Make and Google Apps Script.</li>
+<li>Scoped commercial contracts with clients, handled vendors and forecast profit and loss.</li>
 </ul>
 </div>
 
 <div class="job">
-<div class="hd"><span><b>Healthcare &amp; Clinical Operations Coordinator</b> | <span class="org">Dental &amp; Medical Practice Administration</span></span><span class="d">2014 &ndash; 2018</span></div>
+<div class="hd"><span><b>Lead Dental Assistant and Administrative Support</b> | <span class="org">Southern Maine Practices</span></span><span class="d">2014 &ndash; 2018</span></div>
 <ul>
-<li><b>Clinical Systems &amp; Data Integrity:</b> Administered Electronic Health Record (EHR) and practice management databases, enforcing accurate clinical documentation, insurance verification, and HIPAA-compliant record lifecycles.</li>
-<li><b>Cross-Functional Workflow Coordination:</b> Partnered with clinical providers, billing specialists, and external vendors to streamline patient intake, scheduling, and regulatory audit readiness.</li>
+<li>Managed electronic health records (Eaglesoft), insurance verification and HIPAA-compliant documentation.</li>
+<li>Coordinated patient intake and scheduling with providers, billing staff and vendors, supporting audit readiness.</li>
 </ul>
 </div>
 
-<h2>Education &amp; Credentials</h2>
-<div class="ed">
-<div class="hd"><span><b>B.S.B.A. in Business Analytics &amp; Artificial Intelligence</b> (Minor in Computer Science)</span><span class="d">In Progress</span></div>
-<div class="org">University of Southern Maine</div>
+<div class="job">
+<div class="hd"><span><b>Administrative Assistant</b> | <span class="org">SMCC Office of the President</span></span><span class="d">2013 &ndash; 2014</span></div>
 <ul>
-<li><b>Certifications &amp; Simulations:</b> IBM Full Stack Software Developer Professional Certificate (Coursera, In Progress, Expected Dec 2026); BCG GenAI &amp; Vista Equity Partners AI in Action Job Simulations (Forage, Feb 2026).</li>
+<li>Handled correspondence, scheduling and confidential records.</li>
 </ul>
 </div>
 
-<h2>Core Competencies &amp; Technical Stack</h2>
+<h2>Skills</h2>
 <div class="comp">
-<p><b>Business Analysis &amp; Delivery:</b> Requirements Engineering, Process Mapping, Source-to-Target Data Migration, UAT &amp; Parallel Validation, SOP Documentation, Agile SDLC, Stakeholder Discovery, Vendor &amp; P&amp;L Management</p>
-<p><b>Platforms, Data &amp; Engineering:</b> SQL, PostgreSQL, Power BI (DAX, Power Query, PBIP/TMDL), ETL &amp; Reconciliation, Python, FastAPI, Node.js, TypeScript, React, Firebase, Stripe Connect, REST &amp; GraphQL APIs, OAuth 2.0, Webhooks, Supabase, Airtable, Google Calendar API, Docker, Railway, Linux/VPS, Git/GitHub CI/CD, Twenty CRM, Odoo, HubSpot, QuickBooks, Twilio, AI-assisted development (Claude Code, Google AI Studio)</p>
+<p><b>Business Analysis:</b> Requirements Gathering, Process Mapping, Data Migration, UAT, SOP Documentation, Agile, Stakeholder Discovery, Business Intelligence, Dashboards, Data Analysis</p>
+<p><b>Data &amp; Development:</b> SQL, PostgreSQL, Power BI, DAX, Power Query, ETL, Python, FastAPI, JavaScript, TypeScript, React, Node.js, REST APIs, GraphQL, OAuth 2.0, Webhooks, Git/GitHub, Docker, Linux</p>
+<p><b>Platforms:</b> Stripe, Supabase, Firebase, Airtable, Twilio, Jobber, Connecteam, Twenty CRM, QuickBooks, Zapier, Make, Google Apps Script, Railway, Google Calendar API, Claude Code, Google AI Studio</p>
 </div>
 </body></html>

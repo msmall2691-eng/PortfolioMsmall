@@ -10,16 +10,11 @@ import {
   daxMeasure,
   type ChartId,
 } from '@/content/data';
-import { links } from '@/content/site';
 
 type SectionLink = { href: string; label: string };
 
-const sectionLinks: readonly SectionLink[] = [
-  // Public: four .pbip projects, model and measures readable in Git.
-  { href: links.powerbi, label: 'All four Power BI models ↗' },
-  { href: links.powerbiUsm, label: 'USM academic progress ↗' },
-  { href: links.powerbiStack, label: 'Software stack: build vs buy ↗' },
-];
+// The report repo holds school and business data, so it isn't linked.
+const sectionLinks: readonly SectionLink[] = [];
 
 // Section heading size lives in ui.tsx as `sectionHeading`. See the note there.
 

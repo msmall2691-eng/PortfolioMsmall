@@ -39,11 +39,6 @@ export const links = {
   studioLabel: 'mlinx.studio',
   maineclean: 'https://www.maineclean.co',
   serviceAreas: 'https://www.maineclean.co/service-areas',
-  powerbi: 'https://github.com/msmall2691-eng/powerbi-portfolio',
-  powerbiUsm:
-    'https://github.com/msmall2691-eng/powerbi-portfolio/tree/main/USM-Academic-Progress',
-  powerbiStack:
-    'https://github.com/msmall2691-eng/powerbi-portfolio/tree/main/Software-Stack',
 } as const;
 
 

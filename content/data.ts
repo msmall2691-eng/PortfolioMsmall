@@ -38,7 +38,7 @@ export const dataSection = {
   intro:
     'Three and a half years of invoices and client records from my cleaning company, cleaned, anonymized and modeled in Power BI. The software audit beside them became the requirements for BrightBase.',
   privacyNote:
-    'No client names or addresses — every client is a key in the model. Each figure on this page is a row count from the published .pbip, so it can be checked against the repository.',
+    'No client names or addresses — every client is a key in the model. Each figure on this page is a row count from the Power BI model.',
 } as const;
 
 export const kpis = [
