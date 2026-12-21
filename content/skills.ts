@@ -102,7 +102,7 @@ const GROUPS: readonly Omit<SkillGroup, 'n' | 'color'>[] = [
     name: 'AI',
     sub: 'Agents that draft, people who approve',
     tools: [
-      'Claude API', 'Claude Agent SDK', 'Claude Code', 'Gemini API', 'Prompt design',
+      'Claude API', 'Claude Agent SDK', 'MCP servers', 'Claude Code', 'Gemini API', 'Prompt design',
       'AI-assisted development',
     ],
   },
@@ -137,7 +137,7 @@ export const credentials = [
   {
     tag: 'DEGREE',
     title: 'B.S. Business Analytics & AI',
-    detail: 'University of Southern Maine · Expected Dec 2028',
+    detail: 'Minor in Computer Science · University of Southern Maine · Expected Dec 2028',
   },
   {
     tag: 'COURSEWORK',

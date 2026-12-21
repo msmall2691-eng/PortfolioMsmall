@@ -70,7 +70,7 @@ export const projects: readonly Project[] = [
   {
     title: 'Agent Command Center',
     tag: 'AI internal tool',
-    line: 'AI assistants that draft work for me to approve before anything changes.',
+    line: 'AI assistants connected to BrightBase through an MCP server I built. Every change waits for my approval.',
     img: '/img/acc-console.webp',
     alt: 'Agent Command Center console',
     position: 'top left',

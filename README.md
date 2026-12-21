@@ -60,8 +60,8 @@ registrar changes: add it under **Project → Settings → Domains**.
 
 `public/Megan-Small-Resume.pdf` is generated from `resume/resume.html`. Edit the
 HTML, then run `node resume/build-pdf.mjs` (needs Playwright with Chromium) and
-commit both files. Keep it two pages, keep its links on megan.mlinx.studio, and
-keep it in step with `content/resume.ts`.
+commit both files. Keep it ONE page (the build refuses otherwise), keep its
+portfolio links on megan.mlinx.studio, and keep it in step with `content/resume.ts`.
 
 ## Sharing
 

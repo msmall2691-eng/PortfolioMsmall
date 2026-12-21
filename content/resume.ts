@@ -15,9 +15,9 @@ export const resumeHeader = {
 export const resumeCard = {
   name: profile.fullName,
   // Must match the PDF's subtitle exactly; they sit on the same page.
-  title: 'Business Systems Analyst · Implementation & Integrations · Front-End Development',
+  title: 'Business Systems | Implementation & Integrations',
   contact: `${profile.locationShort} · ${profile.email} · ${links.studioLabel} · github.com/${links.githubLabel}`,
-  summary: `${YEARS_IN_BUSINESS_WORD} years running a multi-crew cleaning company and every system behind it, from booking to payroll. When the apps we paid for didn’t fit how we worked, I designed and built BrightBase, the system the company runs on today. Now looking for a team where I can do this full-time: figure out how the work really flows, find where it breaks, and build the fix.`,
+  summary: `Business owner and systems builder who ran every side of a multi-crew service company for ${YEARS_IN_BUSINESS_WORD.toLowerCase()} years and built the software it needed. Now studying online and looking to join a team building larger projects.`,
 } as const;
 
 export const jobs = [
@@ -30,7 +30,6 @@ export const jobs = [
       'Got visits with a cleaner assigned from 74% to 96% and recurring work from 90% to 97% (2023–2025), with booked value per hour up 20%.',
       'Ran intake, quoting, scheduling, payroll and billing, including 500+ online booking requests, about 70% of which booked.',
       'Tested the big field-service and CRM apps, including Jobber, Housecall Pro, Connecteam and HubSpot. None fit, so I gathered requirements from the office and crews, documented the data model and built BrightBase.',
-      'Led an audit that folded 12 of 28 paid subscriptions into one system.',
       'Rolled BrightBase out in phases, migrating and validating the data, until it ran scheduling, dispatch, invoicing, payments and subcontractor payouts.',
       'Tested every release against written acceptance criteria, with automated tests and user acceptance testing by the office and crews. Ran payroll in parallel for a full pay period and tested invoices and Stripe payments before billing real customers.',
       'Wrote the business rules for subcontractor payouts and fixed the sync errors that were creating duplicate jobs.',
@@ -40,7 +39,7 @@ export const jobs = [
   },
   {
     role: 'Founder & Systems Developer',
-    org: 'M Studio (mlinx.studio)',
+    org: 'MLINX Studio (M Studio), part-time freelance',
     when: '2026 – present',
     points: [
       'Build and hand off websites and tools for small businesses, from scoping to launch. Clients own every account.',
@@ -55,8 +54,8 @@ export const jobs = [
     ],
   },
   {
-    role: 'Lead Dental Assistant and Administrative Support',
-    org: 'Dental and medical practice administration',
+    role: 'Lead Dental Assistant & Administrative Support',
+    org: 'Southern Maine Practices',
     when: '2014 – 2018',
     points: ['Scheduling, documentation, patient flow and staff training.'],
   },
@@ -71,7 +70,7 @@ export const jobs = [
 export const education = [
   {
     title: 'B.S. Business Analytics and AI',
-    detail: 'University of Southern Maine · In progress',
+    detail: 'Minor in Computer Science · University of Southern Maine · Expected Dec 2028 · GPA 3.58',
   },
   {
     title: 'Coursera certificates (completed)',

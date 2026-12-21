@@ -225,7 +225,7 @@ export const caseStudies: readonly CaseStudy[] = [
       'Case study: an AI agent command center with three crews and an approval step on every change. Built by Megan Small on Claude.',
     meta: [
       { label: 'Role', value: 'Design and build, solo' },
-      { label: 'Stack', value: 'React · FastAPI · Claude Agent SDK' },
+      { label: 'Stack', value: 'React · FastAPI · Claude Agent SDK · MCP' },
       { label: 'Rule', value: 'Nothing sends, pays or deploys without a tap' },
     ],
     image: {
@@ -247,6 +247,23 @@ export const caseStudies: readonly CaseStudy[] = [
         ],
       },
       {
+        kind: 'boxes',
+        eyebrow: 'THE CONNECTION',
+        heading: 'A custom MCP server for BrightBase',
+        intro:
+          'I built an MCP (Model Context Protocol) server so the agents can work with live BrightBase requests, texts and emails through a fixed set of tools.',
+        facts: [
+          { value: '9', label: 'tools' },
+          { value: '5', label: 'read tools, run on their own' },
+          { value: '4', label: 'write tools, wait for approval' },
+        ],
+        boxes: [
+          { title: 'Read', items: ['Customer requests and counts by status', 'Text and email threads', 'A full conversation'] },
+          { title: 'Write, with approval', items: ['Send a text or an email', 'Update a request', 'Turn a request into a quote'] },
+        ],
+        note: 'The server runs inside the command center, so outside apps cannot connect to it.',
+      },
+      {
         kind: 'decisions',
         eyebrow: 'DECISIONS',
         heading: 'Three choices and their trade-offs',
@@ -257,9 +274,9 @@ export const caseStudies: readonly CaseStudy[] = [
             cost: 'Big build tasks mean many taps.',
           },
           {
-            title: 'Read-only connections',
-            why: 'Agents can pull from Gmail, Calendar and Drive but never send or pay.',
-            cost: 'The final send is still done by hand.',
+            title: 'Approve the exact message',
+            why: 'Before a text or email goes out, the approval card shows who it goes to and what it says.',
+            cost: 'Nothing goes out while I am away.',
           },
           {
             title: 'Rules belong to the crew',

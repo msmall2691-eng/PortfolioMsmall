@@ -14,6 +14,7 @@
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { writeFile } from 'node:fs/promises';
 import { FORBIDDEN } from '../scripts/shot-targets.mjs';
 
 // Only the rules that identify someone else. Megan's own phone number and
@@ -28,7 +29,7 @@ const out = process.argv[2]
   ? path.resolve(process.argv[2])
   : path.join(here, '..', 'public', 'Megan-Small-Resume.pdf');
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] } : {});
 const page = await browser.newPage();
 await page.goto('file://' + path.join(here, 'resume.html'));
 await page.waitForTimeout(500);
@@ -48,25 +49,14 @@ if (hits.length) {
   process.exit(1);
 }
 
-// A4 with a running footer, matching the resume Meg built. Page numbers
-// come from Chromium's own footer template, which is the only way to get
-// "Page 1 of 2" right -- CSS page counters do not work in this renderer.
-await page.pdf({
-  path: out,
-  format: 'A4',
-  printBackground: true,
-  tagged: true,
-  // Playwright margins take in/cm/mm/px, not pt. 51pt = 0.7083in is the
-  // left and right margin measured off Meg's own PDF.
-  margin: { top: '0.5833in', bottom: '0.75in', left: '0.7083in', right: '0.7083in' },
-  displayHeaderFooter: true,
-  headerTemplate: '<span></span>',
-  footerTemplate:
-    '<div style="width:100%;margin:0 51pt;font:8.5pt Helvetica,Arial,sans-serif;' +
-    'color:#64748B;display:flex;justify-content:space-between;">' +
-    '<span>Megan M. Small | Resume</span>' +
-    '<span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span>' +
-    '</div>',
-});
+// US Letter, one page, margins from the @page rule in resume.html.
+const pdf = await page.pdf({ printBackground: true, preferCSSPageSize: true, tagged: true });
+const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
+if (pages !== 1) {
+  await browser.close();
+  console.error(`Refusing to write the résumé: it is ${pages} pages, and it should be one.`);
+  process.exit(1);
+}
+await writeFile(out, pdf);
 await browser.close();
 console.log('Wrote ' + out);
