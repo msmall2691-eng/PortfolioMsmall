@@ -46,7 +46,7 @@
 @font-face{font-family:'Roboto Mono';src:url(../app/fonts/roboto-mono-latin.woff2);font-weight:400}
 *{box-sizing:border-box}
 body{margin:0;font-family:Roboto;color:#1E293B;font-size:9.8pt;line-height:1.38;
-     -webkit-font-smoothing:antialiased}
+     -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 code{font-family:'Roboto Mono';font-size:.94em;color:#1E293B}
 h1{font-size:20pt;letter-spacing:.012em;margin:0;line-height:1.1;font-weight:700;color:#0F172A}
 .disc{color:#1D4ED8;font-size:9.5pt;font-weight:700;letter-spacing:.055em;line-height:1.5;margin-top:3.2pt}
@@ -75,30 +75,48 @@ li b{font-weight:700}
 .comp{margin-top:5.4pt}
 .comp p{margin-top:4.4pt}
 .comp p:first-child{margin-top:0}
+
+/* Teal Inter design, matching the copy Meg sent on 20 Dec 2026. */
+@font-face{font-family:Inter;src:url(inter-latin.woff2);font-weight:100 900}
+@font-face{font-family:Inter;src:url(inter-latin-ext.woff2);font-weight:100 900;unicode-range:U+0100-024F,U+2190-21FF}
+body{font-family:Inter,Roboto;font-size:9.4pt}
+.disc{color:#0F766E}
+.c a{color:#0F766E;font-weight:600}
+.rule{border-top:2pt solid #0F766E}
+h2{background:#E6F4F1;border-bottom:0;border-left:3pt solid #0F766E;padding:5pt 8pt;color:#134E4A;margin-top:11pt}
+li::before{background:#0F766E;border-radius:0;width:3.5pt;height:3.5pt}
+li b{color:#0F766E}
+li a{color:#0F766E}
+.hd .org{color:#0F766E}
+.sum{font-size:9.6pt}
 </style></head><body>
 
 <h1>MEGAN M. SMALL</h1>
-<div class="disc">BUSINESS SYSTEMS ANALYST&nbsp; |&nbsp; SOFTWARE IMPLEMENTATION&nbsp; |&nbsp; OPERATIONS &amp; SOLUTIONS ENGINEERING</div>
+<div class="disc">BUSINESS SYSTEMS ANALYST&nbsp; |&nbsp; IMPLEMENTATION &amp; INTEGRATIONS&nbsp; |&nbsp; FRONT-END DEVELOPMENT</div>
 <div class="c">North Waterboro, ME&nbsp; |&nbsp; 207-432-9492&nbsp; |&nbsp; megan.small@maine.edu&nbsp; |&nbsp; <a href="https://megan.mlinx.studio">megan.mlinx.studio</a>&nbsp; |&nbsp; <a href="https://www.linkedin.com/in/engmeg26/">linkedin.com/in/engmeg26</a>&nbsp; |&nbsp; <a href="https://github.com/msmall2691-eng">github.com/msmall2691-eng</a></div>
 <div class="rule"></div>
 
 <h2>Summary</h2>
-<p class="sum">With over a decade of hands-on experience in business operations and building custom operational platforms from the ground up, I bridge the gap between high-level business strategy and the technical execution required to achieve it. My work centers on practical efficiency: identifying operational bottlenecks and building reliable technical systems that improve how teams work day to day.</p>
-<p class="sum">Currently pursuing a B.S.B.A. in Business Analytics &amp; AI (Minor in Computer Science), I combine formal analytical training with real-world software delivery. I specialize in custom CRM integrations, automated workflows, and data-driven dashboards that unify disconnected tools into a single source of truth, directly improving efficiency, user adoption, and bottom-line revenue.</p>
+<p class="sum">I build the systems that run a business: integrations, sync tools, automation and the screens people use them through. After eight years running a multi-crew cleaning company, I replaced the apps that didn&rsquo;t fit with software I designed and built, and I&rsquo;ve since launched two web apps for rental hosts and cleaners. Finishing a B.S. in Business Analytics &amp; AI at the University of Southern Maine.</p>
+
+<h2>Launched Products</h2>
+<ul>
+<li><b>Turn Board</b> (<a href="https://turn-board.app">turn-board.app</a>): Cleaning-turnover scheduling for Airbnb and Vrbo hosts. Imports booking calendars, flags same-day turns and gives cleaners a live link with no app or password. Includes accounts, team roles, Stripe subscription billing and email alerts. Node.js, PostgreSQL, Railway.</li>
+<li><b>LINX</b> (<a href="https://cleanlinx.pro">cleanlinx.pro</a>): New England marketplace where hosts and homeowners hire ID-verified cleaners. Booking, messaging, Stripe Connect payments, Airbnb/iCal turnover sync and email and text notifications. React, TypeScript, Express, Firebase.</li>
+</ul>
 
 <h2>Selected Integration &amp; Automation Projects</h2>
 <ul>
-<li><b>Jobber &rarr; Airtable Integration:</b> Built an OAuth 2.0 integration (with automatic token refresh) that syncs clients, jobs, and visits from Jobber&rsquo;s GraphQL API into Airtable via webhooks, plus a React/TypeScript dashboard for connection status, sync counts, and searchable webhook logs.</li>
-<li><b>Payroll &amp; Operations Reporting (Connecteam API):</b> Automated payroll prep in Python: hours, pay, and IRS-rate mileage reimbursement calculated per employee and formatted for Square Payroll, saving ~5 hours/week. Added an operations report flagging unfilled shifts, late or missed clock-ins, and unapproved timesheets.</li>
-<li><b>Lifecycle &amp; Marketing Automation:</b> Built SMS/email drip sequences that auto-enroll contacts on lead-status changes (database triggers + scheduled jobs), audience-filtered blast campaigns, and post-visit Google review requests timed to follow the thank-you message.</li>
-<li><b>Bulk Data Clean-Up &amp; API Migration:</b> Parsed unstructured job descriptions into structured property fields (square footage, rooms, access, pets) and pushed standardized records back through a rate-limited REST API with throttling, failure logging, and resume.</li>
-<li><b>Scheduling &amp; Calendar Sync:</b> Built a scheduling app (React, Express, PostgreSQL/Drizzle) with two-way Google Calendar sync and role-based access for service providers and clients.</li>
+<li><b>Jobber &rarr; Airtable:</b> OAuth 2.0 integration that syncs clients, jobs and visits from Jobber&rsquo;s GraphQL API through webhooks, with a React dashboard for sync status and searchable logs.</li>
+<li><b>Payroll Reporting (Connecteam API):</b> Python payroll prep for hours, pay and mileage, formatted for Square Payroll, saving about 5 hours a week. Flags unfilled shifts, missed clock-ins and unapproved timesheets.</li>
+<li><b>Marketing Automation:</b> SMS and email sequences triggered by lead status, targeted campaigns and post-visit Google review requests.</li>
+<li><b>Data Clean-Up &amp; Migration:</b> Turned free-text job notes into structured property fields and pushed them back through a rate-limited API with failure logging and resume.</li>
 </ul>
 
 <h2>Technical &amp; Business Systems Experience</h2>
 
 <div class="job">
-<div class="hd"><span><b>Founder &amp; Principal Systems Architect</b> | <span class="org">MLinx Studio</span></span><span class="d">2026 &ndash; Present</span></div>
+<div class="hd"><span><b>Founder &amp; Principal Systems Architect</b> | <span class="org">M Studio</span></span><span class="d">2026 &ndash; Present</span></div>
 <ul>
 <li><b>Full-Stack Platform Delivery:</b> Architected and deployed <i>BrightBase</i> (FastAPI, React, PostgreSQL), designing custom relational schemas (<code>ServiceLocation</code>, <code>ServicePlan</code>, <code>Job</code>, <code>Crew</code>), idempotent nightly cron schedulers, and signature-verified Twilio/Meta webhooks.</li>
 <li><b>CRM Architecture &amp; Integration:</b> Forked and extended open-source <b>Twenty CRM</b> with custom objects, REST API integrations, and automated lifecycle triggers to unify lead pipelines, scheduling, and client communications.</li>
@@ -110,9 +128,9 @@ li b{font-weight:700}
 <div class="job">
 <div class="hd"><span><b>Founder &amp; Director of Operations</b> | <span class="org">The Maine Cleaning Company</span></span><span class="d">2018 &ndash; Present</span></div>
 <ul>
-<li><b>Revenue &amp; Retention Growth:</b> Scaled multi-crew residential and commercial operations from launch to <b>$1M+ in cumulative revenue</b> across 4,900+ service visits while sustaining a 97% recurring client retention rate.</li>
-<li><b>ERP/SaaS Selection &amp; Zero-Downtime Migration:</b> Evaluated, configured, and migrated records across 10+ platforms (Odoo, QuickBooks, Jobber, Connecteam, HubSpot) before executing a zero-downtime cutover to BrightBase via source-to-target mapping, parallel payroll runs, and structured UAT validation.</li>
-<li><b>Process Automation &amp; Data Hygiene:</b> Automated short-term rental turnover scheduling via iCal feeds and standardized operational SOPs, lifting cleaner assignment rates from 74% to 96% and eliminating duplicate CRM records.</li>
+<li><b>Growth &amp; Retention:</b> Collected <b>$1M+ since 2023</b> across 4,900+ residential, commercial and rental visits, with 63% of clients rebooking.</li>
+<li><b>Software Selection &amp; Migration:</b> Evaluated 10+ platforms (Jobber, Connecteam, HubSpot, QuickBooks, Odoo), then moved to BrightBase using source-to-target mapping, a parallel payroll run and user acceptance testing.</li>
+<li><b>Process Improvement:</b> Raised visits with a cleaner assigned from 74% to 96% (2023&ndash;2025), and automated rental turnover scheduling from iCal feeds.</li>
 <li><b>Commercial Scoping &amp; Financial Controls:</b> Led on-site client discovery, commercial contract scoping, vendor and subcontractor procurement, and P&amp;L forecasting.</li>
 </ul>
 </div>
@@ -137,6 +155,6 @@ li b{font-weight:700}
 <h2>Core Competencies &amp; Technical Stack</h2>
 <div class="comp">
 <p><b>Business Analysis &amp; Delivery:</b> Requirements Engineering, Process Mapping, Source-to-Target Data Migration, UAT &amp; Parallel Validation, SOP Documentation, Agile SDLC, Stakeholder Discovery, Vendor &amp; P&amp;L Management</p>
-<p><b>Platforms, Data &amp; Engineering:</b> SQL, PostgreSQL, Power BI (DAX, Power Query, PBIP/TMDL), ETL &amp; Reconciliation, Python, FastAPI, React, REST &amp; GraphQL APIs, OAuth 2.0, Webhooks, Supabase, Airtable, Google Calendar API, Docker, Linux/VPS, Git/GitHub CI/CD, Twenty CRM, Odoo, HubSpot, QuickBooks, Stripe, Twilio, Claude Code</p>
+<p><b>Platforms, Data &amp; Engineering:</b> SQL, PostgreSQL, Power BI (DAX, Power Query, PBIP/TMDL), ETL &amp; Reconciliation, Python, FastAPI, Node.js, TypeScript, React, Firebase, Stripe Connect, REST &amp; GraphQL APIs, OAuth 2.0, Webhooks, Supabase, Airtable, Google Calendar API, Docker, Railway, Linux/VPS, Git/GitHub CI/CD, Twenty CRM, Odoo, HubSpot, QuickBooks, Twilio, AI-assisted development (Claude Code, Google AI Studio)</p>
 </div>
 </body></html>

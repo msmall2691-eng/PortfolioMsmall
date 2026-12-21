@@ -15,7 +15,7 @@ export const resumeHeader = {
 export const resumeCard = {
   name: profile.fullName,
   // Must match the PDF's subtitle exactly; they sit on the same page.
-  title: 'Business Systems Analyst · Software Implementation · Operations & Solutions Engineering',
+  title: 'Business Systems Analyst · Implementation & Integrations · Front-End Development',
   contact: `${profile.locationShort} · ${profile.email} · ${links.studioLabel} · github.com/${links.githubLabel}`,
   summary: `${YEARS_IN_BUSINESS_WORD} years running a multi-crew cleaning company and every system behind it, from booking to payroll. When the apps we paid for didn’t fit how we worked, I designed and built BrightBase, the system the company runs on today. Now looking for a team where I can do this full-time: figure out how the work really flows, find where it breaks, and build the fix.`,
 } as const;
@@ -44,6 +44,8 @@ export const jobs = [
     when: '2026 – present',
     points: [
       'Build and hand off websites and tools for small businesses, from scoping to launch. Clients own every account.',
+      'Launched Turn Board (turn-board.app), cleaning-turnover scheduling for Airbnb and Vrbo hosts, with accounts, team roles and Stripe subscription billing.',
+      'Launched LINX (cleanlinx.pro), a New England marketplace for hiring ID-verified cleaners, with Stripe Connect payments and iCal turnover sync.',
       // Described, not named -- see the note in content/home.ts.
       'Moved a general contractor off Wix with 301 redirects and Search Console verification, and built and launched a marketing site for an admin-services firm.',
       'Built a masonry contractor a site around an in-browser 3D studio: visitors orbit three build assemblies, swap four stone and brick finishes under three lighting moods, slide the veneer back to the block core, and turn any configuration into an estimate request.',

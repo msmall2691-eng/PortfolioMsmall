@@ -113,7 +113,7 @@ export function Projects() {
         */}
         <div className="flex flex-col gap-1.5">
           <h2 id="work-h" className={sectionHeading}>Projects</h2>
-          <p className="max-w-[46ch] text-[14px] text-neutral-400">Each one links to a short case study.</p>
+          <p className="max-w-[46ch] text-[14px] text-neutral-400">Live products and short case studies.</p>
         </div>
         <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
           {featured.map((p) => (
@@ -155,7 +155,7 @@ export function Projects() {
                   390, 768 and 1440 before this.
                 */}
                 <p className="mt-auto flex gap-4 pt-0.5 text-[14px]">
-                  <span className="text-accent-soft">Case study →</span>
+                  <span className="text-accent-soft">{p.href.startsWith('http') ? 'Live site ↗' : 'Case study →'}</span>
                   {p.extra ? (
                     <span className="relative z-10">
                       <Go href={p.extra.href}>{p.extra.label} ↗</Go>
@@ -182,7 +182,7 @@ export function Projects() {
                 <span className="text-[14px] leading-[1.5] text-neutral-400">{p.line}</span>
                 {/* Same stretched-link rule as the cards above. */}
                 <span className="flex gap-4 pt-0.5 text-[14px]">
-                  <span className="text-accent-soft">Case study →</span>
+                  <span className="text-accent-soft">{p.href.startsWith('http') ? 'Live site ↗' : 'Case study →'}</span>
                   {p.extra ? (
                     <span className="relative z-10">
                       <Go href={p.extra.href}>{p.extra.label} ↗</Go>
