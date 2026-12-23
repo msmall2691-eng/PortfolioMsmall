@@ -9,15 +9,15 @@ import { profile, links, YEARS_IN_BUSINESS_WORD } from './site';
 export const resumeHeader = {
   eyebrow: 'RÉSUMÉ',
   heading: 'Experience and education',
-  line: 'Open to business systems, implementation and front-end roles.',
+  line: 'Open to business systems, RevOps, implementation and solutions engineering roles.',
 } as const;
 
 export const resumeCard = {
   name: profile.fullName,
   // Must match the PDF's subtitle exactly; they sit on the same page.
-  title: 'Business Systems | Implementation & Integrations',
+  title: 'Business Systems & RevOps | Implementation & Solutions Engineering',
   contact: `${profile.locationShort} · ${profile.email} · ${links.studioLabel} · github.com/${links.githubLabel}`,
-  summary: `Business owner and systems builder who ran every side of a multi-crew service company for ${YEARS_IN_BUSINESS_WORD.toLowerCase()} years and built the software it needed. Now studying online and looking to join a team building larger projects.`,
+  summary: `Founder and business systems builder with ${YEARS_IN_BUSINESS_WORD.toLowerCase()} years scaling a $1M+ multi-crew service operation and shipping the CRM, quoting, automation and BI platforms it runs on. Combining operator P&L ownership with full-stack implementation, UAT and analytics.`,
 } as const;
 
 export const jobs = [
@@ -26,20 +26,19 @@ export const jobs = [
     org: 'The Maine Cleaning Company',
     when: '2018 – present',
     points: [
-      'Collected $1M+ since 2023 (peak year 2024: $410K+) across 4,900+ residential, commercial and rental visits in 40+ Maine towns. 4.9-star Google rating, 63% of clients rebooked, and bad debt stayed under 0.1%.',
-      'Got visits with a cleaner assigned from 74% to 96% and recurring work from 90% to 97% (2023–2025), with booked value per hour up 20%.',
-      'Ran intake, quoting, scheduling, payroll and billing, including 500+ online booking requests, about 70% of which booked.',
-      'Tested the big field-service and CRM apps, including Jobber, Housecall Pro, Connecteam and HubSpot. None fit, so I gathered requirements from the office and crews, documented the data model and built BrightBase.',
-      'Rolled BrightBase out in phases, migrating and validating the data, until it ran scheduling, dispatch, invoicing, payments and subcontractor payouts.',
-      'Tested every release against written acceptance criteria, with automated tests and user acceptance testing by the office and crews. Ran payroll in parallel for a full pay period and tested invoices and Stripe payments before billing real customers.',
-      'Wrote the business rules for subcontractor payouts and fixed the sync errors that were creating duplicate jobs.',
-      'Connected Stripe, Twilio, Google Calendar, Gmail, Airbnb and VRBO calendars and Facebook lead ads, with one intake path for every website form.',
-      'Hired, trained and managed 50+ employees and subcontractors, and wrote the SOPs and training courses they used.',
+      'Scaled multi-segment field ops across 4,900+ visits and 40 Maine towns to $1.09M revenue since 2023 ($413K peak year, +19% YoY; 4.9-star Google rating; 99.2% collection rate, bad debt under 0.1%).',
+      'Grew commercial (+59% YoY; $49.6K avg account, up to $110K+) and short-term rental (+100% YoY) lines via on-site commercial scoping and instant-estimate systems—more than doubling revenue per active client ($2,294 to $4,887) and lifting recurring visit share from 90% to 97%+.',
+      'Systematized dispatch, crew delegation and vendor operations (office vendors, bulk natural cleaning supplies, commercial laundry)—raising cleaner assignment from 74% to 96%, cutting job closeout lag 84% (6.7 to 1.1 days) and absorbing summer peaks of 220+ visits/month.',
+      'Ran intake, quoting, scheduling, payroll and billing, including 500+ online booking requests (~70% booked) and a 63% repeat client rate.',
+      'Evaluated 10+ field-service and CRM platforms (Jobber, Housecall Pro, Connecteam, HubSpot); gathered requirements from office and field teams, documented the relational model and built BrightBase to consolidate overlapping tools.',
+      'Rolled BrightBase out in phases, migrating and validating data until it ran scheduling, dispatch, invoicing, Stripe payments and subcontractor payouts—with written acceptance criteria, automated tests, staff UAT and a full parallel payroll cutover.',
+      'Automated payroll prep in Python via the Connecteam API (~5 hrs/week saved) and connected Stripe, Twilio, Google Calendar, Gmail, Airbnb/VRBO iCal feeds and Facebook lead ads into one intake pipeline.',
+      'Hired, trained and managed 50+ employees and subcontractors, backed by standardized SOPs, training courses and P&L ownership.',
     ],
   },
   {
     role: 'Founder & Systems Developer',
-    org: 'MLINX Studio (M Studio), part-time freelance',
+    org: 'MLinx Studio, part-time freelance',
     when: '2026 – present',
     points: [
       'Build and hand off websites and tools for small businesses, from scoping to launch. Clients own every account.',
