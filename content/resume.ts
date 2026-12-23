@@ -15,9 +15,9 @@ export const resumeHeader = {
 export const resumeCard = {
   name: profile.fullName,
   // Must match the PDF's subtitle exactly; they sit on the same page.
-  title: 'Business Systems & RevOps | Implementation & Solutions Engineering',
+  title: 'Business Systems & RevOps | Software Implementation & Solutions Engineering',
   contact: `${profile.locationShort} · ${profile.email} · ${links.studioLabel} · github.com/${links.githubLabel}`,
-  summary: `Founder and business systems builder with ${YEARS_IN_BUSINESS_WORD.toLowerCase()} years scaling a $1M+ multi-crew service operation and shipping the CRM, quoting, automation and BI platforms it runs on. Combining operator P&L ownership with full-stack implementation, UAT and analytics.`,
+  summary: `Operator-turned-systems builder with ${YEARS_IN_BUSINESS_WORD.toLowerCase()} years scaling a $1M+ multi-crew service business and architecting the CRM, quoting, automation and BI platforms it runs on. Proven end-to-end across requirements gathering, SaaS/ERP evaluation, open-source CRM extension, UAT, parallel cutovers and revenue analytics.`,
 } as const;
 
 export const jobs = [
@@ -26,14 +26,10 @@ export const jobs = [
     org: 'The Maine Cleaning Company',
     when: '2018 – present',
     points: [
-      'Scaled multi-segment field ops across 4,900+ visits and 40 Maine towns to $1.09M revenue since 2023 ($413K peak year, +19% YoY; 4.9-star Google rating; 99.2% collection rate, bad debt under 0.1%).',
-      'Grew commercial (+59% YoY; $49.6K avg account, up to $110K+) and short-term rental (+100% YoY) lines via on-site commercial scoping and instant-estimate systems—more than doubling revenue per active client ($2,294 to $4,887) and lifting recurring visit share from 90% to 97%+.',
-      'Systematized dispatch, crew delegation and vendor operations (office vendors, bulk natural cleaning supplies, commercial laundry)—raising cleaner assignment from 74% to 96%, cutting job closeout lag 84% (6.7 to 1.1 days) and absorbing summer peaks of 220+ visits/month.',
-      'Ran intake, quoting, scheduling, payroll and billing, including 500+ online booking requests (~70% booked) and a 63% repeat client rate.',
-      'Evaluated 10+ field-service and CRM platforms (Jobber, Housecall Pro, Connecteam, HubSpot); gathered requirements from office and field teams, documented the relational model and built BrightBase to consolidate overlapping tools.',
-      'Rolled BrightBase out in phases, migrating and validating data until it ran scheduling, dispatch, invoicing, Stripe payments and subcontractor payouts—with written acceptance criteria, automated tests, staff UAT and a full parallel payroll cutover.',
-      'Automated payroll prep in Python via the Connecteam API (~5 hrs/week saved) and connected Stripe, Twilio, Google Calendar, Gmail, Airbnb/VRBO iCal feeds and Facebook lead ads into one intake pipeline.',
-      'Hired, trained and managed 50+ employees and subcontractors, backed by standardized SOPs, training courses and P&L ownership.',
+      'Revenue & Account Scaling: Directed 4,900+ visits across 40 Maine towns ($1.09M since 2023; $413K peak year, +19% YoY; 4.9-star Google rating; 99.2% collection rate, bad debt under 0.1%). Expanded commercial (+59% YoY; $49.6K avg account, up to $110K+) and STR (+100% YoY) via on-site scoping and instant-estimate flows—doubling revenue/client ($2,294 to $4,887) and lifting recurring visit share from 90% to 97%+.',
+      'SaaS Admin & Workflow Automation (2018–2025): Administered Jobber and Connecteam for 7 years; integrated Jobber with Airtable via REST API, eliminated duplicate records via Make, Zapier and Google Apps Script, automated Python payroll prep (~5 hrs/week saved) and synced Airbnb/VRBO iCal turnovers—raising cleaner assignment from 74% to 96% and cutting closeout lag 84% (6.7 to 1.1 days) across 220+ visit/month peaks.',
+      'Platform Evaluation, Open-Source CRM Extension & Cutover (2025–2026): Evaluated 10+ field-service, ERP and CRM platforms (Housecall Pro, HubSpot, Odoo, QuickBooks, Twenty CRM); engineered a modular Twenty CRM extension (7 custom objects, idempotent nightly cron, dispatch board, signature-verified Twilio/Meta/Gmail inbox, 109 unit tests), then consolidated Jobber, Connecteam and CRM workflows into custom-built BrightBase via phased rollouts, written acceptance criteria, staff UAT and a full parallel payroll & Stripe billing cutover.',
+      'Workforce, Vendors & SOPs: Hired, trained and managed 50+ employees and subcontractors with standardized SOPs, training documentation and P&L ownership; managed office vendors, bulk eco-supplies and commercial laundry accounts to cut weekly overhead.',
     ],
   },
   {
@@ -41,34 +37,32 @@ export const jobs = [
     org: 'MLinx Studio, part-time freelance',
     when: '2026 – present',
     points: [
-      'Build and hand off websites and tools for small businesses, from scoping to launch. Clients own every account.',
-      'Launched Turn Board (turn-board.app), cleaning-turnover scheduling for Airbnb and Vrbo hosts, with accounts, team roles and Stripe subscription billing.',
-      'Launched LINX (cleanlinx.pro), a New England marketplace for hiring ID-verified cleaners, with Stripe Connect payments and iCal turnover sync.',
+      'Build and hand off websites, migrations and operational tools for small businesses, from scoping to launch. Clients own every account.',
+      'Launched Turn Board (turn-board.app), multi-tenant Airbnb and Vrbo turnover scheduling with accounts, team roles and Stripe subscription billing.',
+      'Launched LINX (cleanlinx.pro), a New England marketplace for ID-verified cleaners with Stripe Connect payments and iCal turnover sync.',
       // Described, not named -- see the note in content/home.ts.
-      'Moved a general contractor off Wix with 301 redirects and Search Console verification, and built and launched a marketing site for an admin-services firm.',
-      'Built a masonry contractor a site around an in-browser 3D studio: visitors orbit three build assemblies, swap four stone and brick finishes under three lighting moods, slide the veneer back to the block core, and turn any configuration into an estimate request.',
-      'Childcare launch: brand, website, a 16-page parent guide and a social calendar for a family childcare business.',
-      'Built eight free browser tools at mlinx.studio/tools, including an instant quote, a website checker and live Maine weather and tide data, plus a tide and water app for a lobsterman.',
-      'Launched M Linx Guide, digital guest guides for rental hosts, with four themes, an intake questionnaire and private delivery of door codes. First paying client July 2026.',
+      'Migrated a general contractor off Wix with zero search loss (301 redirects, Search Console verification, HubSpot intake) and shipped a marketing site for an admin-services firm.',
+      'Built a masonry contractor site around an in-browser 3D studio (orbit three assemblies, swap finishes/lighting, peel back veneer to block core) flowing directly into an estimate request.',
+      'Launched M Linx Guide (digital STR guestbooks keeping door codes off public pages; first paying client July 2026) and eight free service-business tools at mlinx.studio/tools.',
     ],
   },
   {
     role: 'Lead Dental Assistant & Administrative Support',
     org: 'Southern Maine Practices',
     when: '2014 – 2018',
-    points: ['Scheduling, documentation, patient flow and staff training.'],
+    points: ['Eaglesoft EHR/Practice Management, patient scheduling, billing documentation and staff training.'],
   },
   {
     role: 'Administrative Assistant',
     org: 'SMCC Office of the President',
     when: '2013 – 2014',
-    points: ['Correspondence, scheduling and confidential records.'],
+    points: ['Executive correspondence, scheduling and confidential records administration.'],
   },
 ] as const;
 
 export const education = [
   {
-    title: 'B.S. Business Analytics and AI',
+    title: 'B.S.B.A. in Business Analytics & Artificial Intelligence',
     detail: 'Minor in Computer Science · University of Southern Maine · Expected Dec 2028 · GPA 3.58',
   },
   {
@@ -77,7 +71,7 @@ export const education = [
   },
   {
     title: 'Forage job simulations (completed)',
-    detail: 'BCG GenAI — a rule-based financial chatbot in Python and pandas, reading 10-K and 10-Q data. Vista Equity Partners AI in Action — NPS survey feedback turned into executive-ready insights, with repeatable GenAI workflows · Feb 2026',
+    detail: 'BCG GenAI — rule-based financial chatbot in Python and pandas reading 10-K/10-Q filings · Vista Equity Partners AI in Action — NPS feedback turned into executive insights via repeatable GenAI workflows · Feb 2026',
   },
 ] as const;
 
