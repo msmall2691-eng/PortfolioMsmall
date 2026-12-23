@@ -8,13 +8,13 @@ import { links, profile, YEARS_IN_BUSINESS_WORD } from './site';
 
 export const intro = {
   name: profile.name,
-  role: 'Business systems & web developer · Southern Maine',
-  line: `${YEARS_IN_BUSINESS_WORD} years running a cleaning company, and the software it now runs on. Looking for a full-time role designing and building business systems.`,
+  role: 'Business systems, RevOps & implementation · Southern Maine',
+  line: `${YEARS_IN_BUSINESS_WORD} years scaling a $1M+ cleaning company, then building the CRM, automation, and BI systems it runs on. Looking for a full-time role in business systems, RevOps, or implementation.`,
   experience: [
-    { when: '2018 – now', what: 'Operations & systems manager (owner)', where: 'The Maine Cleaning Co.' },
-    { when: '2026', what: 'Built BrightBase · founded M Studio', where: 'Systems and web work' },
-    { when: 'Dec 2028', what: 'B.S. Business Analytics & AI', where: 'University of Southern Maine' },
-    { when: 'Earlier', what: 'Administrative assistant · lead dental assistant', where: 'SMCC · Southern Maine practices' },
+    { when: '2018 – now', what: 'Founder & director of operations', where: 'The Maine Cleaning Co.' },
+    { when: '2025 – 2026', what: 'Built Twenty CRM extension & BrightBase · founded MLinx Studio', where: 'Business systems & vertical SaaS' },
+    { when: 'Dec 2028', what: 'B.S.B.A. Business Analytics & AI (CS Minor)', where: 'University of Southern Maine · 3.58 GPA' },
+    { when: '2013 – 2018', what: 'Lead dental assistant & admin support · office of the president', where: 'Southern Maine practices · SMCC' },
   ],
 } as const;
 
@@ -65,7 +65,16 @@ export const projects: readonly Project[] = [
     alt: 'The Maine Cleaning Co. homepage: "The Way Cleaning Should Be" over coastal footage, with an estimate button',
     position: 'top left',
     href: '/work/maineclean/',
-    extra: { label: 'Code', href: 'https://github.com/msmall2691-eng/maine-cleaning-co' },
+    extra: { label: 'Live site', href: 'https://www.maineclean.co' },
+  },
+  {
+    title: 'Custom Twenty CRM Extension',
+    tag: 'Open-source CRM · TypeScript',
+    line: 'Modular Twenty CRM extension adding 7 custom objects, an idempotent nightly scheduler, a crew dispatch board and a signature-verified SMS/Meta/Gmail inbox (109 unit tests).',
+    img: '/img/bb-schedule.webp',
+    alt: 'Recurring service schedule view',
+    position: 'top left',
+    href: '/work/twenty-crm/',
   },
   {
     title: 'Agent Command Center',
@@ -161,7 +170,7 @@ export const moreWork: readonly MoreRow[] = [
   },
   {
     title: 'Smaller builds',
-    line: 'Airbnb & VRBO turnover sync, a tide and water app for a lobsterman, a family check-in kiosk, a Twenty CRM build.',
+    line: 'Airbnb & VRBO turnover sync, a tide and water app for a lobsterman, and a family check-in kiosk.',
     links: [],
   },
 ];
@@ -171,14 +180,16 @@ export const github = {
   /** A real capture of the live profile page, re-shoot it if it changes. */
   shot: {
     src: '/img/github-profile.webp',
-    alt: 'The GitHub profile for msmall2691-eng: a README headed "Mainer | Web designer | Systems guru" and a selected-work table',
+    alt: 'The GitHub profile for msmall2691-eng with selected business systems, BI, and full-stack projects',
   },
-  stats: '2,084 commits across 9 repos in 2026, including work done with Claude Code.',
+  stats: '2,412 commits and 1,274 pull requests across 13 repos in 2026, including work done with Claude Code.',
   repos: [
-    { label: 'maine-cleaning-co', line: 'Website and quoting platform', href: 'https://github.com/msmall2691-eng/maine-cleaning-co' },
+    { label: 'powerbi-portfolio', line: 'Four PBIP/TMDL semantic models with 68 DAX measures', href: 'https://github.com/msmall2691-eng/powerbi-portfolio' },
+    { label: 'CleanLinx', line: 'Turn Board — Airbnb & VRBO iCal turnover scheduler', href: 'https://github.com/msmall2691-eng/CleanLinx' },
+    { label: 'C-CENTER', line: 'AI Command Center — Claude Agent SDK with approval gates', href: 'https://github.com/msmall2691-eng/C-CENTER' },
     { label: 'PortfolioMsmall', line: 'The code for this site', href: 'https://github.com/msmall2691-eng/PortfolioMsmall' },
   ],
-  privateNote: 'BrightBase and linx are private because they handle real customer and payment data. Happy to walk through them.',
+  privateNote: 'BrightBase, the Twenty CRM extension and LINX stay private because they contain operational customer and payment records. Happy to walk through them.',
 } as const;
 
 export const aboutShort = {

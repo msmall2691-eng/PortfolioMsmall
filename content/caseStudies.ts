@@ -449,6 +449,100 @@ export const caseStudies: readonly CaseStudy[] = [
       },
     ],
   },
+  {
+    slug: 'twenty-crm',
+    title: 'Custom Twenty CRM Extension',
+    lede: 'An open-source Twenty CRM extension that turns a general-purpose CRM into a recurring field-service operations platform—with 7 custom objects, an idempotent nightly scheduler, a crew dispatch board, and a unified omni-channel inbox.',
+    metaDescription:
+      'Case study: a modular Twenty CRM extension for recurring field-service scheduling, crew dispatch, and signature-verified SMS/Meta/Gmail messaging. Built by Megan Small.',
+    meta: [
+      { label: 'Role', value: 'Data modeling, extension engineering & testing' },
+      { label: 'Stack', value: 'TypeScript · Twenty CRM SDK · PostgreSQL · Twilio · Meta Webhooks · Vitest' },
+      { label: 'Status', value: 'Built & tested · 109 unit tests · Private repo' },
+    ],
+    sections: [
+      {
+        kind: 'beforeAfter',
+        eyebrow: 'THE PROBLEM',
+        heading: 'General-purpose CRMs don’t model recurring properties or crews',
+        rows: [
+          { before: 'Contacts tied to a single address field', after: 'Separate ServiceLocation records that outlive ownership changes' },
+          { before: 'Recurring schedules entered manually or duplicated on re-runs', after: 'Nightly cron with unique <planId>:<date> idempotency keys' },
+          { before: 'Texts, Facebook/Instagram DMs, web leads and Gmail split across apps', after: 'One signature-verified inbox attached directly to each client record' },
+          { before: 'Paying per-seat CRM licenses for field cleaners who never log in', after: 'Cleaners modeled as a custom object outside paid Workspace Members' },
+        ],
+      },
+      {
+        kind: 'flow',
+        eyebrow: 'DATA MODEL & WORKFLOW',
+        heading: 'From recurring rule to dispatched visit',
+        steps: [
+          { title: 'ServiceLocation', detail: 'Stores property address, entry method, gate code and pet notes independent of the owner' },
+          { title: 'ServicePlan', detail: 'Standing cadence rule (weekly, biweekly, 3-week, monthly, quarterly) attached to a property' },
+          { title: 'Nightly Cron', detail: 'Materializes 8 rolling weeks of Jobs with a unique <planId>:<date> index so re-runs never duplicate' },
+          { title: 'Dispatch & Inbox', detail: '7-day crew dispatch board with printable run sheets plus unified Twilio SMS, Meta and Gmail threads' },
+        ],
+        note: 'Keeping ServicePlan (the rule) separate from Job (a single visit) lets the office reschedule one Thursday without rewriting every Thursday after it.',
+      },
+      {
+        kind: 'decisions',
+        eyebrow: 'ARCHITECTURE DECISIONS',
+        heading: 'Four engineering choices and their trade-offs',
+        items: [
+          {
+            title: 'Phone-level STOP opt-out enforcement',
+            why: 'Texting consent is checked against the destination phone number itself—not just the linked contact record—so an unlinked conversation thread can never route around an opt-out.',
+            cost: 'Every outbound SMS path must run through a normalized phone lookup before dispatch.',
+          },
+          {
+            title: 'Tap-to-move dispatch instead of drag-and-drop',
+            why: 'Twenty front components execute in a Web Worker over Remote DOM, where getBoundingClientRect, ResizeObserver and drag-and-drop payloads fail silently. Tap-to-move works reliably across desktop and mobile.',
+            cost: 'Less familiar at first glance than drag-and-drop calendars, though faster on phones.',
+          },
+          {
+            title: 'Pure-function core in lib/ for 109 server-free unit tests',
+            why: 'Recurrence math, timezone boundaries, phone normalization and provider webhook signature checks take no API client and no system clock—making the nightly scheduler deterministically testable without standing up a server.',
+            cost: 'Requires keeping adapter glue thin around pure domain functions.',
+          },
+          {
+            title: 'Stable universalIdentifiers & native view compatibility',
+            why: 'Every custom object, field and view uses fixed universal IDs across publishes, and Jobs also expose Twenty’s native Calendar and Kanban views so operations never hinge on a single custom component.',
+            cost: 'Schema renames must preserve IDs carefully; changing an ID drops and recreates the entity.',
+          },
+        ],
+      },
+      {
+        kind: 'boxes',
+        eyebrow: 'WHAT IT INCLUDES',
+        heading: 'Scope and verification',
+        facts: [
+          { value: '7', label: 'Custom CRM objects' },
+          { value: '12', label: 'Server-side logic functions' },
+          { value: '109', label: 'Unit tests (no server needed)' },
+          { value: '5', label: 'Messaging channels unified' },
+        ],
+        boxes: [
+          {
+            title: 'Custom schema & scheduling',
+            items: [
+              '7 custom objects: ServiceLocation, ServicePlan, Job, Crew, Cleaner, Conversation, ChannelMessage',
+              'Idempotent 8-week rolling job generator backed by database unique indexes',
+              '7-column crew dispatch board with printable crew run sheets',
+            ],
+          },
+          {
+            title: 'Omni-channel inbox & security',
+            items: [
+              'Signature-verified webhooks for Twilio SMS, Facebook Messenger and Instagram DMs',
+              'Website intake webhook protected by shared secret and honeypot filtering',
+              'Native Gmail sync on contact records; secrets isolated in serverVariables',
+            ],
+          },
+        ],
+        note: 'Repository stays private because its historical import scripts and test fixtures reference operational records; architecture walkthrough and code samples available on request.',
+      },
+    ],
+  },
 ];
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
