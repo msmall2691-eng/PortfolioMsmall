@@ -31,13 +31,13 @@ export type Project = {
 
 export const projects: readonly Project[] = [
   {
-    title: 'BrightBase',
-    tag: 'Operations app',
-    line: 'Leads, quotes, scheduling, a crew phone app, billing and payouts in one place.',
-    img: '/img/bb-requests.webp',
-    alt: 'BrightBase lead inbox with requests from the website, Facebook and phone. Demo data.',
-    position: 'top left',
-    href: '/work/brightbase/',
+    title: 'Potline',
+    tag: 'Web app · live',
+    line: 'Gulf of Maine lobstermen can map lobster forecasts, check marine weather and log trap hauls.',
+    img: '/img/potline.webp',
+    alt: 'Potline chart showing lobster forecasts and water temperatures across the Gulf of Maine',
+    position: 'top',
+    href: 'https://plotlines.ai.studio/',
   },
   {
     title: 'Turn Board',
@@ -47,6 +47,15 @@ export const projects: readonly Project[] = [
     alt: 'The Turn Board homepage with a sample week of cleanings and same-day turns',
     position: 'top',
     href: 'https://turn-board.app',
+  },
+  {
+    title: 'BrightBase',
+    tag: 'Operations app',
+    line: 'Leads, quotes, scheduling, a crew phone app, billing and payouts in one place.',
+    img: '/img/bb-requests.webp',
+    alt: 'BrightBase lead inbox with requests from the website, Facebook and phone. Demo data.',
+    position: 'top left',
+    href: '/work/brightbase/',
   },
   {
     title: 'LINX',
