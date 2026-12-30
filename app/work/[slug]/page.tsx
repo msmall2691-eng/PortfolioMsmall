@@ -177,25 +177,26 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <div className="relative min-h-screen">
-      <header className="sticky top-0 z-20 border-b border-rule-section bg-[rgba(246,244,238,0.86)] backdrop-blur-[10px]">
+      <header className="sticky top-0 z-30 border-b border-rule-section bg-[rgba(5,15,26,0.78)] backdrop-blur-md">
         <Container className="flex flex-wrap items-center gap-x-4 gap-y-3 py-3 sm:gap-x-6 sm:py-3.5">
-          <Link href="/" className="flex items-center gap-2.5 text-[16px] font-semibold text-ink">
+          <Link href="/" className="flex items-center gap-2.5 text-[15.5px] font-semibold text-ink hover:text-accent-300">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/meg-headshot.webp" alt="" width={32} height={32} className="size-8 rounded-full object-cover object-[center_30%]" />
+            <img src="/img/meg-headshot.webp" alt="" width={32} height={32} className="size-8 rounded-full object-cover object-[center_30%] ring-1 ring-white/20" />
             {profile.name}
           </Link>
-          <Link href="/#work" className="ml-auto hidden text-[14px] text-neutral-300 hover:text-accent-700 sm:inline">
+          <Link href="/#work" className="ml-auto hidden text-[14px] text-neutral-300 hover:text-accent-300 sm:inline">
             ← All work
           </Link>
           <a
             href={profile.resumePath}
             download={profile.resumeFilename}
-            className="ml-auto rounded-[10px] bg-ink px-3.5 py-2 sm:ml-0 sm:px-4 sm:py-[9px] text-[14px] font-semibold text-ink-invert hover:bg-accent hover:text-ink-invert"
+            className="ml-auto rounded-[10px] bg-[#f4f1ea] px-3.5 py-2 text-[13.5px] font-semibold text-[#06121e] transition hover:bg-accent-300 hover:text-[#04101a] sm:ml-0 sm:px-4 sm:py-[9px]"
           >
             <span className="sm:hidden">Résumé ↓</span>
             <span className="hidden sm:inline">Download résumé ↓</span>
           </a>
         </Container>
+        <div aria-hidden="true" className="dive-progress-bar" />
       </header>
 
       <main className="relative z-10">
@@ -217,7 +218,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 href={study.liveUrl.href}
                 target="_blank"
                 rel="noopener"
-                className="border-b-2 border-accent pb-0.5 text-[15px] font-semibold text-accent-soft hover:text-accent-700"
+                className="border-b-2 border-accent pb-0.5 text-[15px] font-semibold text-accent-soft hover:text-accent-300"
               >
                 {study.liveUrl.label}
               </a>
@@ -228,7 +229,7 @@ export default async function CaseStudyPage({ params }: Props) {
         {study.image ? (
           <Container className="pb-12">
             <figure className="flex flex-col gap-3">
-              <div className="overflow-hidden rounded-panel border border-rule-inner bg-white shadow-[0_24px_60px_rgba(28,30,50,0.10)]">
+              <div className="overflow-hidden rounded-panel border border-white/15 bg-[#061220] shadow-[0_28px_70px_-20px_rgba(0,0,0,0.85)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={study.image.src}

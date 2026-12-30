@@ -51,7 +51,7 @@ export function RevealOnScroll() {
           io.unobserve(entry.target); // one-way: never re-hide
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
+      { threshold: 0.01, rootMargin: '0px 0px 40px 0px' },
     );
 
     for (const el of targets) io.observe(el);

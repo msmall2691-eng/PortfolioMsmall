@@ -1,56 +1,50 @@
 import { Container } from './ui';
 import { SectionNav } from './SectionNav';
-import { iconLinks, profile } from '@/content/site';
+import { profile } from '@/content/site';
 
+/**
+ * Quiet, architectural navigation header.
+ *
+ * Floats transparently over the opening reef film at scroll y = 0 so the video
+ * extends edge-to-edge to the very top of the viewport, then dissolves into
+ * frosted abyssal glass (`header[data-stuck]`) the moment the visitor dives in.
+ */
 export function SiteHeader() {
   return (
     <header
       data-site-header
-      className="sticky top-0 z-20 border-b border-rule-section bg-[rgba(246,244,238,0.86)] backdrop-blur-[10px] transition-[box-shadow,background-color] duration-300"
+      className="fixed inset-x-0 top-0 z-30 border-b border-transparent bg-transparent transition-[box-shadow,background-color,border-color,backdrop-filter] duration-300 data-[stuck]:border-white/12 data-[stuck]:bg-[rgba(4,12,22,0.88)] data-[stuck]:shadow-[0_14px_36px_-18px_rgba(0,0,0,0.75)] data-[stuck]:backdrop-blur-lg"
     >
-      <Container className="flex flex-wrap items-center gap-x-6 gap-y-2.5 py-3 sm:gap-y-3 sm:py-3.5">
+      <Container className="flex flex-wrap items-center gap-x-6 gap-y-2.5 py-3.5 sm:gap-y-3 sm:py-4">
         <a
           href="#top"
-          className="flex items-center gap-2.5 text-[16px] font-semibold text-ink"
+          className="group flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-ink transition-colors hover:text-accent-300"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/img/meg-headshot.webp"
             alt=""
-            width={32}
-            height={32}
-            className="size-8 rounded-full object-cover object-[center_30%]"
+            width={30}
+            height={30}
+            className="size-[30px] rounded-full object-cover object-[center_30%] ring-1 ring-white/25 transition group-hover:ring-accent/70"
           />
           {profile.name}
         </a>
 
         <SectionNav />
 
-        <div className="hidden gap-1.5 sm:ml-0 sm:flex">
-          {iconLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener"
-              aria-label={link.label}
-              title={link.label}
-              className="grid size-9 place-items-center rounded-[10px] border border-rule-outline text-[12.5px] font-bold text-ink transition-colors hover:border-accent hover:text-accent-soft"
-            >
-              {link.glyph}
-            </a>
-          ))}
-        </div>
-
         <a
           href={profile.resumePath}
           download={profile.resumeFilename}
-          className="ml-auto rounded-[10px] bg-ink px-3.5 py-2 text-[14px] font-semibold text-ink-invert hover:bg-accent hover:text-ink-invert sm:ml-0 sm:px-4 sm:py-[9px]"
+          className="ml-auto rounded-full border border-white/22 bg-white/[0.08] px-4 py-1.5 text-[13px] font-medium text-ink backdrop-blur-sm transition hover:border-accent/60 hover:bg-accent/15 hover:text-accent-300 sm:ml-0"
         >
           <span className="sm:hidden">Résumé ↓</span>
-          <span className="hidden sm:inline">Download résumé ↓</span>
+          <span className="hidden sm:inline">Résumé PDF ↓</span>
         </a>
       </Container>
+
+      {/* Native CSS scroll-driven luminous dive waterline */}
+      <div aria-hidden="true" className="dive-progress-bar" />
     </header>
   );
 }

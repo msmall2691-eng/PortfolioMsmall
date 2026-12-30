@@ -1,189 +1,170 @@
-import Link from "next/link";
+import Link from 'next/link';
 import { Container, sectionHeading } from './ui';
 import { HeaderFootage } from './HeaderFootage';
-import { profile, links } from "@/content/site";
-import { intro, projects, moreWork, github, aboutShort } from "@/content/home";
+import { profile, links } from '@/content/site';
+import { intro, projects, moreWork, github, aboutShort } from '@/content/home';
 
-// Section heading size lives in ui.tsx as `sectionHeading`. See the note there.
-const linkCls = "font-medium text-accent-soft hover:text-accent-700";
+const linkCls = 'font-medium text-accent-soft transition-colors hover:text-accent-300';
 
 function Go({ href, children }: { href: string; children: React.ReactNode }) {
-  return href.startsWith("/") ? (
+  const isNextRoute = href.startsWith('/') && !href.startsWith('/wrapped');
+  return isNextRoute ? (
     <Link href={href} className={linkCls}>
       {children}
     </Link>
   ) : (
-    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener" className={linkCls}>
+    <a
+      href={href}
+      target={href.startsWith('http') ? '_blank' : undefined}
+      rel={href.startsWith('http') ? 'noopener' : undefined}
+      className={linkCls}
+    >
       {children}
     </a>
   );
 }
 
+/**
+ * Opening cinema frame.
+ *
+ * Keeps the right half of the viewport intentionally open so Megan's 4K reef
+ * film (octopus, sea turtle, sunlit coral) breathes unobstructed rather than
+ * hiding behind SaaS boxes. Experience now lives in the Story chapter below.
+ */
 export function Intro() {
   return (
     <HeaderFootage>
-      <Container className="grid gap-7 py-[clamp(28px,4vw,50px)] pb-14 sm:pb-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.92fr)] lg:items-center lg:gap-10">
-        <div className="flex flex-col gap-3">
-          <p className="font-mono-ui text-[11px] tracking-[0.14em] text-[#9be7ef]/90">
+      <Container className="flex flex-col gap-10 pb-14 sm:pb-16">
+        <div className="flex max-w-[600px] flex-col gap-4">
+          <p className="font-mono-ui text-[11px] tracking-[0.18em] text-accent-400/90 uppercase">
             {intro.eyebrow}
           </p>
-          <h1 className="text-[clamp(34px,3.8vw,46px)] leading-[1.06] font-semibold tracking-[-0.028em] text-[#faf9f6]">
+          <h1 className="text-[clamp(42px,5.4vw,66px)] leading-[0.99] font-semibold tracking-[-0.035em] text-ink">
             {intro.name}
           </h1>
-          <p className="text-[16.5px] font-medium text-[#d5d0ff]">{intro.role}</p>
-          <p className="max-w-[50ch] text-[15.5px] leading-[1.6] text-white/85 text-pretty">
+          <p className="text-[17px] font-medium text-accent-300/95 sm:text-[18px]">
+            {intro.role}
+          </p>
+          <p className="max-w-[48ch] text-[15.5px] leading-[1.65] text-neutral-200/88 text-pretty sm:text-[16px]">
             {intro.line}
           </p>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <a
-              href={profile.resumePath}
-              download={profile.resumeFilename}
-              className="rounded-[9px] bg-[#faf9f6] px-4 py-2.5 text-[14px] font-semibold text-[#151821] transition hover:bg-white hover:text-[#151821]"
+              href="#work"
+              className="rounded-full bg-[#f4f1ea] px-5 py-2.5 text-[14px] font-semibold text-[#06121e] shadow-[0_10px_28px_-10px_rgba(94,234,212,0.5)] transition hover:bg-accent-300 hover:text-[#04101a]"
             >
-              Résumé (PDF) ↓
+              Explore work ↓
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="rounded-[9px] border border-white/25 bg-white/8 px-4 py-2.5 text-[14px] font-semibold text-white backdrop-blur-xs transition hover:border-white/55 hover:bg-white/15 hover:text-white"
+              className="rounded-full border border-white/22 bg-white/[0.06] px-5 py-2.5 text-[14px] font-medium text-white backdrop-blur-sm transition hover:border-accent/60 hover:bg-accent/15 hover:text-accent-300"
             >
-              Email me
+              Get in touch
             </a>
             <a
               href={links.github}
               target="_blank"
               rel="noopener"
-              className="rounded-[9px] border border-white/25 bg-white/8 px-4 py-2.5 text-[14px] font-semibold text-white backdrop-blur-xs transition hover:border-white/55 hover:bg-white/15 hover:text-white"
+              className="px-2 py-2 text-[14px] font-medium text-neutral-300 transition hover:text-accent-300"
             >
               GitHub ↗
             </a>
-            <a
-              href="#work"
-              className="px-1.5 py-2 text-[14px] font-medium text-[#9be7ef] transition hover:text-white"
-            >
-              See work ↓
-            </a>
-          </div>
-
-          {/* Crisp hairline proof ledger resting directly over the dark ocean scrim */}
-          <dl className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-white/15 pt-4 sm:grid-cols-4">
-            {intro.highlights.map((stat) => (
-              <div key={stat.label} className="flex flex-col gap-0.5">
-                <dt className="order-2 font-mono-ui text-[10.5px] tracking-[0.06em] text-white/65 uppercase">
-                  {stat.label}
-                </dt>
-                <dd className="order-1 m-0 text-[18px] font-semibold tracking-[-0.02em] text-white">
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        {/* Frosted deep-ocean glass panel keeping Experience razor-sharp over the moving reef */}
-        <div className="rounded-[16px] border border-white/14 bg-[#0b1118]/62 p-4 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.65)] backdrop-blur-md sm:p-5">
-          <div className="flex flex-col gap-2.5">
-            <p
-              id="intro-experience"
-              className="font-mono-ui text-[11px] tracking-[0.14em] text-[#9be7ef]/85"
-            >
-              EXPERIENCE
-            </p>
-            <ol aria-labelledby="intro-experience" className="m-0 flex list-none flex-col p-0">
-              {intro.experience.map((e) => (
-                <li
-                  key={e.what}
-                  className="grid grid-cols-[76px_minmax(0,1fr)] gap-x-2.5 border-t border-white/12 py-2 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[88px_minmax(0,1fr)] sm:gap-x-3 sm:py-2.5"
-                >
-                  <span className="pt-0.5 font-mono-ui text-[11.5px] text-white/60">{e.when}</span>
-                  <span className="flex flex-col">
-                    <span className="text-[13.5px] font-semibold leading-[1.32] text-[#faf9f6] sm:text-[14px]">
-                      {e.what}
-                    </span>
-                    <span className="text-[12.5px] text-white/68">{e.where}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
+
+        {/* Quiet architectural proof ledger spanning the bottom waterline */}
+        <dl className="grid max-w-[780px] grid-cols-2 gap-x-8 gap-y-4 border-t border-white/14 pt-5 sm:grid-cols-4">
+          {intro.highlights.map((stat) => (
+            <div key={stat.label} className="flex flex-col gap-0.5">
+              <dt className="order-2 font-mono-ui text-[10.5px] tracking-[0.1em] text-neutral-400 uppercase">
+                {stat.label}
+              </dt>
+              <dd className="order-1 m-0 text-[20px] font-semibold tracking-[-0.02em] text-ink">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </HeaderFootage>
   );
 }
 
-/**
- * The first four projects carry a screenshot; the rest are text rows.
- *
- * Six image cards stacked on a phone put 2,350px between the hero and
- * anything else — the screenshots are the proof, but only for the work
- * worth leading with. The rest keep their case-study pages and read as
- * a list, which is also what gives the section a top four at all.
- */
 const FEATURED_COUNT = 4;
 
 export function Projects() {
   const featured = projects.slice(0, FEATURED_COUNT);
   const rest = projects.slice(FEATURED_COUNT);
   return (
-    <section id="work" aria-labelledby="work-h" className="section-anchor section-rule relative overflow-hidden">
-      {/* Megan's pre-feathered reef-glow octopus emerging softly from the upper-right margin */}
+    <section
+      id="work"
+      aria-labelledby="work-h"
+      className="section-anchor relative overflow-x-clip"
+    >
+      {/* Megan's crimson reef-glow painting dissolving cleanly into upper-right dark water */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/img/art/art-reefglow.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"
-        width={540}
-        height={420}
-        className="art-feather-right pointer-events-none absolute -top-8 -right-8 hidden w-[360px] opacity-[0.34] select-none md:block lg:w-[440px]"
+        width={680}
+        height={530}
+        className="art-dissolve-right parallax-art-slow pointer-events-none absolute top-44 -right-12 hidden w-[460px] opacity-55 mix-blend-lighten select-none md:block xl:w-[600px]"
       />
-      <Container className="relative z-10 flex flex-col gap-5 py-9 md:gap-6 md:py-12">
-        <div className="flex flex-col gap-1.5">
-          <h2 id="work-h" className={sectionHeading}>Projects</h2>
-          <p className="max-w-[46ch] text-[14px] text-neutral-400">Live products and short case studies.</p>
+
+      <Container className="relative z-10 flex flex-col gap-10 py-16 md:gap-12 md:py-24">
+        <div className="flex flex-col gap-2">
+          <p className="font-mono-ui text-[11px] tracking-[0.16em] text-accent-400/90 uppercase">
+            Selected work
+          </p>
+          <h2 id="work-h" className={sectionHeading}>
+            Projects
+          </h2>
+          <p className="max-w-[46ch] text-[15px] text-neutral-400">
+            Live products and systems case studies.
+          </p>
         </div>
-        <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
+
+        <ul className="m-0 grid list-none gap-7 p-0 sm:grid-cols-2 lg:gap-8">
           {featured.map((p) => (
-            <li key={p.title} className="group relative flex flex-col overflow-hidden rounded-card border border-rule-inner bg-card transition-transform duration-150 hover:-translate-y-0.5">
-              {/*
-                The height is bounded, not an aspect ratio. With aspect-[16/9]
-                the image grew with its column, so a two-up card on a desktop
-                carried a 307px screenshot — the tallest block on the page, and
-                all it bought was a second row of the same lead cards. A fixed
-                height crops wider as the column widens instead, which is what
-                you want from a screenshot. Raise it only at lg: the two-column
-                grid starts at sm but the column is still ~350px at 768, where
-                210px would be a crop TALLER than 16:9.
-              */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={p.img}
-                alt={p.alt}
-                loading="lazy"
-                className="block h-[170px] w-full border-b border-rule-inner object-cover lg:h-[210px]"
-                style={{ objectPosition: p.position ?? "center" }}
-              />
-              <div className="flex flex-1 flex-col gap-1 p-3.5">
-                <span className="font-mono-ui text-[11px] tracking-[0.08em] text-neutral-500 uppercase">{p.tag}</span>
-                <h3 className="text-[16.5px] font-semibold">
-                  <Link href={p.href} className="text-ink after:absolute after:inset-0 hover:text-accent-700">
+            <li
+              key={p.title}
+              className="sea-glass sea-glass-interactive group relative flex flex-col overflow-hidden rounded-[20px]"
+            >
+              <div className="relative h-[200px] w-full overflow-hidden border-b border-white/10 bg-[#05101c] lg:h-[250px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={p.img}
+                  alt={p.alt}
+                  loading="lazy"
+                  className="block size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                  style={{ objectPosition: p.position ?? 'center' }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#061321]/80 to-transparent"
+                />
+              </div>
+
+              <div className="flex flex-1 flex-col gap-2 p-5 sm:p-6">
+                <span className="font-mono-ui text-[10.5px] tracking-[0.12em] text-accent-400/85 uppercase">
+                  {p.tag}
+                </span>
+                <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-ink">
+                  <Link
+                    href={p.href}
+                    className="text-ink after:absolute after:inset-0 hover:text-accent-300"
+                  >
                     {p.title}
                   </Link>
                 </h3>
-                <p className="text-[14.5px] leading-[1.5] text-neutral-300">{p.line}</p>
-                {/*
-                  The card title carries `after:inset-0`, a stretched link that
-                  makes the whole card clickable. Anything given its own stacking
-                  context sits ABOVE that overlay and stops being part of the card
-                  link -- so `relative z-10` belongs on the secondary link alone,
-                  never on this row. With it on the row, "Case study →" became the
-                  one dead spot on the card: the element that looks most like the
-                  link was the only place a click did nothing. Measured dead at
-                  390, 768 and 1440 before this.
-                */}
-                <p className="mt-auto flex gap-4 pt-0.5 text-[14px]">
-                  <span className="text-accent-soft">{p.href.startsWith('http') ? 'Live site ↗' : 'Case study →'}</span>
+                <p className="text-[14.5px] leading-[1.6] text-neutral-300">{p.line}</p>
+                <p className="mt-auto flex gap-5 pt-3 text-[13.5px]">
+                  <span className="font-medium text-accent-soft transition-colors group-hover:text-accent-300">
+                    {p.href.startsWith('http') ? 'Live site ↗' : 'Read case study →'}
+                  </span>
                   {p.extra ? (
                     <span className="relative z-10">
                       <Go href={p.extra.href}>{p.extra.label} ↗</Go>
@@ -196,21 +177,34 @@ export function Projects() {
         </ul>
 
         {rest.length ? (
-          <ul className="m-0 flex list-none flex-col p-0">
+          <ul className="m-0 flex list-none flex-col border-t border-white/10 p-0">
             {rest.map((p) => (
-              <li key={p.title} className="group relative flex flex-col gap-1 border-t border-rule-inner py-3.5">
-                <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                  <h3 className="text-[16.5px] font-semibold">
-                    <Link href={p.href} className="text-ink after:absolute after:inset-0 hover:text-accent-700">
-                      {p.title}
-                    </Link>
-                  </h3>
-                  <span className="font-mono-ui text-[11px] tracking-[0.08em] text-neutral-500 uppercase">{p.tag}</span>
-                </span>
-                <span className="text-[14px] leading-[1.5] text-neutral-400">{p.line}</span>
-                {/* Same stretched-link rule as the cards above. */}
-                <span className="flex gap-4 pt-0.5 text-[14px]">
-                  <span className="text-accent-soft">{p.href.startsWith('http') ? 'Live site ↗' : 'Case study →'}</span>
+              <li
+                key={p.title}
+                className="group relative flex flex-col gap-1.5 border-b border-white/10 py-5 transition-colors hover:bg-white/[0.02] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-3"
+              >
+                <div className="flex flex-col gap-1">
+                  <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                    <h3 className="text-[17px] font-semibold text-ink">
+                      <Link
+                        href={p.href}
+                        className="text-ink after:absolute after:inset-0 hover:text-accent-300"
+                      >
+                        {p.title}
+                      </Link>
+                    </h3>
+                    <span className="font-mono-ui text-[10.5px] tracking-[0.1em] text-neutral-500 uppercase">
+                      {p.tag}
+                    </span>
+                  </span>
+                  <span className="max-w-[64ch] text-[14px] leading-[1.55] text-neutral-400">
+                    {p.line}
+                  </span>
+                </div>
+                <span className="flex shrink-0 gap-4 pt-1 text-[13.5px] sm:pt-0">
+                  <span className="font-medium text-accent-soft group-hover:text-accent-300">
+                    {p.href.startsWith('http') ? 'Live site ↗' : 'Case study →'}
+                  </span>
                   {p.extra ? (
                     <span className="relative z-10">
                       <Go href={p.extra.href}>{p.extra.label} ↗</Go>
@@ -228,30 +222,43 @@ export function Projects() {
 
 export function MoreWork() {
   return (
-    <section id="more" aria-labelledby="more-h" className="section-anchor section-rule">
-      <Container className="grid gap-7 py-9 md:gap-10 md:py-12 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <div className="flex flex-col gap-3">
-          <h2 id="more-h" className={sectionHeading}>More work</h2>
+    <section
+      id="more"
+      aria-labelledby="more-h"
+      className="section-anchor section-rule relative overflow-x-clip"
+    >
+      <Container className="relative z-10 grid gap-10 py-16 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-14 md:py-24">
+        <div className="flex flex-col gap-4">
+          <p className="font-mono-ui text-[11px] tracking-[0.16em] text-accent-400/90 uppercase">
+            Archive &amp; client work
+          </p>
+          <h2 id="more-h" className={sectionHeading}>
+            More work
+          </h2>
           <ul className="m-0 flex list-none flex-col p-0">
             {moreWork.map((row) => (
-              <li key={row.title} className="flex flex-col gap-1 border-t border-rule-inner py-3.5 first:border-t-0">
-                <span className="text-[15.5px] font-semibold">{row.title}</span>
-                <span className="text-[14px] leading-[1.5] text-neutral-400">{row.line}</span>
+              <li
+                key={row.title}
+                className="flex flex-col gap-1.5 border-t border-white/10 py-5 first:border-t-0"
+              >
+                <span className="text-[16px] font-semibold text-ink">{row.title}</span>
+                <span className="text-[14px] leading-[1.6] text-neutral-400">{row.line}</span>
                 {row.thumbs ? (
-                  <span className="grid max-w-[420px] grid-cols-2 gap-2.5 pt-1.5">
+                  <span className="grid max-w-[440px] grid-cols-2 gap-3 pt-2">
                     {row.thumbs.map((t) => {
                       const img = (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={t.src} alt={t.alt} loading="lazy" width={1280} height={720} className="block aspect-[16/9] w-full object-cover object-top" />
+                        <img
+                          src={t.src}
+                          alt={t.alt}
+                          loading="lazy"
+                          width={1280}
+                          height={720}
+                          className="block aspect-[16/9] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                        />
                       );
-                      const cls = 'block overflow-hidden rounded-[8px] border border-rule-inner';
-                      /*
-                        No href means no <a>. Client thumbs deliberately carry
-                        no link, and an anchor without href is not focusable
-                        and not a link -- it would read to a keyboard or
-                        screen-reader user as something to activate that does
-                        nothing.
-                      */
+                      const cls =
+                        'block overflow-hidden rounded-[10px] border border-white/12 bg-[#061220]';
                       return t.href ? (
                         <a key={t.src} href={t.href} target="_blank" rel="noopener" className={cls}>
                           {img}
@@ -265,9 +272,11 @@ export function MoreWork() {
                   </span>
                 ) : null}
                 {row.links.length ? (
-                  <span className="flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
+                  <span className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-[13.5px]">
                     {row.links.map((l) => (
-                      <Go key={l.label} href={l.href}>{l.label}</Go>
+                      <Go key={l.label} href={l.href}>
+                        {l.label}
+                      </Go>
                     ))}
                   </span>
                 ) : null}
@@ -276,18 +285,16 @@ export function MoreWork() {
           </ul>
         </div>
 
-        <div id="github" className="section-anchor flex flex-col gap-3 self-start rounded-card border border-rule-inner bg-card p-5">
-          {/* An h3: this is a card inside #more, not a section of its own. */}
-          <h3 className="text-[16.5px] font-semibold">On GitHub</h3>
-          {/*
-            A real capture of the live profile, not a mock. It links out,
-            unlike the client thumbs above, because this one is Megan's own.
-          */}
+        <div
+          id="github"
+          className="sea-glass section-anchor flex flex-col gap-4 self-start rounded-[20px] p-6"
+        >
+          <h3 className="text-[17px] font-semibold text-ink">On GitHub</h3>
           <a
             href={links.github}
             target="_blank"
             rel="noopener"
-            className="block overflow-hidden rounded-[8px] border border-rule-inner"
+            className="block overflow-hidden rounded-[12px] border border-white/12"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -296,20 +303,20 @@ export function MoreWork() {
               loading="lazy"
               width={1280}
               height={720}
-              className="block aspect-[16/9] w-full object-cover object-top"
+              className="block aspect-[16/9] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
             />
           </a>
-          <p className="text-[14px] leading-[1.5] text-neutral-300">{github.stats}</p>
+          <p className="text-[14px] leading-[1.6] text-neutral-300">{github.stats}</p>
           <ul className="m-0 flex list-none flex-col p-0">
             {github.repos.map((r) => (
-              <li key={r.label} className="flex flex-col border-t border-rule-inner py-2.5">
+              <li key={r.label} className="flex flex-col border-t border-white/10 py-3">
                 <Go href={r.href}>{r.label} ↗</Go>
                 <span className="text-[13.5px] text-neutral-400">{r.line}</span>
               </li>
             ))}
           </ul>
-          <p className="text-[13px] leading-[1.5] text-neutral-400">{github.privateNote}</p>
-          <p className="flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
+          <p className="text-[13px] leading-[1.55] text-neutral-400">{github.privateNote}</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-1 text-[14px]">
             <Go href={links.github}>Profile ↗</Go>
             <Go href="/wrapped/">My 2026 in code →</Go>
           </p>
@@ -319,35 +326,27 @@ export function MoreWork() {
   );
 }
 
-/**
- * About and the contact card are two sections, not one.
- *
- * They used to be a single block at the foot of the page, which put "who is
- * this person" at 4,580px on a phone — past the work, past the data, past the
- * long tail. About now sits directly after Projects, so a reader meets the
- * person once the four cards have made the case and before the stats band
- * asks them to read numbers. Data & analytics and More work follow.
- *
- * The contact card did NOT travel with it. It is the page's one call to
- * action, and a call to action in the middle leaves the page ending on a list
- * of repositories with nothing to do next.
- */
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-h" className="section-anchor section-rule relative overflow-hidden">
-      {/* Megan's warm golden anemone + clownfish artwork blended gently into the lower-right margin */}
+    <section
+      id="about"
+      aria-labelledby="about-h"
+      className="section-anchor section-rule relative overflow-x-clip"
+    >
+      {/* Megan's warm golden anemone & clownfish painting emerging softly on the right */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/img/art/art-anemone.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"
-        width={480}
-        height={300}
-        className="art-feather-corner pointer-events-none absolute -right-14 -bottom-6 hidden w-[260px] opacity-[0.36] select-none xl:block xl:w-[320px]"
+        width={600}
+        height={375}
+        className="art-dissolve-left parallax-art-mid pointer-events-none absolute -right-10 -bottom-6 hidden w-[440px] -scale-x-100 opacity-65 mix-blend-lighten select-none lg:block xl:w-[540px]"
       />
-      <Container className="relative z-10 grid gap-6 py-9 md:grid-cols-[180px_minmax(0,72ch)] md:gap-10 md:py-12">
-        <div className="relative w-[120px] md:w-full">
+
+      <Container className="relative z-10 grid gap-10 py-16 md:grid-cols-[200px_minmax(0,1fr)] md:gap-14 md:py-24">
+        <div className="w-[144px] md:w-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/img/meg-headshot.webp"
@@ -355,25 +354,51 @@ export function About() {
             width={680}
             height={850}
             loading="lazy"
-            className="block aspect-4/5 w-full rounded-[14px] object-cover object-[center_30%] shadow-[0_12px_28px_-16px_rgba(29,31,38,0.28)]"
-          />
-          {/* Subtle coastal sea-turtle companion tucked at the portrait corner */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/img/sea/turtle.webp"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            width={88}
-            height={58}
-            className="ocean-drift-slow pointer-events-none absolute -right-5 -bottom-4 hidden w-[72px] opacity-85 drop-shadow-xs select-none md:block"
+            className="block aspect-4/5 w-full rounded-[18px] object-cover object-[center_30%] ring-1 ring-white/15 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.85)]"
           />
         </div>
-        <div className="flex flex-col gap-3">
-          <h2 id="about-h" className={sectionHeading}>About</h2>
-          {aboutShort.paragraphs.map((p) => (
-            <p key={p} className="text-[15px] leading-[1.6] text-neutral-300 text-pretty">{p}</p>
-          ))}
+
+        <div className="flex max-w-[66ch] flex-col gap-5">
+          <div className="flex flex-col gap-2">
+            <p className="font-mono-ui text-[11px] tracking-[0.16em] text-accent-400/90 uppercase">
+              Background
+            </p>
+            <h2 id="about-h" className={sectionHeading}>
+              About
+            </h2>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            {aboutShort.paragraphs.map((p) => (
+              <p key={p} className="text-[15.5px] leading-[1.7] text-neutral-300 text-pretty">
+                {p}
+              </p>
+            ))}
+          </div>
+
+          {/* Experience timeline — moved gracefully out of the Hero so the opening film breathes */}
+          <div className="mt-4 flex flex-col gap-3 border-t border-white/12 pt-6">
+            <p
+              id="about-experience"
+              className="font-mono-ui text-[11px] tracking-[0.16em] text-accent-400/90 uppercase"
+            >
+              Experience
+            </p>
+            <ol aria-labelledby="about-experience" className="m-0 flex list-none flex-col p-0">
+              {intro.experience.map((e) => (
+                <li
+                  key={e.what}
+                  className="grid grid-cols-[84px_minmax(0,1fr)] gap-x-4 border-t border-white/10 py-3 first:border-t-0 first:pt-0 sm:grid-cols-[104px_minmax(0,1fr)]"
+                >
+                  <span className="pt-0.5 font-mono-ui text-[12px] text-neutral-500">{e.when}</span>
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-[14.5px] font-semibold text-ink">{e.what}</span>
+                    <span className="text-[13.5px] text-neutral-400">{e.where}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </Container>
     </section>
@@ -383,19 +408,18 @@ export function About() {
 export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-h" className="section-anchor section-rule">
-      <Container className="pt-9 pb-10 md:pt-12 md:pb-14">
-        {/*
-          gap-4 is load-bearing: at 768 the three links sit on one row beside
-          the heading with very little room to spare, and widening this to
-          gap-x-5 wrapped them onto a second row — a card 29px TALLER than the
-          one this padding change was shrinking. Only the padding moves, and
-          only on a phone.
-        */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-rule-inner bg-card px-4 py-3.5 md:px-5 md:py-4">
-          <p id="contact-h" className="text-[15.5px] font-semibold">Hiring for a systems role? Let&apos;s talk.</p>
+      <Container className="pt-10 pb-12 md:pt-14 md:pb-16">
+        <div className="sea-glass flex flex-wrap items-center justify-between gap-4 rounded-[18px] px-5 py-4">
+          <p id="contact-h" className="text-[15.5px] font-semibold text-ink">
+            Hiring for a systems role? Let&apos;s talk.
+          </p>
           <p className="flex flex-wrap gap-x-5 gap-y-1 text-[14px]">
-            <a href={profile.resumePath} download={profile.resumeFilename} className={linkCls}>Résumé (PDF) ↓</a>
-            <a href={`mailto:${profile.email}`} className={linkCls}>{profile.email}</a>
+            <a href={profile.resumePath} download={profile.resumeFilename} className={linkCls}>
+              Résumé (PDF) ↓
+            </a>
+            <a href={`mailto:${profile.email}`} className={linkCls}>
+              {profile.email}
+            </a>
             <Go href={links.linkedin}>LinkedIn ↗</Go>
           </p>
         </div>

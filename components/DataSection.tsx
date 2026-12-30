@@ -12,41 +12,40 @@ import {
 } from '@/content/data';
 
 type SectionLink = { href: string; label: string };
-
-// The report repo holds school and business data, so it isn't linked.
 const sectionLinks: readonly SectionLink[] = [];
-
-// Section heading size lives in ui.tsx as `sectionHeading`. See the note there.
 
 export function DataSection() {
   const [active, setActive] = useState<ChartId>('segment');
   const chart = charts.find((c) => c.id === active) ?? charts[0]!;
 
   const visibleLinks = sectionLinks.filter((l) => isReachable(l.href));
-
-  /**
-   * Every chart currently prints a figure per row, so this is always true
-   * today. It stays because `display` is a plain string and a chart author
-   * can still leave it empty — the software-audit chart did, until its
-   * unpublished dollar figures were replaced by tool counts. Without the
-   * guard that author silently gets a 48px empty column on a 342px phone,
-   * taken straight out of the bar.
-   */
   const hasValues = chart.rows.some((r) => r.display !== '');
 
   return (
     <section
       id="data"
       aria-labelledby="data-h"
-      className="section-anchor section-rule"
+      className="section-anchor section-rule relative overflow-x-clip"
     >
-      <Container className="flex flex-col gap-6 py-9 md:gap-9 md:py-12">
-        <div className="flex max-w-[680px] flex-col gap-3">
+      {/* Megan's deep-water sunbeams & manta ray painting dissolving into the right water column */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/img/art/art-deep.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        width={680}
+        height={420}
+        className="art-dissolve-right parallax-art-slow pointer-events-none absolute top-0 -right-12 hidden w-[480px] opacity-60 mix-blend-lighten select-none lg:block xl:w-[620px]"
+      />
+
+      <Container className="relative z-10 flex flex-col gap-10 py-16 md:gap-12 md:py-24">
+        <div className="flex max-w-[660px] flex-col gap-3">
           <Eyebrow>{dataSection.eyebrow}</Eyebrow>
           <h2 id="data-h" className={sectionHeading}>
             {dataSection.heading}
           </h2>
-          <p className="text-[15px] leading-[1.6] text-neutral-300 text-pretty">
+          <p className="text-[15.5px] leading-[1.68] text-neutral-300 text-pretty">
             {dataSection.intro}
           </p>
           {visibleLinks.length > 0 ? (
@@ -55,7 +54,7 @@ export function DataSection() {
                 <SmartLink
                   key={link.label}
                   href={link.href}
-                  className="border-b-2 border-accent pb-0.5 text-accent-soft hover:text-accent-700"
+                  className="border-b-2 border-accent pb-0.5 text-accent-soft hover:text-accent-300"
                 >
                   {link.label}
                 </SmartLink>
@@ -64,30 +63,24 @@ export function DataSection() {
           ) : null}
         </div>
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] border-y border-rule-inner">
+        {/* Open architectural hairline KPI strip — no heavy outer box */}
+        <div className="grid grid-cols-2 gap-x-8 gap-y-5 border-y border-white/12 py-6 sm:grid-cols-4">
           {kpis.map((kpi) => (
-            <div key={kpi.label} className="flex flex-col gap-1 py-3 pr-4 md:py-3.5">
-              <span className="text-[24px] font-semibold tracking-[-0.03em] md:text-[30px]">
+            <div key={kpi.label} className="flex flex-col gap-1">
+              <span className="text-[26px] font-semibold tracking-[-0.03em] text-ink md:text-[32px]">
                 {kpi.value}
               </span>
-              <span className="text-[13px] leading-[1.35] text-neutral-400">{kpi.label}</span>
+              <span className="text-[13px] leading-[1.4] text-neutral-400">{kpi.label}</span>
             </div>
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-7 md:gap-10">
-          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
-            {/*
-              Plain buttons with aria-pressed, not role="tab". A tablist
-              promises arrow-key navigation between tabs and a matching
-              tabpanel; this has three filter buttons and one region, and
-              claiming the richer pattern without implementing it is worse
-              for a screen reader than not claiming it.
-            */}
+        <div className="flex flex-wrap gap-8 md:gap-12">
+          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-5">
             <div
               role="group"
               aria-label="Choose a chart"
-              className="flex gap-5 border-b border-rule-section"
+              className="flex gap-6 border-b border-white/12"
             >
               {charts.map((c) => {
                 const on = c.id === active;
@@ -97,8 +90,10 @@ export function DataSection() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => setActive(c.id)}
-                    className={`-mb-px cursor-pointer border-0 border-b-2 bg-transparent pb-2.5 font-[inherit] text-[14px] font-semibold ${
-                      on ? 'border-accent text-ink' : 'border-transparent text-neutral-400'
+                    className={`-mb-px cursor-pointer border-0 border-b-2 bg-transparent pb-3 font-[inherit] text-[14px] font-semibold transition-colors ${
+                      on
+                        ? 'border-accent text-accent-300'
+                        : 'border-transparent text-neutral-400 hover:text-ink'
                     }`}
                   >
                     {c.label}
@@ -107,35 +102,34 @@ export function DataSection() {
               })}
             </div>
 
-            {/* min-h holds the height steady as the note changes with the chart */}
             <p
               aria-live="polite"
-              className="min-h-10 text-[14px] leading-[1.5] text-neutral-300"
+              className="min-h-10 text-[14.5px] leading-[1.6] text-neutral-300"
             >
               {chart.note}
             </p>
 
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-3.5">
               {chart.rows.map((row) => (
                 <div
                   key={row.key}
-                  className={`grid items-center gap-x-2.5 sm:gap-x-3.5 ${
+                  className={`grid items-center gap-x-3 sm:gap-x-4 ${
                     hasValues
-                      ? 'grid-cols-[104px_minmax(0,1fr)_48px] sm:grid-cols-[150px_minmax(0,1fr)_64px]'
-                      : 'grid-cols-[104px_minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)]'
+                      ? 'grid-cols-[104px_minmax(0,1fr)_54px] sm:grid-cols-[152px_minmax(0,1fr)_68px]'
+                      : 'grid-cols-[104px_minmax(0,1fr)] sm:grid-cols-[152px_minmax(0,1fr)]'
                   }`}
                 >
-                  <span className="text-[13.5px] leading-[1.3] text-neutral-300 sm:text-[14px]">
+                  <span className="text-[13.5px] leading-[1.3] text-neutral-200 sm:text-[14px]">
                     {row.key}
                   </span>
-                  <span className="h-[18px] overflow-hidden rounded-[3px] bg-surface sm:h-[22px]">
+                  <span className="h-[18px] overflow-hidden rounded-[4px] bg-white/[0.06] sm:h-[20px]">
                     <span
-                      className="block h-full rounded-[3px] bg-accent transition-[width] duration-300"
+                      className="block h-full rounded-[3px] bg-gradient-to-r from-[#0d9488] via-[#38d6d0] to-[#7dd3fc] transition-[width] duration-500 ease-out"
                       style={{ width: barWidth(chart, row) }}
                     />
                   </span>
                   {hasValues ? (
-                    <span className="text-right font-mono-ui text-[12.5px] sm:text-[13px]">
+                    <span className="text-right font-mono-ui text-[12.5px] text-accent-300 sm:text-[13px]">
                       {row.display}
                     </span>
                   ) : null}
@@ -143,44 +137,19 @@ export function DataSection() {
               ))}
             </div>
 
-            <p className="font-mono-ui text-[11.5px] leading-[1.4] text-neutral-500">
+            <p className="font-mono-ui text-[11.5px] leading-[1.45] text-neutral-500">
               {chart.source}
             </p>
           </div>
 
           <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-3">
-            <p className="text-[14px] font-semibold">{daxMeasure.title}</p>
-            {/*
-              Capped and scrollable on a phone only. Twelve lines of DAX is
-              297px of a screen that is 342px wide, and it already scrolls
-              sideways there; letting it scroll both ways keeps the measure
-              on the page instead of making it the page.
-            */}
-            <div className="relative overflow-hidden rounded-lg border border-rule-section bg-code">
-              {/* Megan's deep-ocean sunbeams & schooling fish subtly glowing in the dark code backdrop */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/img/art/art-deep.webp"
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                width={640}
-                height={380}
-                className="pointer-events-none absolute inset-0 size-full object-cover object-right opacity-[0.26] select-none"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    'linear-gradient(105deg, rgba(16,19,26,0.92) 0%, rgba(16,19,26,0.78) 60%, rgba(16,19,26,0.62) 100%)',
-                }}
-              />
-              <pre className="relative z-10 m-0 max-h-[160px] overflow-auto bg-transparent p-4 font-mono-ui text-[12px] leading-[1.6] whitespace-pre text-[#e4e7f5] md:max-h-none md:p-5 md:text-[12.5px]">
+            <p className="text-[14px] font-semibold text-ink">{daxMeasure.title}</p>
+            <div className="sea-glass overflow-hidden rounded-[18px]">
+              <pre className="m-0 max-h-[180px] overflow-auto bg-transparent p-5 font-mono-ui text-[12px] leading-[1.7] whitespace-pre text-[#dff4f6] md:max-h-none md:p-6 md:text-[12.5px]">
                 {daxMeasure.code}
               </pre>
             </div>
-            <p className="text-[13px] leading-[1.5] text-neutral-400">
+            <p className="text-[13px] leading-[1.55] text-neutral-400">
               {dataSection.privacyNote}
             </p>
           </div>

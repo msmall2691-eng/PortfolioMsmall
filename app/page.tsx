@@ -1,5 +1,6 @@
 import { SiteHeader } from '@/components/SiteHeader';
 import { HeaderOffset } from '@/components/HeaderOffset';
+import { AmbientOceanCanvas } from '@/components/AmbientOceanCanvas';
 import { Intro, Projects, MoreWork, About } from '@/components/Home';
 import { Toolkit } from '@/components/Toolkit';
 import { DataSection } from '@/components/DataSection';
@@ -11,24 +12,10 @@ import { RevealOnScroll } from '@/components/RevealOnScroll';
 export default function Page() {
   return (
     <div className="relative min-h-screen">
+      <AmbientOceanCanvas />
       <HeaderOffset />
       <SiteHeader />
       <RevealOnScroll />
-      {/*
-        PAGE ORDER, and the reasoning, because this was reordered on purpose.
-
-        A hiring manager wants proof before biography, so everything that IS
-        the work now runs together -- Projects, then the Power BI models,
-        then the smaller builds -- instead of being split by About and Skills
-        the way it was. Skills follows, because by then there is evidence
-        behind the claims. About (55 words) comes after the case is made.
-        The résumé and contact details close it.
-
-        HeaderFootage now lives framed inside Intro so Megan's name, role,
-        metrics, résumé button, reef clip, and experience all land above the
-        fold with zero scroll wall. FootageBand stays lower down as the one
-        decorative breather between the work block and Skills.
-      */}
       <main id="top" className="relative z-10">
         <Intro />
         <div data-reveal>
@@ -38,10 +25,10 @@ export default function Page() {
           <DataSection />
         </div>
         <div data-reveal>
-          <MoreWork />
+          <FootageBand />
         </div>
         <div data-reveal>
-          <FootageBand />
+          <MoreWork />
         </div>
         <div data-reveal>
           <Toolkit />
