@@ -156,9 +156,30 @@ export function DataSection() {
               sideways there; letting it scroll both ways keeps the measure
               on the page instead of making it the page.
             */}
-            <pre className="m-0 max-h-[160px] overflow-auto rounded-lg border border-rule-section bg-code p-4 font-mono-ui text-[12px] leading-[1.6] whitespace-pre text-[#e4e7f5] md:max-h-none md:p-5 md:text-[12.5px]">
-              {daxMeasure.code}
-            </pre>
+            <div className="relative overflow-hidden rounded-lg border border-rule-section bg-code">
+              {/* Megan's deep-ocean sunbeams & schooling fish subtly glowing in the dark code backdrop */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/img/art/art-deep.webp"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                width={640}
+                height={380}
+                className="pointer-events-none absolute inset-0 size-full object-cover object-right opacity-[0.26] select-none"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(105deg, rgba(16,19,26,0.92) 0%, rgba(16,19,26,0.78) 60%, rgba(16,19,26,0.62) 100%)',
+                }}
+              />
+              <pre className="relative z-10 m-0 max-h-[160px] overflow-auto bg-transparent p-4 font-mono-ui text-[12px] leading-[1.6] whitespace-pre text-[#e4e7f5] md:max-h-none md:p-5 md:text-[12.5px]">
+                {daxMeasure.code}
+              </pre>
+            </div>
             <p className="text-[13px] leading-[1.5] text-neutral-400">
               {dataSection.privacyNote}
             </p>

@@ -38,11 +38,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
  *    error. The fix is not to silence it: an effect should subscribe to an
  *    external system and set state from the callback, which is what this does.
  */
-export function useFootagePlayback() {
+export function useFootagePlayback<T extends HTMLElement = HTMLDivElement>(srcKey?: string) {
   const [reduced, setReduced] = useState(false);
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const bandRef = useRef<HTMLDivElement | null>(null);
+  const bandRef = useRef<T | null>(null);
 
   /**
    * Set once the visitor presses pause, cleared only when they press play.
@@ -59,25 +59,6 @@ export function useFootagePlayback() {
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    /**
-     * Data saver counts the same as reduced motion.
-     *
-     * Measured on a 390px viewport: the header clip is 820 KB and it is the
-     * largest single thing a visitor downloads, arriving before they have
-     * read a word. The clip is decorative -- the page says exactly the same
-     * thing without it, and the poster still shows -- so someone who has
-     * asked their phone to use less data should not be spending most of
-     * their page weight on it.
-     *
-     * `preload="none"` already stops the fetch until a band is in view, and
-     * `reduced` short-circuits before the observer is created, so nothing is
-     * fetched at all here.
-     *
-     * `saveData` is Chromium-only. Elsewhere it reads undefined, this is
-     * false, and behaviour is exactly as before -- which is the right way
-     * round for a progressive enhancement: the default is the richer
-     * experience, and the signal can only opt out of it.
-     */
     type Conn = EventTarget & { saveData?: boolean };
     const conn = (navigator as Navigator & { connection?: Conn }).connection;
     const saveData = () => Boolean(conn?.saveData);
@@ -85,17 +66,6 @@ export function useFootagePlayback() {
     const sync = () => setReduced(mq.matches || saveData());
     sync();
     mq.addEventListener('change', sync);
-
-    /*
-      Subscribe to the connection too, not just read it once.
-      Reduced motion is watched for CHANGES, and data saver has to be watched
-      the same way or the two signals behave differently for no reason a
-      visitor could guess. Measured before this listener existed: with the
-      page already open, turning data saver on and scrolling to the second
-      band still fetched 741 KB and autoplayed it.
-      `connection` is an EventTarget where it exists at all, but it is
-      Chromium-only, so guard the subscription rather than assuming it.
-    */
     conn?.addEventListener?.('change', sync);
 
     return () => {
@@ -150,7 +120,7 @@ export function useFootagePlayback() {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [reduced]);
+  }, [reduced, srcKey]);
 
   const toggle = useCallback(() => {
     const v = videoRef.current;

@@ -40,9 +40,20 @@ export function ResumeSection() {
     <section
       id="resume"
       aria-labelledby="ct-h"
-      className="section-anchor section-rule bg-surface-3"
+      className="section-anchor section-rule relative overflow-hidden bg-surface-3"
     >
-      <Container className="section-anchor flex flex-col gap-10 pt-22 pb-18">
+      {/* Megan's indigo octopus illustration softly echoing her brand palette in the top-right margin */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/img/art/art-octopus.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        width={520}
+        height={390}
+        className="art-feather-right pointer-events-none absolute -top-6 -right-12 hidden w-[360px] opacity-[0.22] select-none lg:block xl:w-[440px]"
+      />
+      <Container className="section-anchor relative z-10 flex flex-col gap-10 pt-20 pb-18">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div className="flex flex-col gap-2.5">
             <Eyebrow>{resumeHeader.eyebrow}</Eyebrow>
