@@ -62,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f6f4ee',
+  themeColor: '#06131f',
   width: 'device-width',
   initialScale: 1,
 };
@@ -70,7 +70,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
-      <body>{children}</body>
+      <body className="ocean-canvas min-h-screen">{children}</body>
     </html>
   );
 }

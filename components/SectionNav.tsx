@@ -112,7 +112,7 @@ export function SectionNav() {
             href={item.href}
             aria-current={isActive ? 'true' : undefined}
             className={`relative inline-flex min-h-10 items-center pb-[3px] transition-colors duration-200 sm:min-h-0 ${
-              isActive ? 'text-accent-700' : 'text-neutral-300 hover:text-accent-700'
+              isActive ? 'text-accent-300' : 'text-neutral-300 hover:text-white'
             }`}
           >
             {item.label}

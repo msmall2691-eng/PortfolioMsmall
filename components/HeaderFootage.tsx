@@ -1,114 +1,247 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { bandClip, headerClip } from '@/content/ambient';
-import { useFootagePlayback } from '@/lib/useFootagePlayback';
 import { FootageToggle } from './FootageToggle';
 
 type HeroScene = 'reef' | 'dive';
 
 /**
- * Compact full-bleed atmospheric hero backdrop.
+ * Full-bleed cinematic ocean opening frame.
  *
- * Keeps Megan's custom reef octopus/turtle video loop IN the hero background
- * (with an optional Reef / Dive mood toggle using both matched 4K loops) while
- * laying her name, summary, CTAs, proof metrics, and frosted Experience panel
- * directly over it. That cuts above-the-fold scroll in half so Projects peeks
- * onto the very first screen, while giving her underwater brand atmosphere a
- * tailored, editorial presence.
- *
- * Playback rules live in useFootagePlayback: reduced motion and Save-Data never
- * fetch the video (showing the poster instead), playback pauses off-screen, and
- * the WCAG 2.2.2 pause control stays visible and keyboard-reachable.
+ * Extends edge-to-edge behind the floating transparent header so the reef
+ * octopus, sea turtle, and sunlit water read like an opening film frame rather
+ * than a boxed landing page. Toggling Reef <-> Dive performs a genuine 750ms
+ * dual-layer opacity crossfade once the second stream is buffered — zero dark
+ * reload flash, zero pasted cutouts.
  */
 export function HeaderFootage({ children }: { children?: ReactNode }) {
   const [scene, setScene] = useState<HeroScene>('reef');
-  const clip = scene === 'reef' ? headerClip : bandClip;
-  const { playing, videoRef, bandRef, toggle } = useFootagePlayback<HTMLElement>(clip.src);
+  const [diveRequested, setDiveRequested] = useState(false);
+  const [diveReady, setDiveReady] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const [playing, setPlaying] = useState(false);
+
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const reefRef = useRef<HTMLVideoElement | null>(null);
+  const diveRef = useRef<HTMLVideoElement | null>(null);
+  const inViewRef = useRef(true);
+  const userPausedRef = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    type Conn = EventTarget & { saveData?: boolean };
+    const conn = (navigator as Navigator & { connection?: Conn }).connection;
+    const saveData = () => Boolean(conn?.saveData);
+
+    const sync = () => setReduced(mq.matches || saveData());
+    sync();
+    mq.addEventListener('change', sync);
+    conn?.addEventListener?.('change', sync);
+    return () => {
+      mq.removeEventListener('change', sync);
+      conn?.removeEventListener?.('change', sync);
+    };
+  }, []);
+
+  const syncPlayback = useCallback(
+    (targetScene: HeroScene, isInView: boolean, isReduced: boolean) => {
+      const reef = reefRef.current;
+      const dive = diveRef.current;
+      const shouldPlay = !isReduced && isInView && !userPausedRef.current;
+
+      if (!shouldPlay) {
+        reef?.pause();
+        dive?.pause();
+        return;
+      }
+
+      if (targetScene === 'reef') {
+        dive?.pause();
+        void reef?.play().catch(() => {});
+      } else if (dive && dive.readyState >= 2) {
+        void dive.play().catch(() => {});
+        reef?.pause();
+      } else {
+        void dive?.play().catch(() => {});
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    const active = scene === 'reef' ? reefRef.current : diveRef.current;
+    if (!active) return;
+
+    const onPlay = () => setPlaying(true);
+    const onPause = () => {
+      const r = reefRef.current;
+      const d = diveRef.current;
+      setPlaying(Boolean((r && !r.paused) || (d && !d.paused)));
+    };
+
+    active.addEventListener('play', onPlay);
+    active.addEventListener('pause', onPause);
+    if (!active.paused) setPlaying(true);
+
+    return () => {
+      active.removeEventListener('play', onPlay);
+      active.removeEventListener('pause', onPause);
+    };
+  }, [scene, diveRequested]);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        inViewRef.current = entry.isIntersecting;
+        syncPlayback(scene, entry.isIntersecting, reduced);
+      },
+      { threshold: 0.12 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [scene, reduced, syncPlayback]);
+
+  useEffect(() => {
+    syncPlayback(scene, inViewRef.current, reduced);
+  }, [scene, reduced, diveReady, syncPlayback]);
+
+  const selectScene = useCallback((next: HeroScene) => {
+    if (next === 'dive') setDiveRequested(true);
+    setScene(next);
+  }, []);
+
+  const toggle = useCallback(() => {
+    const target = scene === 'reef' ? reefRef.current : diveRef.current;
+    if (!target) return;
+    if (playing) {
+      userPausedRef.current = true;
+      reefRef.current?.pause();
+      diveRef.current?.pause();
+      setPlaying(false);
+    } else {
+      userPausedRef.current = false;
+      void target.play().catch(() => {});
+    }
+  }, [playing, scene]);
+
+  const showDiveLayer = scene === 'dive' && (diveReady || reduced);
+  const activeClip = scene === 'reef' ? headerClip : bandClip;
 
   return (
     <section
       aria-label="Introduction and hero"
-      ref={bandRef}
-      className="relative w-full overflow-hidden border-b border-[#1f2937]/60 bg-deep text-[#faf9f6]"
+      ref={sectionRef}
+      className="relative flex min-h-[clamp(520px,74svh,660px)] w-full flex-col justify-end overflow-hidden bg-transparent text-ink"
     >
-      {/* Full-bleed ambient ocean video in the hero background */}
-      <video
-        ref={videoRef}
-        className="pointer-events-none absolute inset-0 block size-full object-cover opacity-[0.62] transition-opacity duration-500"
-        style={{ objectPosition: scene === 'reef' ? 'center 38%' : bandClip.objectPosition }}
-        src={clip.src}
-        poster={clip.poster}
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-hidden="true"
-        tabIndex={-1}
-      />
-
-      {/* Directional ocean scrim: keeps left typography at AAA contrast while letting
-          the glowing octopus, sea turtle, and fish shimmer softly across the right */}
+      {/* Masked video backdrop: melts smoothly into the live ocean canvas below with zero horizontal seam */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            'linear-gradient(102deg, rgba(11,17,24,0.92) 0%, rgba(11,17,24,0.74) 45%, rgba(11,17,24,0.42) 78%, rgba(11,17,24,0.62) 100%), linear-gradient(180deg, rgba(11,17,24,0.68) 0%, rgba(11,17,24,0.08) 18%, rgba(11,17,24,0.12) 74%, rgba(11,17,24,0.94) 100%)',
+          maskImage:
+            'linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,0.55) 88%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,0.55) 88%, transparent 100%)',
         }}
-      />
-
-      {/* Subtle bioluminescent jellyfish accent drifting in upper-right deep water */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/img/sea/glowjelly.webp"
-        alt=""
-        aria-hidden="true"
-        loading="eager"
-        width={140}
-        height={140}
-        className="ocean-drift pointer-events-none absolute -top-2 right-[6%] hidden w-[96px] opacity-35 mix-blend-screen select-none lg:block"
-      />
-
-      {/* Hero foreground content */}
-      <div className="relative z-10">{children}</div>
-
-      {/* Quiet bottom-right ambient scene switcher + WCAG 2.2.2 Pause/Play control */}
-      <div className="absolute right-3.5 bottom-3 z-20 flex items-center gap-1.5 sm:right-5">
-        <div
-          role="group"
-          aria-label="Hero background loop"
-          className="hidden items-center rounded-full border border-white/18 bg-black/45 p-0.5 font-mono-ui text-[10.5px] tracking-[0.06em] backdrop-blur-sm sm:inline-flex"
-        >
-          <button
-            type="button"
-            onClick={() => setScene('reef')}
-            aria-pressed={scene === 'reef'}
-            className={`cursor-pointer rounded-full px-2.5 py-1 transition ${
-              scene === 'reef' ? 'bg-white/20 text-white' : 'text-white/65 hover:text-white'
-            }`}
-          >
-            Reef
-          </button>
-          <button
-            type="button"
-            onClick={() => setScene('dive')}
-            aria-pressed={scene === 'dive'}
-            className={`cursor-pointer rounded-full px-2.5 py-1 transition ${
-              scene === 'dive' ? 'bg-white/20 text-white' : 'text-white/65 hover:text-white'
-            }`}
-          >
-            Dive
-          </button>
-        </div>
-
-        <FootageToggle
-          playing={playing}
-          onToggle={toggle}
-          pauseLabel={clip.pauseLabel}
-          playLabel={clip.playLabel}
-          className="relative"
+      >
+        {/* Layer 1: Reef Night 4K loop — bright, vivid, unobstructed */}
+        <video
+          ref={reefRef}
+          className={`pointer-events-none absolute inset-0 block size-full object-cover transition-opacity duration-700 ease-out ${
+            showDiveLayer ? 'opacity-0' : 'opacity-[0.94]'
+          }`}
+          style={{ objectPosition: 'center 34%' }}
+          src={headerClip.src}
+          poster={headerClip.poster}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+          tabIndex={-1}
         />
+
+        {/* Layer 2: Dive Ropes 4K loop — pre-warmed on hover/focus, crossfades once buffered */}
+        <video
+          ref={diveRef}
+          className={`pointer-events-none absolute inset-0 block size-full object-cover transition-opacity duration-700 ease-out ${
+            showDiveLayer ? 'opacity-[0.94]' : 'opacity-0'
+          }`}
+          style={{ objectPosition: bandClip.objectPosition }}
+          src={diveRequested && !reduced ? bandClip.src : undefined}
+          poster={bandClip.poster}
+          muted
+          loop
+          playsInline
+          preload={diveRequested ? 'auto' : 'none'}
+          onCanPlay={() => setDiveReady(true)}
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+
+        {/* Directional readability veil that keeps the right half of the reef film luminous */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(96deg, rgba(4,11,20,0.84) 0%, rgba(4,12,22,0.58) 38%, rgba(4,12,22,0.10) 72%, rgba(4,12,22,0.24) 100%), linear-gradient(180deg, rgba(4,11,20,0.62) 0%, rgba(4,11,20,0.04) 26%, rgba(4,12,22,0) 68%)',
+          }}
+        />
+      </div>
+
+      {/* Foreground editorial copy */}
+      <div className="relative z-10 pt-24 sm:pt-28">{children}</div>
+
+      {/* Whisper-quiet film controls aligned to the right edge of the 1160px grid */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20">
+        <div className="mx-auto flex w-full max-w-[1160px] items-center justify-end gap-2 px-6">
+          <div
+            role="group"
+            aria-label="Hero film scene"
+            className="pointer-events-auto inline-flex items-center rounded-full border border-white/15 bg-[#040d18]/55 p-0.5 font-mono-ui text-[10.5px] tracking-[0.06em] backdrop-blur-md"
+          >
+            <button
+              type="button"
+              onClick={() => selectScene('reef')}
+              aria-pressed={scene === 'reef'}
+              className={`cursor-pointer rounded-full px-2.5 py-1 transition ${
+                scene === 'reef'
+                  ? 'bg-white/18 text-white'
+                  : 'text-white/60 hover:text-white'
+              }`}
+            >
+              Reef
+            </button>
+            <button
+              type="button"
+              onMouseEnter={() => setDiveRequested(true)}
+              onFocus={() => setDiveRequested(true)}
+              onClick={() => selectScene('dive')}
+              aria-pressed={scene === 'dive'}
+              className={`cursor-pointer rounded-full px-2.5 py-1 transition ${
+                scene === 'dive'
+                  ? 'bg-white/18 text-white'
+                  : 'text-white/60 hover:text-white'
+              }`}
+            >
+              Dive
+            </button>
+          </div>
+
+          <FootageToggle
+            playing={playing}
+            onToggle={toggle}
+            pauseLabel={activeClip.pauseLabel}
+            playLabel={activeClip.playLabel}
+            className="pointer-events-auto relative"
+          />
+        </div>
       </div>
     </section>
   );

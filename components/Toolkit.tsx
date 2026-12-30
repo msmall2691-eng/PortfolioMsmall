@@ -1,86 +1,58 @@
-import { Container, sectionHeading } from './ui';
-import { toolkit, skillGroups, credentials } from "@/content/skills";
+import { Container, Eyebrow, sectionHeading } from './ui';
+import { toolkit, skillGroups, credentials } from '@/content/skills';
 
 export function Toolkit() {
   return (
     <section
       id="skills"
       aria-labelledby="sk-h"
-      className="section-anchor section-rule"
+      className="section-anchor section-rule relative overflow-x-clip"
     >
-      <Container className="flex flex-col gap-7 py-20">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2
-            id="sk-h"
-            className={sectionHeading}
-          >
-            {toolkit.heading}
-          </h2>
-          <p className="max-w-[52ch] text-[14.5px] text-neutral-400">
-            {toolkit.intro}
-          </p>
+      {/* Megan's glowing octopus painting emerging softly in the upper-left deep water */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/img/art/art-octopus.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        width={680}
+        height={510}
+        className="art-dissolve-left parallax-art-slow pointer-events-none absolute top-6 -left-16 hidden w-[480px] opacity-50 mix-blend-lighten select-none lg:block xl:w-[640px]"
+      />
+
+      <Container className="relative z-10 flex flex-col gap-10 py-16 md:gap-12 md:py-24">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <Eyebrow>Capabilities</Eyebrow>
+            <h2 id="sk-h" className={sectionHeading}>
+              {toolkit.heading}
+            </h2>
+          </div>
+          <p className="max-w-[50ch] text-[15px] text-neutral-400">{toolkit.intro}</p>
         </div>
 
-        <div className="group/sk flex flex-col gap-4">
+        <div className="group/sk flex flex-col gap-6">
           <input id="sk-more" type="checkbox" className="peer sr-only" />
-          {/*
-            `items-start` matters. Without it the grid stretches every card to
-            the tallest in its row, and the groups hold between 6 and 35 items
-            -- so "AI" carried 148px of empty card below its six tools, 47% of
-            a 315px card, and four more cards carried 50-124px each. Nearly
-            500px of blank card interior in total, which is the cheapest-
-            looking thing a dense page can do.
-          */}
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,330px),1fr))] items-start gap-4">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,330px),1fr))] items-start gap-5">
             {skillGroups.map((group, i) => (
               <div
                 key={group.n}
-                className={`flex-col gap-3.5 rounded-[18px] border border-rule-inner bg-card p-[22px] ${
-                  // lg, not sm. At sm the collapse switched off but the grid
-                  // was still two columns, so 768 rendered all nine cards at
-                  // 1782px -- the tallest section on the page, and TALLER than
-                  // the same section at 390px (1530px). The toggle now stays
-                  // until the three-column layout can absorb them.
-                  i < 3 ? "flex" : "hidden group-has-[:checked]/sk:flex lg:flex"
+                className={`sea-glass flex-col gap-3 rounded-[18px] p-6 ${
+                  i < 3 ? 'flex' : 'hidden group-has-[:checked]/sk:flex lg:flex'
                 }`}
               >
-                {/*
-                  NINE COLOURS REMOVED, ON PURPOSE. Each card used to carry a
-                  3px bar in its own pastel plus a badge filled with the same
-                  colour, driven by `group.color` in content/skills.ts. On the
-                  dark page they were the only thing separating nine
-                  near-identical cards. On a warm off-white page nine pastels
-                  at card scale is the loudest thing on the site, and it
-                  fights the one accent the rest of the page uses.
-
-                  The badge stays — a mono number in a hairline box is enough
-                  to index the grid — and `group.color` stays in the content
-                  file. Nothing here reads it any more.
-                */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-baseline gap-3">
                   <span
                     aria-hidden="true"
-                    className="grid size-[34px] place-items-center rounded-[10px] border border-rule-outline font-mono-ui text-[12px] font-semibold text-neutral-400"
+                    className="font-mono-ui text-[11.5px] font-medium text-accent-400/85"
                   >
                     {group.n}
                   </span>
-                  {/*
-                    An <h3>, not a <span>. Nine group names rendered as plain
-                    spans is why 408 words of skills sat under exactly one
-                    heading -- nothing to scan, nothing for a screen reader to
-                    jump between.
-                  */}
-                  <h3 className="text-[16.5px] font-semibold">{group.name}</h3>
+                  <h3 className="text-[16.5px] font-semibold text-ink">{group.name}</h3>
                 </div>
-                {/*
-                  Every group has had a `sub` written in content/skills.ts
-                  from the start and this component never rendered one. Nine
-                  one-line descriptors, already written, free.
-                */}
-                <p className="-mt-2 text-[13px] text-neutral-400">{group.sub}</p>
-                {/* One dot-separated line per group — deliberately not chips. */}
+                <p className="-mt-1.5 text-[13px] text-neutral-400">{group.sub}</p>
                 <p className="text-[14px] leading-[1.75] text-neutral-300">
-                  {group.tools.join("  ·  ")}
+                  {group.tools.join('  ·  ')}
                 </p>
               </div>
             ))}
@@ -88,28 +60,21 @@ export function Toolkit() {
 
           <label
             htmlFor="sk-more"
-            className="inline-flex min-h-11 cursor-pointer items-center self-center rounded-[10px] border border-rule-outline px-4 text-[14.5px] font-semibold text-ink group-has-[:checked]/sk:hidden lg:hidden"
+            className="inline-flex min-h-11 cursor-pointer items-center self-center rounded-full border border-white/20 bg-white/[0.06] px-5 text-[14px] font-medium text-ink backdrop-blur-sm transition hover:border-accent/60 hover:text-accent-300 group-has-[:checked]/sk:hidden lg:hidden"
           >
-            Show all skills ↓
+            Show all capabilities ↓
           </label>
         </div>
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4">
+        {/* Clean 2x3 hairline credential ledger */}
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 border-t border-white/12 pt-8 sm:grid-cols-2 lg:grid-cols-3">
           {credentials.map((cred) => (
-            <div
-              key={cred.title}
-              /* Flat accent tint, not a two-stop gradient. The gradient was
-                 mixing the old violet and cyan accents; there is one accent
-                 now, and a flat tint reads cleaner at this size. */
-              className="flex flex-col gap-1 rounded-[14px] border border-accent-800 bg-accent-100 px-[18px] py-4"
-            >
-              <span className="font-mono-ui text-[11px] tracking-[0.1em] text-accent-400">
+            <div key={cred.title} className="flex flex-col gap-1">
+              <span className="font-mono-ui text-[10.5px] tracking-[0.12em] text-accent-400/85 uppercase">
                 {cred.tag}
               </span>
-              <span className="text-[15px] font-semibold">{cred.title}</span>
-              <span className="text-[13px] text-neutral-400">
-                {cred.detail}
-              </span>
+              <span className="text-[15.5px] font-semibold text-ink">{cred.title}</span>
+              <span className="text-[13.5px] text-neutral-400">{cred.detail}</span>
             </div>
           ))}
         </div>
