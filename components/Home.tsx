@@ -4,7 +4,6 @@ import { HeaderFootage } from './HeaderFootage';
 import { profile, links } from "@/content/site";
 import { intro, projects, moreWork, github, aboutShort } from "@/content/home";
 
-const label = "font-mono-ui text-[11px] tracking-[0.12em] text-neutral-500";
 // Section heading size lives in ui.tsx as `sectionHeading`. See the note there.
 const linkCls = "font-medium text-accent-soft hover:text-accent-700";
 
@@ -22,29 +21,31 @@ function Go({ href, children }: { href: string; children: React.ReactNode }) {
 
 export function Intro() {
   return (
-    <section className="pt-[clamp(24px,3.2vw,44px)] pb-9 md:pb-11">
-      <Container className="grid gap-7 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.98fr)] lg:items-start lg:gap-10">
-        <div className="flex flex-col gap-3.5">
-          <p className={label}>{intro.eyebrow}</p>
-          <h1 className="text-[clamp(32px,3.5vw,44px)] leading-[1.08] font-semibold tracking-[-0.028em]">
+    <HeaderFootage>
+      <Container className="grid gap-7 py-[clamp(28px,4vw,50px)] pb-14 sm:pb-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.92fr)] lg:items-center lg:gap-10">
+        <div className="flex flex-col gap-3">
+          <p className="font-mono-ui text-[11px] tracking-[0.14em] text-[#9be7ef]/90">
+            {intro.eyebrow}
+          </p>
+          <h1 className="text-[clamp(34px,3.8vw,46px)] leading-[1.06] font-semibold tracking-[-0.028em] text-[#faf9f6]">
             {intro.name}
           </h1>
-          <p className="text-[16.5px] font-medium text-accent">{intro.role}</p>
-          <p className="max-w-[50ch] text-[15.5px] leading-[1.6] text-neutral-300 text-pretty">
+          <p className="text-[16.5px] font-medium text-[#d5d0ff]">{intro.role}</p>
+          <p className="max-w-[50ch] text-[15.5px] leading-[1.6] text-white/85 text-pretty">
             {intro.line}
           </p>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-1.5">
+          <div className="flex flex-wrap items-center gap-2.5 pt-2">
             <a
               href={profile.resumePath}
               download={profile.resumeFilename}
-              className="rounded-[9px] bg-ink px-4 py-2.5 text-[14px] font-semibold text-ink-invert hover:bg-accent"
+              className="rounded-[9px] bg-[#faf9f6] px-4 py-2.5 text-[14px] font-semibold text-[#151821] transition hover:bg-white hover:text-[#151821]"
             >
               Résumé (PDF) ↓
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="rounded-[9px] border border-rule-outline px-4 py-2.5 text-[14px] font-semibold text-ink hover:border-accent hover:text-accent-700"
+              className="rounded-[9px] border border-white/25 bg-white/8 px-4 py-2.5 text-[14px] font-semibold text-white backdrop-blur-xs transition hover:border-white/55 hover:bg-white/15 hover:text-white"
             >
               Email me
             </a>
@@ -52,26 +53,26 @@ export function Intro() {
               href={links.github}
               target="_blank"
               rel="noopener"
-              className="rounded-[9px] border border-rule-outline px-4 py-2.5 text-[14px] font-semibold text-ink hover:border-accent hover:text-accent-700"
+              className="rounded-[9px] border border-white/25 bg-white/8 px-4 py-2.5 text-[14px] font-semibold text-white backdrop-blur-xs transition hover:border-white/55 hover:bg-white/15 hover:text-white"
             >
               GitHub ↗
             </a>
             <a
               href="#work"
-              className="px-1.5 py-2 text-[14px] font-medium text-accent-soft hover:text-accent-700"
+              className="px-1.5 py-2 text-[14px] font-medium text-[#9be7ef] transition hover:text-white"
             >
               See work ↓
             </a>
           </div>
 
-          {/* Crisp hairline proof ledger directly under hero actions */}
-          <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-rule-inner pt-4 sm:grid-cols-4">
+          {/* Crisp hairline proof ledger resting directly over the dark ocean scrim */}
+          <dl className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-white/15 pt-4 sm:grid-cols-4">
             {intro.highlights.map((stat) => (
               <div key={stat.label} className="flex flex-col gap-0.5">
-                <dt className="order-2 font-mono-ui text-[10.5px] tracking-[0.06em] text-neutral-500 uppercase">
+                <dt className="order-2 font-mono-ui text-[10.5px] tracking-[0.06em] text-white/65 uppercase">
                   {stat.label}
                 </dt>
-                <dd className="order-1 m-0 text-[18px] font-semibold tracking-[-0.02em] text-ink">
+                <dd className="order-1 m-0 text-[18px] font-semibold tracking-[-0.02em] text-white">
                   {stat.value}
                 </dd>
               </div>
@@ -79,30 +80,27 @@ export function Intro() {
           </dl>
         </div>
 
-        <div className="flex flex-col gap-5">
-          {/* Framed ambient reef aperture: living coastal presence without a 560px scroll wall */}
-          <HeaderFootage />
-
+        {/* Frosted deep-ocean glass panel keeping Experience razor-sharp over the moving reef */}
+        <div className="rounded-[16px] border border-white/14 bg-[#0b1118]/62 p-4 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.65)] backdrop-blur-md sm:p-5">
           <div className="flex flex-col gap-2.5">
-            {/*
-              This is a label over a list inside the intro, not a section heading.
-              It was an <h2> carrying the 11px eyebrow style, which put an 11px
-              entry -- smaller than body copy -- into a heading outline that
-              otherwise runs 22 to 44px, and announced a section peer that does
-              not exist. It is a <p> now, with the list pointed at it so the
-              association a heading gave is kept.
-            */}
-            <p id="intro-experience" className={label}>EXPERIENCE</p>
+            <p
+              id="intro-experience"
+              className="font-mono-ui text-[11px] tracking-[0.14em] text-[#9be7ef]/85"
+            >
+              EXPERIENCE
+            </p>
             <ol aria-labelledby="intro-experience" className="m-0 flex list-none flex-col p-0">
               {intro.experience.map((e) => (
                 <li
                   key={e.what}
-                  className="grid grid-cols-[78px_minmax(0,1fr)] gap-x-2.5 border-t border-rule-inner py-2 first:border-t-0 first:pt-0 sm:grid-cols-[90px_minmax(0,1fr)] sm:gap-x-3 sm:py-2.5"
+                  className="grid grid-cols-[76px_minmax(0,1fr)] gap-x-2.5 border-t border-white/12 py-2 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[88px_minmax(0,1fr)] sm:gap-x-3 sm:py-2.5"
                 >
-                  <span className="pt-0.5 font-mono-ui text-[11.5px] text-neutral-400">{e.when}</span>
+                  <span className="pt-0.5 font-mono-ui text-[11.5px] text-white/60">{e.when}</span>
                   <span className="flex flex-col">
-                    <span className="text-[13.5px] font-semibold leading-[1.32] sm:text-[14.5px]">{e.what}</span>
-                    <span className="text-[13px] text-neutral-400">{e.where}</span>
+                    <span className="text-[13.5px] font-semibold leading-[1.32] text-[#faf9f6] sm:text-[14px]">
+                      {e.what}
+                    </span>
+                    <span className="text-[12.5px] text-white/68">{e.where}</span>
                   </span>
                 </li>
               ))}
@@ -110,7 +108,7 @@ export function Intro() {
           </div>
         </div>
       </Container>
-    </section>
+    </HeaderFootage>
   );
 }
 
@@ -128,17 +126,19 @@ export function Projects() {
   const featured = projects.slice(0, FEATURED_COUNT);
   const rest = projects.slice(FEATURED_COUNT);
   return (
-    <section id="work" aria-labelledby="work-h" className="section-anchor section-rule">
-      <Container className="flex flex-col gap-5 py-9 md:gap-6 md:py-12">
-        {/*
-          The caption sits UNDER the heading, not opposite it.
-          It began as a right-hand item in a justify-between row, which put
-          it on top of the artwork panel this section used to carry: 6.83:1
-          median but a 2.88:1 minimum, with 2.3% of the text box below the
-          4.5:1 AA floor -- text that renders perfectly and is unreadable in
-          patches. The panel is gone now, but the heading-then-caption stack
-          is also simply the clearer read, so it stays.
-        */}
+    <section id="work" aria-labelledby="work-h" className="section-anchor section-rule relative overflow-hidden">
+      {/* Megan's pre-feathered reef-glow octopus emerging softly from the upper-right margin */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/img/art/art-reefglow.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        width={540}
+        height={420}
+        className="art-feather-right pointer-events-none absolute -top-8 -right-8 hidden w-[360px] opacity-[0.34] select-none md:block lg:w-[440px]"
+      />
+      <Container className="relative z-10 flex flex-col gap-5 py-9 md:gap-6 md:py-12">
         <div className="flex flex-col gap-1.5">
           <h2 id="work-h" className={sectionHeading}>Projects</h2>
           <p className="max-w-[46ch] text-[14px] text-neutral-400">Live products and short case studies.</p>
@@ -334,17 +334,41 @@ export function MoreWork() {
  */
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-h" className="section-anchor section-rule">
-      <Container className="grid gap-6 py-9 md:grid-cols-[180px_minmax(0,72ch)] md:gap-10 md:py-12">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/img/meg-headshot.webp"
-          alt="Megan Small"
-          width={680}
-          height={850}
-          loading="lazy"
-          className="block aspect-4/5 w-[120px] rounded-[14px] object-cover object-[center_30%] md:w-full"
-        />
+    <section id="about" aria-labelledby="about-h" className="section-anchor section-rule relative overflow-hidden">
+      {/* Megan's warm golden anemone + clownfish artwork blended gently into the lower-right margin */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/img/art/art-anemone.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        width={480}
+        height={300}
+        className="art-feather-corner pointer-events-none absolute -right-14 -bottom-6 hidden w-[260px] opacity-[0.36] select-none xl:block xl:w-[320px]"
+      />
+      <Container className="relative z-10 grid gap-6 py-9 md:grid-cols-[180px_minmax(0,72ch)] md:gap-10 md:py-12">
+        <div className="relative w-[120px] md:w-full">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/img/meg-headshot.webp"
+            alt="Megan Small"
+            width={680}
+            height={850}
+            loading="lazy"
+            className="block aspect-4/5 w-full rounded-[14px] object-cover object-[center_30%] shadow-[0_12px_28px_-16px_rgba(29,31,38,0.28)]"
+          />
+          {/* Subtle coastal sea-turtle companion tucked at the portrait corner */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/img/sea/turtle.webp"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            width={88}
+            height={58}
+            className="ocean-drift-slow pointer-events-none absolute -right-5 -bottom-4 hidden w-[72px] opacity-85 drop-shadow-xs select-none md:block"
+          />
+        </div>
         <div className="flex flex-col gap-3">
           <h2 id="about-h" className={sectionHeading}>About</h2>
           {aboutShort.paragraphs.map((p) => (

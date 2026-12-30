@@ -31,10 +31,10 @@ export function FootageBand() {
   const { playing, videoRef, bandRef, toggle } = useFootagePlayback();
 
   return (
-    <section aria-label="Ambient footage" className="relative w-full">
+    <section aria-label="Ambient footage" className="relative w-full overflow-hidden">
       <div
         ref={bandRef}
-        className="relative h-[clamp(230px,30vw,430px)] w-full overflow-hidden"
+        className="relative h-[clamp(165px,21vw,265px)] w-full overflow-hidden"
         /* Behind the poster while it loads, so the band never flashes the
            page colour — which on a light page would be a bright flash. */
         style={{ backgroundColor: 'var(--color-deep)' }}
@@ -53,13 +53,37 @@ export function FootageBand() {
           tabIndex={-1}
         />
 
-        {/*
-          No wash over the footage itself. An earlier pass laid a #f7f6f2/12
-          tint on top, tuned for a bright daylight clip. Over dark footage
-          that greyed the image out and read as blur, which is exactly what
-          it was mistaken for. If a light clip is ever used here, that trade
-          reverses.
-        */}
+        {/* Feathers both edges of the clip into the plate colour. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, #0b1118 0%, rgba(11,17,24,0) 16%, rgba(11,17,24,0) 84%, #0b1118 100%)',
+          }}
+        />
+
+        {/* Megan's custom bioluminescent sea creatures drifting softly through the dive band */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/img/sea/glowjelly.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          width={96}
+          height={96}
+          className="ocean-drift pointer-events-none absolute top-[18%] left-[10%] w-[64px] opacity-65 mix-blend-screen select-none sm:w-[82px]"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/img/sea/jelly.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          width={76}
+          height={76}
+          className="ocean-drift-slow pointer-events-none absolute right-[16%] bottom-[20%] hidden w-[66px] opacity-55 mix-blend-screen select-none sm:block"
+        />
 
         <FootageToggle
           playing={playing}
@@ -68,17 +92,6 @@ export function FootageBand() {
           playLabel={bandClip.playLabel}
         />
       </div>
-
-      {/* Feathers both edges of the clip into the plate colour. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(180deg, #0b1118 0%, rgba(11,17,24,0) 14%, rgba(11,17,24,0) 86%, #0b1118 100%)',
-        }}
-      />
-
     </section>
   );
 }

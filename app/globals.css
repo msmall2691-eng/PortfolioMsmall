@@ -311,4 +311,47 @@
     border-bottom: 2px solid var(--color-accent);
     padding-bottom: 3px;
   }
+
+  /* Organic edge feathering for Megan's custom ocean art vignettes */
+  .art-feather-right {
+    mask-image: radial-gradient(95% 88% at 78% 45%, #000 32%, rgba(0, 0, 0, 0.55) 62%, transparent 96%);
+    -webkit-mask-image: radial-gradient(95% 88% at 78% 45%, #000 32%, rgba(0, 0, 0, 0.55) 62%, transparent 96%);
+  }
+
+  .art-feather-corner {
+    mask-image: radial-gradient(90% 90% at 74% 62%, #000 28%, rgba(0, 0, 0, 0.5) 60%, transparent 94%);
+    -webkit-mask-image: radial-gradient(90% 90% at 74% 62%, #000 28%, rgba(0, 0, 0, 0.5) 60%, transparent 94%);
+  }
+
+  .ocean-drift {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: ocean-drift 14s ease-in-out infinite;
+    }
+  }
+
+  .ocean-drift-slow {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: ocean-drift-alt 19s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes ocean-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8px, -11px, 0) rotate(2.5deg);
+  }
+}
+
+@keyframes ocean-drift-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-10px, -14px, 0) rotate(-3deg);
+  }
 }
