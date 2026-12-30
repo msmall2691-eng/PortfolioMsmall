@@ -1,6 +1,15 @@
+import Link from 'next/link';
 import { Container, Eyebrow, sectionHeading } from './ui';
 import { profile } from '@/content/site';
-import { resumeHeader, resumeCard, jobs, education, contactRow } from '@/content/resume';
+import {
+  resumeHeader,
+  resumeMetrics,
+  resumeCard,
+  jobs,
+  resumeProjects,
+  education,
+  contactRow,
+} from '@/content/resume';
 
 /**
  * Résumé and contact.
@@ -19,13 +28,12 @@ import { resumeHeader, resumeCard, jobs, education, contactRow } from '@/content
  * bullet of every role: 721 words, of which 379 were those bullets. They
  * were also collapsed behind a 620px fade, so most of them were invisible
  * until you clicked -- a click to reveal text that a second click downloads
- * in better form. The PDF is offered four times on this page and it is the
- * artefact people actually keep.
+ * in better form. The PDF is offered multiple times on this page and it is
+ * the artefact people actually keep.
  *
- * So the card now carries the summary, the roles with their dates, and
- * education. `jobs[].points` stays in content/resume.ts because the PDF
- * build uses it; it is simply not rendered here. If you put the bullets
- * back, put the collapse back with them.
+ * So the card now carries the summary, the 4 headline metrics, the roles with
+ * their dates, selected technical projects, and education. `jobs[].points`
+ * stays in content/resume.ts; full detail is in both downloadable PDFs above.
  */
 export function ResumeSection() {
   return (
@@ -62,6 +70,13 @@ export function ResumeSection() {
               className="rounded-[10px] border border-rule-outline px-[18px] py-[11px] text-[14.5px] font-semibold text-ink hover:border-accent hover:text-accent-700"
             >
               Open PDF ↗
+            </a>
+            <a
+              href={profile.masterResumePath}
+              download={profile.masterResumeFilename}
+              className="rounded-[10px] border border-rule-inner bg-card px-[16px] py-[11px] text-[14px] font-medium text-neutral-300 hover:border-accent hover:text-accent-700"
+            >
+              Master / ATS PDF ↓
             </a>
           </div>
         </div>
@@ -108,6 +123,18 @@ export function ResumeSection() {
               <p className="max-w-[78ch] pt-2 text-[15px] leading-[1.65] text-paper-body">
                 {resumeCard.summary}
               </p>
+
+              <dl className="mt-4 grid grid-cols-2 gap-3 rounded-[12px] border border-paper-rule bg-surface-3/60 p-3.5 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-paper-rule sm:p-4">
+                {resumeMetrics.map((m) => (
+                  <div key={m.label} className="flex flex-col gap-0.5 sm:px-4 sm:first:pl-1 sm:last:pr-1">
+                    <dt className="order-2 text-[12px] font-semibold text-paper-ink">{m.label}</dt>
+                    <dd className="order-1 m-0 text-[20px] font-bold tracking-[-0.02em] text-paper-ink">
+                      {m.value}
+                    </dd>
+                    <dd className="order-3 m-0 text-[11.5px] text-paper-soft">{m.detail}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
             <div className="flex flex-col gap-4">
@@ -120,13 +147,35 @@ export function ResumeSection() {
                 </div>
               ))}
               <p className="text-[14px] text-paper-soft">
-                Full detail for each role is in the PDF above.
+                Full metrics and role bullets are in the 2-page PDF and Master / ATS PDF above.
               </p>
             </div>
 
             <div className="flex flex-col gap-3 border-t border-paper-rule pt-6">
               <p className="text-[11.5px] font-bold tracking-[0.14em] text-paper-soft">
-                EDUCATION AND TRAINING
+                SELECTED TECHNICAL PROJECTS
+              </p>
+              <div className="flex flex-col gap-2.5">
+                {resumeProjects.map((proj) => (
+                  <div key={proj.title} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                    {proj.href.startsWith('/') ? (
+                      <Link href={proj.href} className="text-[14.5px] font-bold text-paper-ink hover:text-accent">
+                        {proj.title} →
+                      </Link>
+                    ) : (
+                      <a href={proj.href} className="text-[14.5px] font-bold text-paper-ink hover:text-accent">
+                        {proj.title} →
+                      </a>
+                    )}
+                    <span className="font-mono-ui text-[12px] text-paper-label">{proj.stack}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3 border-t border-paper-rule pt-6">
+              <p className="text-[11.5px] font-bold tracking-[0.14em] text-paper-soft">
+                EDUCATION AND CREDENTIALS
               </p>
               {education.map((item) => (
                 <div key={item.title} className="flex flex-col gap-0.5">

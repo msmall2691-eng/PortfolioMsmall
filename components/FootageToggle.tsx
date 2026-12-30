@@ -23,28 +23,29 @@ export function FootageToggle({
   onToggle,
   pauseLabel,
   playLabel,
+  className = 'absolute right-3 bottom-3 z-10',
 }: {
   playing: boolean;
   onToggle: () => void;
   pauseLabel: string;
   playLabel: string;
+  className?: string;
 }) {
   return (
     <button
       type="button"
       onClick={onToggle}
-      aria-pressed={playing}
       aria-label={playing ? pauseLabel : playLabel}
       title={playing ? pauseLabel : playLabel}
-      className="absolute right-3 bottom-3 z-10 grid size-9 cursor-pointer place-items-center rounded-full border border-white/25 bg-black/45 text-white/85 backdrop-blur-sm transition hover:border-white/60 hover:text-white focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none"
+      className={`${className} grid size-8 cursor-pointer place-items-center rounded-full border border-white/25 bg-black/50 text-white/90 backdrop-blur-sm transition hover:border-white/60 hover:bg-black/70 hover:text-white focus-visible:ring-2 focus-visible:ring-white/85 focus-visible:outline-none`}
     >
       {playing ? (
-        <svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true" fill="currentColor">
+        <svg width="10" height="11" viewBox="0 0 11 12" aria-hidden="true" fill="currentColor">
           <rect x="0" y="0" width="3.5" height="12" rx="1" />
           <rect x="7.5" y="0" width="3.5" height="12" rx="1" />
         </svg>
       ) : (
-        <svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true" fill="currentColor">
+        <svg width="10" height="11" viewBox="0 0 11 12" aria-hidden="true" fill="currentColor">
           <path d="M0 0.8v10.4a.8.8 0 0 0 1.22.68l8.5-5.2a.8.8 0 0 0 0-1.36L1.22.12A.8.8 0 0 0 0 .8Z" />
         </svg>
       )}

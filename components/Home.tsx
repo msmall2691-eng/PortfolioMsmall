@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container, sectionHeading } from './ui';
+import { HeaderFootage } from './HeaderFootage';
 import { profile, links } from "@/content/site";
 import { intro, projects, moreWork, github, aboutShort } from "@/content/home";
 
@@ -21,17 +22,19 @@ function Go({ href, children }: { href: string; children: React.ReactNode }) {
 
 export function Intro() {
   return (
-    <section className="pt-[clamp(36px,5vw,64px)] pb-12">
-      <Container className="grid gap-7 md:gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-start">
-        <div className="flex flex-col gap-4">
-          <h1 className="text-[clamp(32px,3.6vw,42px)] leading-[1.1] font-semibold tracking-[-0.025em]">
+    <section className="pt-[clamp(24px,3.2vw,44px)] pb-9 md:pb-11">
+      <Container className="grid gap-7 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.98fr)] lg:items-start lg:gap-10">
+        <div className="flex flex-col gap-3.5">
+          <p className={label}>{intro.eyebrow}</p>
+          <h1 className="text-[clamp(32px,3.5vw,44px)] leading-[1.08] font-semibold tracking-[-0.028em]">
             {intro.name}
           </h1>
-          <p className="text-[17px] font-medium text-accent">{intro.role}</p>
-          <p className="max-w-[48ch] text-[16px] leading-[1.6] text-neutral-300 text-pretty">
+          <p className="text-[16.5px] font-medium text-accent">{intro.role}</p>
+          <p className="max-w-[50ch] text-[15.5px] leading-[1.6] text-neutral-300 text-pretty">
             {intro.line}
           </p>
-          <div className="flex flex-wrap gap-2.5 pt-2">
+
+          <div className="flex flex-wrap items-center gap-2.5 pt-1.5">
             <a
               href={profile.resumePath}
               download={profile.resumeFilename}
@@ -53,33 +56,58 @@ export function Intro() {
             >
               GitHub ↗
             </a>
+            <a
+              href="#work"
+              className="px-1.5 py-2 text-[14px] font-medium text-accent-soft hover:text-accent-700"
+            >
+              See work ↓
+            </a>
           </div>
+
+          {/* Crisp hairline proof ledger directly under hero actions */}
+          <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-rule-inner pt-4 sm:grid-cols-4">
+            {intro.highlights.map((stat) => (
+              <div key={stat.label} className="flex flex-col gap-0.5">
+                <dt className="order-2 font-mono-ui text-[10.5px] tracking-[0.06em] text-neutral-500 uppercase">
+                  {stat.label}
+                </dt>
+                <dd className="order-1 m-0 text-[18px] font-semibold tracking-[-0.02em] text-ink">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div className="flex flex-col gap-3">
-          {/*
-            This is a label over a list inside the intro, not a section heading.
-            It was an <h2> carrying the 11px eyebrow style, which put an 11px
-            entry -- smaller than body copy -- into a heading outline that
-            otherwise runs 22 to 44px, and announced a section peer that does
-            not exist. It is a <p> now, with the list pointed at it so the
-            association a heading gave is kept.
-          */}
-          <p id="intro-experience" className={label}>EXPERIENCE</p>
-          <ol aria-labelledby="intro-experience" className="m-0 flex list-none flex-col p-0">
-            {intro.experience.map((e) => (
-              <li
-                key={e.what}
-                className="grid grid-cols-[80px_minmax(0,1fr)] gap-x-2.5 border-t border-rule-inner py-2.5 first:border-t-0 first:pt-0 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-x-3 sm:py-3"
-              >
-                <span className="pt-0.5 font-mono-ui text-[12px] text-neutral-400">{e.when}</span>
-                <span className="flex flex-col">
-                  <span className="text-[14px] font-semibold leading-[1.35] sm:text-[15px]">{e.what}</span>
-                  <span className="text-[13.5px] text-neutral-400">{e.where}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+        <div className="flex flex-col gap-5">
+          {/* Framed ambient reef aperture: living coastal presence without a 560px scroll wall */}
+          <HeaderFootage />
+
+          <div className="flex flex-col gap-2.5">
+            {/*
+              This is a label over a list inside the intro, not a section heading.
+              It was an <h2> carrying the 11px eyebrow style, which put an 11px
+              entry -- smaller than body copy -- into a heading outline that
+              otherwise runs 22 to 44px, and announced a section peer that does
+              not exist. It is a <p> now, with the list pointed at it so the
+              association a heading gave is kept.
+            */}
+            <p id="intro-experience" className={label}>EXPERIENCE</p>
+            <ol aria-labelledby="intro-experience" className="m-0 flex list-none flex-col p-0">
+              {intro.experience.map((e) => (
+                <li
+                  key={e.what}
+                  className="grid grid-cols-[78px_minmax(0,1fr)] gap-x-2.5 border-t border-rule-inner py-2 first:border-t-0 first:pt-0 sm:grid-cols-[90px_minmax(0,1fr)] sm:gap-x-3 sm:py-2.5"
+                >
+                  <span className="pt-0.5 font-mono-ui text-[11.5px] text-neutral-400">{e.when}</span>
+                  <span className="flex flex-col">
+                    <span className="text-[13.5px] font-semibold leading-[1.32] sm:text-[14.5px]">{e.what}</span>
+                    <span className="text-[13px] text-neutral-400">{e.where}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </Container>
     </section>

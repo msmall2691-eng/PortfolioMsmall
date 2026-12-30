@@ -4,7 +4,6 @@ import { Intro, Projects, MoreWork, About } from '@/components/Home';
 import { Toolkit } from '@/components/Toolkit';
 import { DataSection } from '@/components/DataSection';
 import { FootageBand } from '@/components/FootageBand';
-import { HeaderFootage } from '@/components/HeaderFootage';
 import { ResumeSection } from '@/components/ResumeSection';
 import { SiteFooter } from '@/components/SiteFooter';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
@@ -25,16 +24,13 @@ export default function Page() {
         behind the claims. About (55 words) comes after the case is made.
         The résumé and contact details close it.
 
-        FootageBand stays. It sits between the work block and Skills as the
-        one breather in the middle of the page. It is decorative and the page
-        reads identically without it, but Megan wants movement through the
-        page and this is where there is room for it.
+        HeaderFootage now lives framed inside Intro so Megan's name, role,
+        metrics, résumé button, reef clip, and experience all land above the
+        fold with zero scroll wall. FootageBand stays lower down as the one
+        decorative breather between the work block and Skills.
       */}
       <main id="top" className="relative z-10">
-        <HeaderFootage />
-        <div data-reveal>
-          <Intro />
-        </div>
+        <Intro />
         <div data-reveal>
           <Projects />
         </div>
