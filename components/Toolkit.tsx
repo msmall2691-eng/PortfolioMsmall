@@ -6,19 +6,36 @@ export function Toolkit() {
     <section
       id="skills"
       aria-labelledby="sk-h"
-      className="section-anchor section-rule relative overflow-x-clip"
+      className="section-anchor relative overflow-hidden bg-[#020810]"
     >
-      {/* Megan's glowing octopus painting emerging softly in the upper-left deep water */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/img/art/art-octopus.webp"
-        alt=""
+      {/* Subtle top ground blend from #030a12 (About) -> #020810 (Skills) */}
+      <div
         aria-hidden="true"
-        loading="lazy"
-        width={680}
-        height={510}
-        className="art-dissolve-left parallax-art-slow pointer-events-none absolute top-6 -left-16 hidden w-[480px] opacity-50 mix-blend-lighten select-none lg:block xl:w-[640px]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#030a12] to-transparent"
       />
+
+      {/* Megan's glowing jellyfish constellation dissolved cleanly into upper-right #020810 */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-0 hidden h-[460px] w-[58%] overflow-hidden lg:block"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/img/ocean/biolum-jellies.webp"
+          alt=""
+          loading="lazy"
+          width={1280}
+          height={960}
+          className="block size-full object-cover object-[56%_44%] opacity-50"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, #020810 0%, rgba(2,8,16,0.72) 32%, rgba(2,8,16,0.18) 72%, #020810 100%), linear-gradient(180deg, #020810 0%, rgba(2,8,16,0) 24%, rgba(2,8,16,0) 68%, #020810 100%)',
+          }}
+        />
+      </div>
 
       <Container className="relative z-10 flex flex-col gap-10 py-16 md:gap-12 md:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -37,7 +54,7 @@ export function Toolkit() {
             {skillGroups.map((group, i) => (
               <div
                 key={group.n}
-                className={`sea-glass flex-col gap-3 rounded-[18px] p-6 ${
+                className={`ocean-card flex-col gap-3 rounded-[18px] p-6 ${
                   i < 3 ? 'flex' : 'hidden group-has-[:checked]/sk:flex lg:flex'
                 }`}
               >
@@ -60,7 +77,7 @@ export function Toolkit() {
 
           <label
             htmlFor="sk-more"
-            className="inline-flex min-h-11 cursor-pointer items-center self-center rounded-full border border-white/20 bg-white/[0.06] px-5 text-[14px] font-medium text-ink backdrop-blur-sm transition hover:border-accent/60 hover:text-accent-300 group-has-[:checked]/sk:hidden lg:hidden"
+            className="inline-flex min-h-11 cursor-pointer items-center self-center rounded-full border border-white/20 bg-[#081524] px-5 text-[14px] font-medium text-ink transition-colors hover:border-accent/60 hover:text-accent-300 group-has-[:checked]/sk:hidden lg:hidden"
           >
             Show all capabilities ↓
           </label>

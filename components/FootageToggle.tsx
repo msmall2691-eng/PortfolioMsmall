@@ -37,7 +37,7 @@ export function FootageToggle({
       onClick={onToggle}
       aria-label={playing ? pauseLabel : playLabel}
       title={playing ? pauseLabel : playLabel}
-      className={`${className} grid size-8 cursor-pointer place-items-center rounded-full border border-white/25 bg-black/50 text-white/90 backdrop-blur-sm transition hover:border-white/60 hover:bg-black/70 hover:text-white focus-visible:ring-2 focus-visible:ring-white/85 focus-visible:outline-none`}
+      className={`${className} grid size-8 cursor-pointer place-items-center rounded-full border border-white/25 bg-[#040c16]/82 text-white/90 transition-colors hover:border-white/60 hover:bg-[#040c16] hover:text-white focus-visible:ring-2 focus-visible:ring-white/85 focus-visible:outline-none`}
     >
       {playing ? (
         <svg width="10" height="11" viewBox="0 0 11 12" aria-hidden="true" fill="currentColor">

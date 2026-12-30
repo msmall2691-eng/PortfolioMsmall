@@ -25,55 +25,53 @@ function Go({ href, children }: { href: string; children: React.ReactNode }) {
 }
 
 /**
- * Opening cinema frame.
- *
- * Keeps the right half of the viewport intentionally open so Megan's 4K reef
- * film (octopus, sea turtle, sunlit coral) breathes unobstructed rather than
- * hiding behind SaaS boxes. Experience now lives in the Story chapter below.
+ * Opening cinema frame — right half intentionally unobstructed for Megan's
+ * 4K reef film (octopus, sea turtle, sunlit coral).
  */
 export function Intro() {
   return (
     <HeaderFootage>
-      <Container className="flex flex-col gap-10 pb-14 sm:pb-16">
-        <div className="flex max-w-[600px] flex-col gap-4">
+      <Container className="flex flex-col gap-9 pb-14 sm:pb-16">
+        <div className="flex max-w-[580px] flex-col gap-4">
           <p className="font-mono-ui text-[11px] tracking-[0.18em] text-accent-400/90 uppercase">
             {intro.eyebrow}
           </p>
-          <h1 className="text-[clamp(42px,5.4vw,66px)] leading-[0.99] font-semibold tracking-[-0.035em] text-ink">
+          <h1 className="text-[clamp(42px,5.2vw,64px)] leading-[0.99] font-semibold tracking-[-0.035em] text-ink">
             {intro.name}
           </h1>
           <p className="text-[17px] font-medium text-accent-300/95 sm:text-[18px]">
             {intro.role}
           </p>
-          <p className="max-w-[48ch] text-[15.5px] leading-[1.65] text-neutral-200/88 text-pretty sm:text-[16px]">
+          <p className="max-w-[48ch] text-[15.5px] leading-[1.65] text-neutral-200/90 text-pretty sm:text-[16px]">
             {intro.line}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <a
               href="#work"
-              className="rounded-full bg-[#f4f1ea] px-5 py-2.5 text-[14px] font-semibold text-[#06121e] shadow-[0_10px_28px_-10px_rgba(94,234,212,0.5)] transition hover:bg-accent-300 hover:text-[#04101a]"
+              className="rounded-full bg-[#f4f1ea] px-5 py-2.5 text-[14px] font-semibold text-[#06121e] transition-colors hover:bg-accent-300 hover:text-[#04101a]"
             >
               Explore work ↓
             </a>
             <a
-              href={`mailto:${profile.email}`}
-              className="rounded-full border border-white/22 bg-white/[0.06] px-5 py-2.5 text-[14px] font-medium text-white backdrop-blur-sm transition hover:border-accent/60 hover:bg-accent/15 hover:text-accent-300"
+              href={profile.resumePath}
+              download={profile.resumeFilename}
+              className="rounded-full border border-white/22 bg-[#040c16]/72 px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:border-accent/60 hover:text-accent-300"
             >
-              Get in touch
+              Download résumé ↓
             </a>
             <a
               href={links.github}
               target="_blank"
               rel="noopener"
-              className="px-2 py-2 text-[14px] font-medium text-neutral-300 transition hover:text-accent-300"
+              className="px-2 py-2 text-[14px] font-medium text-neutral-300 transition-colors hover:text-accent-300"
             >
               GitHub ↗
             </a>
           </div>
         </div>
 
-        {/* Quiet architectural proof ledger spanning the bottom waterline */}
+        {/* Quiet architectural proof ledger */}
         <dl className="grid max-w-[780px] grid-cols-2 gap-x-8 gap-y-4 border-t border-white/14 pt-5 sm:grid-cols-4">
           {intro.highlights.map((stat) => (
             <div key={stat.label} className="flex flex-col gap-0.5">
@@ -100,21 +98,9 @@ export function Projects() {
     <section
       id="work"
       aria-labelledby="work-h"
-      className="section-anchor relative overflow-x-clip"
+      className="section-anchor relative bg-[#040c16]"
     >
-      {/* Megan's crimson reef-glow painting dissolving cleanly into upper-right dark water */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/img/art/art-reefglow.webp"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        width={680}
-        height={530}
-        className="art-dissolve-right parallax-art-slow pointer-events-none absolute top-44 -right-12 hidden w-[460px] opacity-55 mix-blend-lighten select-none md:block xl:w-[600px]"
-      />
-
-      <Container className="relative z-10 flex flex-col gap-10 py-16 md:gap-12 md:py-24">
+      <Container className="flex flex-col gap-10 py-14 md:gap-12 md:py-20">
         <div className="flex flex-col gap-2">
           <p className="font-mono-ui text-[11px] tracking-[0.16em] text-accent-400/90 uppercase">
             Selected work
@@ -131,20 +117,20 @@ export function Projects() {
           {featured.map((p) => (
             <li
               key={p.title}
-              className="sea-glass sea-glass-interactive group relative flex flex-col overflow-hidden rounded-[20px]"
+              className="ocean-card ocean-card-hover group relative flex flex-col overflow-hidden rounded-[20px]"
             >
-              <div className="relative h-[200px] w-full overflow-hidden border-b border-white/10 bg-[#05101c] lg:h-[250px]">
+              <div className="relative h-[200px] w-full overflow-hidden border-b border-white/10 bg-[#05101c] lg:h-[245px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={p.img}
                   alt={p.alt}
                   loading="lazy"
-                  className="block size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                  className="block size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   style={{ objectPosition: p.position ?? 'center' }}
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#061321]/80 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#081524]/80 to-transparent"
                 />
               </div>
 
@@ -225,9 +211,9 @@ export function MoreWork() {
     <section
       id="more"
       aria-labelledby="more-h"
-      className="section-anchor section-rule relative overflow-x-clip"
+      className="section-anchor section-rule relative bg-[#040c16]"
     >
-      <Container className="relative z-10 grid gap-10 py-16 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-14 md:py-24">
+      <Container className="grid gap-10 py-14 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-14 md:py-20">
         <div className="flex flex-col gap-4">
           <p className="font-mono-ui text-[11px] tracking-[0.16em] text-accent-400/90 uppercase">
             Archive &amp; client work
@@ -254,7 +240,7 @@ export function MoreWork() {
                           loading="lazy"
                           width={1280}
                           height={720}
-                          className="block aspect-[16/9] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                          className="block aspect-[16/9] w-full object-cover object-top transition-transform duration-300 hover:scale-[1.03]"
                         />
                       );
                       const cls =
@@ -287,7 +273,7 @@ export function MoreWork() {
 
         <div
           id="github"
-          className="sea-glass section-anchor flex flex-col gap-4 self-start rounded-[20px] p-6"
+          className="ocean-card section-anchor flex flex-col gap-4 self-start rounded-[20px] p-6"
         >
           <h3 className="text-[17px] font-semibold text-ink">On GitHub</h3>
           <a
@@ -303,7 +289,7 @@ export function MoreWork() {
               loading="lazy"
               width={1280}
               height={720}
-              className="block aspect-[16/9] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+              className="block aspect-[16/9] w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
             />
           </a>
           <p className="text-[14px] leading-[1.6] text-neutral-300">{github.stats}</p>
@@ -331,19 +317,31 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-h"
-      className="section-anchor section-rule relative overflow-x-clip"
+      className="section-anchor relative overflow-hidden bg-[#030a12]"
     >
-      {/* Megan's warm golden anemone & clownfish painting emerging softly on the right */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/img/art/art-anemone.webp"
-        alt=""
+      {/* Megan's upsampled crimson octopus over glowing cyan seagrass — dissolved strictly
+          with static CSS gradients into #030a12 (zero mask-image, zero blend lag) */}
+      <div
         aria-hidden="true"
-        loading="lazy"
-        width={600}
-        height={375}
-        className="art-dissolve-left parallax-art-mid pointer-events-none absolute -right-10 -bottom-6 hidden w-[440px] -scale-x-100 opacity-65 mix-blend-lighten select-none lg:block xl:w-[540px]"
-      />
+        className="pointer-events-none absolute top-0 right-0 bottom-0 hidden w-[50%] overflow-hidden lg:block"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/img/ocean/reef-octopus.webp"
+          alt=""
+          loading="lazy"
+          width={1280}
+          height={960}
+          className="block size-full object-cover object-[72%_48%] opacity-52"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, #030a12 0%, rgba(3,10,18,0.82) 28%, rgba(3,10,18,0.28) 68%, rgba(3,10,18,0.38) 100%), linear-gradient(180deg, #030a12 0%, rgba(3,10,18,0) 20%, rgba(3,10,18,0) 76%, #030a12 100%)',
+          }}
+        />
+      </div>
 
       <Container className="relative z-10 grid gap-10 py-16 md:grid-cols-[200px_minmax(0,1fr)] md:gap-14 md:py-24">
         <div className="w-[144px] md:w-full">
@@ -354,11 +352,11 @@ export function About() {
             width={680}
             height={850}
             loading="lazy"
-            className="block aspect-4/5 w-full rounded-[18px] object-cover object-[center_30%] ring-1 ring-white/15 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.85)]"
+            className="block aspect-4/5 w-full rounded-[18px] object-cover object-[center_30%] ring-1 ring-white/15 shadow-[0_24px_54px_-20px_rgba(0,0,0,0.85)]"
           />
         </div>
 
-        <div className="flex max-w-[66ch] flex-col gap-5">
+        <div className="flex max-w-[60ch] flex-col gap-5">
           <div className="flex flex-col gap-2">
             <p className="font-mono-ui text-[11px] tracking-[0.16em] text-accent-400/90 uppercase">
               Background
@@ -376,7 +374,6 @@ export function About() {
             ))}
           </div>
 
-          {/* Experience timeline — moved gracefully out of the Hero so the opening film breathes */}
           <div className="mt-4 flex flex-col gap-3 border-t border-white/12 pt-6">
             <p
               id="about-experience"
@@ -399,29 +396,6 @@ export function About() {
               ))}
             </ol>
           </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-export function Contact() {
-  return (
-    <section id="contact" aria-labelledby="contact-h" className="section-anchor section-rule">
-      <Container className="pt-10 pb-12 md:pt-14 md:pb-16">
-        <div className="sea-glass flex flex-wrap items-center justify-between gap-4 rounded-[18px] px-5 py-4">
-          <p id="contact-h" className="text-[15.5px] font-semibold text-ink">
-            Hiring for a systems role? Let&apos;s talk.
-          </p>
-          <p className="flex flex-wrap gap-x-5 gap-y-1 text-[14px]">
-            <a href={profile.resumePath} download={profile.resumeFilename} className={linkCls}>
-              Résumé (PDF) ↓
-            </a>
-            <a href={`mailto:${profile.email}`} className={linkCls}>
-              {profile.email}
-            </a>
-            <Go href={links.linkedin}>LinkedIn ↗</Go>
-          </p>
         </div>
       </Container>
     </section>

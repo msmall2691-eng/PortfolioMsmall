@@ -80,3 +80,9 @@ export const bandClip = {
   pauseLabel: 'Pause background footage',
   playLabel: 'Play background footage',
 } as const;
+
+export const bloomClip = {
+  src: '/video/bloom-wave.mp4',
+  pauseLabel: 'Pause data wave footage',
+  playLabel: 'Play data wave footage',
+} as const;
