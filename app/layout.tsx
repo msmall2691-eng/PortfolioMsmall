@@ -62,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#06131f',
+  themeColor: '#040c16',
   width: 'device-width',
   initialScale: 1,
 };
@@ -70,7 +70,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
-      <body className="ocean-canvas min-h-screen">{children}</body>
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/img/reef-night-poster.webp"
+          fetchPriority="high"
+        />
+      </head>
+      <body className="min-h-screen bg-[#040c16] text-ink">{children}</body>
     </html>
   );
 }

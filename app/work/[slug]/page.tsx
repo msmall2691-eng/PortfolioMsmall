@@ -177,7 +177,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <div className="relative min-h-screen">
-      <header className="sticky top-0 z-30 border-b border-rule-section bg-[rgba(5,15,26,0.78)] backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-rule-section bg-[#040c16]/96">
         <Container className="flex flex-wrap items-center gap-x-4 gap-y-3 py-3 sm:gap-x-6 sm:py-3.5">
           <Link href="/" className="flex items-center gap-2.5 text-[15.5px] font-semibold text-ink hover:text-accent-300">
             {/* eslint-disable-next-line @next/next/no-img-element */}

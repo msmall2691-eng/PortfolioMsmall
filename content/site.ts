@@ -74,10 +74,10 @@ export const links = {
 export const nav = [
   { href: '#work', label: 'Work' },
   { href: '#data', label: 'Data' },
-  { href: '#more', label: 'More' },
-  { href: '#skills', label: 'Skills' },
   { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
   { href: '#resume', label: 'Résumé' },
+  { href: '#contact', label: 'Contact' },
 ] as const;
 
 export const iconLinks = [
@@ -163,5 +163,5 @@ export const footer = {
    * Keep it: it is the same honesty rule the invented product-mock figures
    * follow.
    */
-  footage: 'Background footage generated with Adobe Firefly.',
+  footage: 'Ambient ocean visuals & footage generated with Adobe Firefly.',
 } as const;

@@ -8,17 +8,27 @@ import {
   jobs,
   resumeProjects,
   education,
-  contactRow,
 } from '@/content/resume';
 
+/**
+ * Résumé summary dossier (`#resume`, `#02070e`).
+ *
+ * Contact details now live in the dedicated ClosingLantern chapter (`#contact`)
+ * directly below so there is strictly one `id="contact"` anchor on the page.
+ */
 export function ResumeSection() {
   return (
     <section
       id="resume"
       aria-labelledby="ct-h"
-      className="section-anchor section-rule relative overflow-x-clip bg-gradient-to-b from-transparent via-[#02070f]/80 to-[#02060c]"
+      className="section-anchor relative bg-[#02070e]"
     >
-      <Container className="section-anchor relative z-10 flex flex-col gap-12 py-18 md:py-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#020810] to-transparent"
+      />
+
+      <Container className="relative z-10 flex flex-col gap-10 py-16 md:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-2.5">
             <Eyebrow>{resumeHeader.eyebrow}</Eyebrow>
@@ -32,7 +42,7 @@ export function ResumeSection() {
             <a
               href={profile.resumePath}
               download={profile.resumeFilename}
-              className="rounded-full bg-[#f4f1ea] px-5 py-2.5 text-[14px] font-semibold text-[#06121e] shadow-[0_8px_24px_-10px_rgba(94,234,212,0.5)] transition hover:bg-accent-300 hover:text-[#04101a]"
+              className="rounded-full bg-[#f4f1ea] px-5 py-2.5 text-[14px] font-semibold text-[#06121e] transition-colors hover:bg-accent-300 hover:text-[#04101a]"
             >
               Download PDF ↓
             </a>
@@ -40,44 +50,22 @@ export function ResumeSection() {
               href={profile.resumePath}
               target="_blank"
               rel="noopener"
-              className="rounded-full border border-white/20 bg-white/[0.06] px-5 py-2.5 text-[14px] font-medium text-ink backdrop-blur-sm transition hover:border-accent/60 hover:bg-accent/15 hover:text-accent-300"
+              className="rounded-full border border-white/20 bg-[#081524] px-5 py-2.5 text-[14px] font-medium text-ink transition-colors hover:border-accent/60 hover:text-accent-300"
             >
               Open PDF ↗
             </a>
             <a
               href={profile.masterResumePath}
               download={profile.masterResumeFilename}
-              className="rounded-full border border-white/14 bg-transparent px-4 py-2.5 text-[13.5px] font-medium text-neutral-300 transition hover:border-accent/55 hover:text-accent-300"
+              className="rounded-full border border-white/14 bg-transparent px-4 py-2.5 text-[13.5px] font-medium text-neutral-300 transition-colors hover:border-accent/55 hover:text-accent-300"
             >
               Master / ATS PDF ↓
             </a>
           </div>
         </div>
 
-        {/* The nav's "Contact" target. Keep this id here and keep this first. */}
-        <div id="contact" className="section-anchor flex flex-col gap-3">
-          <p className="font-mono-ui text-[11px] tracking-[0.16em] text-accent-400/90 uppercase">
-            Contact
-          </p>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,180px),1fr))] border-y border-white/12">
-            {contactRow.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
-                className="flex flex-col gap-1 py-4 pr-5 text-ink transition hover:text-accent-300"
-              >
-                <span className="font-mono-ui text-[11px] tracking-[0.12em] text-neutral-500">
-                  {item.label}
-                </span>
-                <span className="text-[16.5px] font-medium break-words">{item.value}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Museum-lit warm-paper Résumé Dossier resting cleanly at the abyssal floor */}
-        <div className="rounded-[22px] bg-paper p-[clamp(24px,5vw,56px)] text-paper-ink shadow-[0_36px_96px_-24px_rgba(0,0,0,0.92),0_0_0_1px_rgba(255,255,255,0.12)]">
+        {/* Museum-lit warm-paper Résumé Dossier */}
+        <div className="rounded-[22px] bg-paper p-[clamp(24px,5vw,56px)] text-paper-ink shadow-[0_32px_80px_-24px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.1)]">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-2 border-b border-paper-rule pb-6">
               <p className="text-[clamp(26px,3vw,34px)] font-bold tracking-[-0.02em]">

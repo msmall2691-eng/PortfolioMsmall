@@ -4,7 +4,7 @@
  * Case studies, tools, Power BI and Wrapped all stay live; they are linked
  * from here rather than shown in full.
  */
-import { links, profile, YEARS_IN_BUSINESS_WORD } from './site';
+import { profile, YEARS_IN_BUSINESS_WORD } from './site';
 
 export const intro = {
   eyebrow: 'SOUTHERN MAINE & REMOTE',
