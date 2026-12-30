@@ -7,14 +7,21 @@
 import { links, profile, YEARS_IN_BUSINESS_WORD } from './site';
 
 export const intro = {
+  eyebrow: 'SOUTHERN MAINE & REMOTE',
   name: profile.name,
-  role: 'Business systems, RevOps & implementation · Southern Maine',
-  line: `${YEARS_IN_BUSINESS_WORD} years scaling a $1M+ cleaning company, then building the CRM, automation, and BI systems it runs on. Looking for a full-time role in business systems, RevOps, or implementation.`,
+  role: 'Business Systems · Implementation · Analytics & Product',
+  line: `${YEARS_IN_BUSINESS_WORD} years scaling a 40-town service business (4,900+ visits, $1.09M modeled revenue), then auditing 31 tools and building the full-stack CRM, automation, and Power BI systems it runs on.`,
+  highlights: [
+    { value: '$1.09M', label: 'Modeled rev' },
+    { value: '31 → 3', label: 'Tools consolidated' },
+    { value: '84%', label: 'Faster closeout' },
+    { value: '5,300+', label: 'CI tests' },
+  ],
   experience: [
-    { when: '2018 – now', what: 'Founder & director of operations', where: 'The Maine Cleaning Co.' },
-    { when: '2025 – 2026', what: 'Built Twenty CRM extension & BrightBase · founded MLinx Studio', where: 'Business systems & vertical SaaS' },
+    { when: '2018 – now', what: 'Founder, Director of Operations & Systems Architect', where: 'The Maine Cleaning Company · 40 Maine Towns' },
+    { when: '2026 – now', what: 'Founder & Product Developer', where: 'MLinx Studio · Turn Board, LINX, Potline, BrightBase' },
     { when: 'Dec 2028', what: 'B.S.B.A. Business Analytics & AI (CS Minor)', where: 'University of Southern Maine · 3.58 GPA' },
-    { when: '2013 – 2018', what: 'Lead dental assistant & admin support · office of the president', where: 'Southern Maine practices · SMCC' },
+    { when: '2013 – 2018', what: 'Lead Dental Assistant & Office of the President Admin', where: 'Southern Maine practices · SMCC' },
   ],
 } as const;
 

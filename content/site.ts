@@ -25,9 +25,11 @@ export const profile = {
   location: 'North Waterboro, Maine',
   locationShort: 'North Waterboro, ME',
   email: 'megan.small@maine.edu',
-  discipline: 'Business Systems · Workflow and UX · Front-End Development',
+  discipline: 'Business Systems · Implementation · Analytics & Product',
   resumePath: '/Megan-Small-Resume.pdf',
   resumeFilename: 'Megan-Small-Resume.pdf',
+  masterResumePath: '/Megan-Small-Master-Resume.pdf',
+  masterResumeFilename: 'Megan-Small-Master-Resume.pdf',
 } as const;
 
 export const links = {

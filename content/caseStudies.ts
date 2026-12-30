@@ -52,7 +52,7 @@ export const caseStudies: readonly CaseStudy[] = [
     meta: [
       { label: 'Role', value: 'Requirements, build and rollout, with Claude Code' },
       { label: 'Stack', value: 'Python · FastAPI · React · PostgreSQL' },
-      { label: 'Status', value: 'In daily use · 4,100+ tests' },
+      { label: 'Status', value: 'In daily use · 5,300+ tests' },
     ],
     image: {
       src: '/img/bb-schedule.webp',
@@ -131,7 +131,7 @@ export const caseStudies: readonly CaseStudy[] = [
         eyebrow: 'STATUS',
         heading: 'Where it stands',
         facts: [
-          { value: '4,100+', label: 'automated tests' },
+          { value: '5,300+', label: 'automated tests' },
           { value: '96%', label: 'visits with a cleaner assigned (2025)' },
           { value: '5', label: 'phases to roll out the crew app' },
         ],
